@@ -78,7 +78,7 @@ transition:transform .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.
 .leg span{width:120px;height:8px;border-radius:9px;background:linear-gradient(90deg,#F39A93,#F7F7F4,#8ED9B1)}
 /* tabla */
 .tb{border-top:2px solid var(--ink)}
-.tr{display:grid;grid-template-columns:minmax(0,2.5fr) repeat(3,minmax(0,1fr)) minmax(0,.75fr) minmax(0,.95fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,.8fr);align-items:center;gap:24px;min-height:68px;padding:0 8px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.tr{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,.95fr)) minmax(0,.7fr) minmax(0,.9fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,1.1fr);align-items:center;gap:24px;min-height:68px;padding:0 8px;border-bottom:1px solid var(--line);width:100%;text-align:left}
 button.tr:hover{background:rgba(14,15,18,.035)}
 .th{min-height:48px;font-size:13px;font-weight:600;color:var(--mute)}
 .th button{display:flex;align-items:center;gap:4px;font-weight:600;color:var(--mute);height:48px;white-space:nowrap}
@@ -100,7 +100,7 @@ section.alt .bar{background:#E2E1DB}
 .tr .num{font-size:15px;font-weight:600;display:flex}
 .tr .g{font:700 15px/1 var(--d);letter-spacing:-.02em}
 .tr .dd{color:var(--mute)}
-.tr .dd.top{color:var(--up)}
+.tr .dd.top{color:var(--up);align-items:center;gap:6px;white-space:nowrap}.tr .dd.top svg{width:16px;height:16px;flex:none}
 .tfoot{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:14px;color:var(--mute)}
 .more{height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line2);font-weight:600;font-size:14px;background:var(--bg)}
 .more:hover{border-color:var(--ink)}
@@ -274,6 +274,7 @@ const aggD=k=>port(k).reduce((a,{o,w})=>a+o.d*w/100,0);
 const logo=(o,w,h)=>`<span class="lg" style="--lw:${w}px;--lh:${h}px">${AS.L[o.t]?`<img src="${AS.L[o.t]}" alt="${o.n}">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</span>`;
 const flag=c=>`<img class="fl" src="${AS.F[c]}" alt="${CN[c]}" title="${CN[c]}">`;
 const $=q=>document.querySelector(q);
+const TOP='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l4-4 3 2 5-7"/><path d="M10 4h4v4"/></svg>';
 const CS={USD:'$',EUR:'€',GBX:'p',CHF:'CHF',JPY:'¥',CAD:'C$',HKD:'HK$'};
 const pv=(o,v=o.p)=>{let c=CS[o.cur];if(o.cur==='GBX'){v/=100;c='£'}return(v>=1000?nf(v,0):nf(v,2))+' '+c};
 const perL=()=>PER.find(p=>p[0]===per);
@@ -327,7 +328,7 @@ function tabla(){
  const wb=w=>w?Math.min(100,w/14*100):0;
  const wcell=(o,k)=>{const w=o.w[k];return`<div class="wc wa ${w?'':'no'}"><b>${w?nf(w,1)+'%':'—'}</b><div class="bar"><i data-w="${wb(w)}" style="--c:var(--${k})"></i></div></div>`};
  $('#tb').innerHTML=`<div class="tr th">${cols.map(c=>`<div class="${c.c||''}"><button data-s="${c.k}" class="${sk===c.k?'on'+(asc?' asc':''):''}">${c.l}</button></div>`).join('')}<div class="mob">Peso</div></div>`+
- L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r px">${pv(o)}</div><div class="num r dy ${cl(o.d)}">${sg(o.d,2)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div><div class="num r dd${o.dd>-1?' top':''}">${sg(o.dd)}</div><div class="mob tri">${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
+ L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r px">${pv(o)}</div><div class="num r dy ${cl(o.d)}">${sg(o.d,2)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div><div class="num r dd${o.dd>-1?' top':''}">${o.dd>-1?TOP+'En máximos':sg(o.dd)}</div><div class="mob tri">${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
  $('#tcount').textContent=all||n<=12?`${n} empresas`:`12 de ${n} empresas`;
  $('#more').style.visibility=n>12?'':'hidden';$('#more').textContent=all?'Ver menos':'Ver todas';
  const tb=$('#tb'),r1=tb.querySelector('button.tr'),h1=tb.querySelector('.th');tb.style.minHeight=!all&&r1?(h1.offsetHeight+12*r1.offsetHeight+2)+'px':'';
