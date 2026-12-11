@@ -329,7 +329,8 @@ function tabla(){
  $('#tb').innerHTML=`<div class="tr th">${cols.map(c=>`<div class="${c.c||''}"><button data-s="${c.k}" class="${sk===c.k?'on'+(asc?' asc':''):''}">${c.l}</button></div>`).join('')}<div class="mob">Peso</div></div>`+
  L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r px">${pv(o)}</div><div class="num r dy ${cl(o.d)}">${sg(o.d,2)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div><div class="num r dd">${o.dd>-1?'<span class="ath">En máximos</span>':sg(o.dd)}</div><div class="mob tri">${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
  $('#tcount').textContent=all||n<=12?`${n} empresas`:`12 de ${n} empresas`;
- $('#more').style.display=n>12?'':'none';$('#more').textContent=all?'Ver menos':'Ver todas';
+ $('#more').style.visibility=n>12?'':'hidden';$('#more').textContent=all?'Ver menos':'Ver todas';
+ const tb=$('#tb'),r1=tb.querySelector('button.tr'),h1=tb.querySelector('.th');tb.style.minHeight=!all&&r1?(h1.offsetHeight+12*r1.offsetHeight+2)+'px':'';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#tb .bar i').forEach(i=>i.style.width=i.dataset.w+'%')));
 }
 // CRUCE
@@ -366,6 +367,7 @@ function reparto(){
  const rows=Object.values(m).sort((a,b)=>b.w-a.w),mx=rows[0].w,col=who==='G'?'var(--ink)':`var(--${who})`;
  $('#cl').className=dim==='s'?'sec in':'in';
  $('#cl').innerHTML=rows.map(r=>`<div class="cr">${dim==='c'?flag(r.g):'<span></span>'}<span class="nm">${dim==='c'?CN[r.g]:r.g}</span><div class="bar"><i data-w="${r.w/mx*100}" style="--c:${col}"></i></div><span class="p">${nf(r.w,1)}%</span><div class="ls">${r.os.sort((a,b)=>b.w[who]-a.w[who]).map(o=>`<button data-t="${o.t}" title="${o.n}">${logo(o,64,24)}</button>`).join('')}</div></div>`).join('');
+ const N=Math.max(...['G','A','E','P'].flatMap(k=>['c','sec'].map(f=>new Set(port(k).map(x=>x.o[f])).size))),r1=$('#cl .cr');if(r1)$('#cl').style.minHeight=(N*r1.offsetHeight+2)+'px';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#cl .bar i').forEach(i=>i.style.width=i.dataset.w+'%')));
 }
 // FICHA
@@ -413,7 +415,7 @@ const links=[...document.querySelectorAll('#nav a')];
 const nio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section').forEach(x=>nio.observe(x));
 segs();hero();tabla();pairs();reparto();
-const ro=new ResizeObserver(()=>{mapa();cruce()});ro.observe($('#tm'));ro.observe($('#vn'));
+let rw=0;const ro=new ResizeObserver(()=>{mapa();cruce();const w=innerWidth;if(w!==rw){rw=w;tabla();reparto()}});ro.observe($('#tm'));ro.observe($('#vn'));
 }
 </script>
 </body>
