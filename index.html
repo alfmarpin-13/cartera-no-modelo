@@ -41,12 +41,13 @@ h2{font:800 clamp(32px,4vw,48px)/1.05 var(--d);letter-spacing:-.03em;margin:0}
 .bar2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .lab{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);font-weight:500}
 /* controles */
-.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-section.alt .seg{background:#E9E8E2}
-.seg button{height:40px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:8px;transition:background .2s,color .2s;white-space:nowrap;flex:none}
+.seg{display:inline-flex;background:#F1F3F5;border:1px solid #E9ECEF;border-radius:8px;padding:4px;gap:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.seg button{height:34px;padding:0 14px;border-radius:6px;font-size:14px;font-weight:500;color:#495057;display:flex;align-items:center;gap:8px;transition:background .2s,color .2s;white-space:nowrap;flex:none}
 .seg.sm button{padding:0 12px}
 .seg button:hover{color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.seg button[data-who=A][aria-pressed=true]{background:var(--A)}.seg button[data-who=E][aria-pressed=true]{background:var(--E)}.seg button[data-who=P][aria-pressed=true]{background:var(--P);color:#1a1a1a}
+.seg button[aria-pressed=true] .dot{background:#fff}
 .seg .dot{width:8px;height:8px}
 /* hero */
 #hoy{padding:72px 0 96px}
