@@ -53,10 +53,10 @@ section.alt .seg{background:#E9E8E2}
 .hero{display:grid;grid-template-columns:minmax(0,5.4fr) minmax(0,6.6fr);gap:56px;align-items:start}
 .hl{font:800 clamp(56px,7.4vw,104px)/.95 var(--d);letter-spacing:-.05em;margin:0 0 16px}
 .hsub{font-size:17px;color:var(--mute);margin:0 0 40px}
-.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:40px}
-.pc{text-align:left;padding:20px 0 20px 20px;border-left:1px solid var(--line);transition:background .2s}
-.pc:first-child{border-left:0;padding-left:0}
-.pc:hover{background:linear-gradient(90deg,var(--alt),transparent)}
+.ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:40px}
+.pc{text-align:left;padding:20px 0;position:relative}
+.pc+.pc::before{content:'';position:absolute;left:-20px;top:0;bottom:0;width:1px;background:var(--line)}
+.pc:hover .v{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .pc .nm{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin-bottom:12px}
 .pc .v{font:700 24px/1 var(--d);letter-spacing:-.03em;display:block}
 .pc small{display:block;font-size:14px;color:var(--mute);margin-top:10px}
@@ -169,7 +169,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
 @media(max-width:1080px){.hero{grid-template-columns:minmax(0,1fr);gap:48px}.cx{grid-template-columns:minmax(0,1fr);gap:48px}
  .tr{grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,1fr)) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.8fr);gap:16px}.tr .px,.tr .dd{display:none}}
 @media(max-width:760px){:root{--g:16px}nav,.upd{display:none}section{padding:64px 0}#hoy{padding:40px 0 64px}
- .pc{padding-left:12px}.pc:first-child{padding-left:0}.pc .v{font-size:19px}.pc small{font-size:13px}.mv{grid-template-columns:minmax(0,1fr);gap:24px}
+ .ppl{column-gap:24px}.pc+.pc::before{left:-12px}.pc .v{font-size:19px}.pc small{font-size:13px}.mv{grid-template-columns:minmax(0,1fr);gap:24px}
  #tm{height:440px}
  .tr{grid-template-columns:minmax(0,1fr) 104px 64px;gap:12px;padding:12px 0}.tr .wa,.tr .gg,.tr .pr{display:none}
  .tr .mob{display:flex!important;order:1}.th .mob{display:block!important}.tr .dy{order:2}
