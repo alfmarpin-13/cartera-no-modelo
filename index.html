@@ -41,12 +41,11 @@ h2{font:800 clamp(32px,4vw,48px)/1.05 var(--d);letter-spacing:-.03em;margin:0}
 .bar2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .lab{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);font-weight:500}
 /* controles */
-.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:4px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
-section.alt .seg{background:#E9E8E2}
-.seg button{height:40px;padding:0 16px;border-radius:99px;font-size:14px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:8px;transition:background .2s,color .2s;white-space:nowrap;flex:none}
-.seg.sm button{padding:0 12px}
-.seg button:hover{color:var(--ink)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.seg{display:inline-flex;gap:28px;position:relative;max-width:100%;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line2)}
+.seg.sm{gap:20px}
+.seg button{height:44px;padding:0;font-size:15px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none;transition:color .2s}
+.seg button:hover,.seg button[aria-pressed=true]{color:var(--ink)}
+.seg .ind{position:absolute;bottom:0;left:0;width:0;height:2px;border-radius:2px;background:var(--ic,var(--ink));transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),background-color .35s}
 .seg .dot{width:8px;height:8px}
 /* hero */
 #hoy{padding:72px 0 96px}
@@ -175,7 +174,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  .tr .mob{display:flex!important;order:1}.th .mob{display:block!important}.tr .dy{order:2}
  .fn{display:none}.sn{display:inline}
  .cr,#cl.sec .cr{grid-template-columns:28px minmax(0,1fr) 64px;gap:8px 12px;padding:14px 0}#cl.sec .cr{grid-template-columns:minmax(0,1fr) 64px}#cl.sec .cr .bar{grid-column:1/3}.cr .bar{grid-column:2/4;grid-row:2}.cr .ls{grid-column:1/-1;grid-row:3}
- .head{margin-bottom:24px}#sheet{padding:24px 16px}.bar2 .lab{display:none}.mapb .leg+.leg{display:none}.seg button{padding:0 11px;font-size:13px}.seg.sm button{padding:0 9px}}
+ .head{margin-bottom:24px}#sheet{padding:24px 16px}.bar2 .lab{display:none}.mapb .leg+.leg{display:none}.seg{gap:18px}.seg.sm{gap:14px}.seg button{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -289,9 +288,14 @@ function hero(){
  const g=C.slice().sort((a,b)=>b.d-a.d),row=o=>`<button class="mr" data-t="${o.t}" title="${o.n}">${logo(o,44,24)}<span class="n">${o.s}</span><span class="v ${cl(o.d)}">${sg(o.d,2)}</span></button>`;
  $('#mv').innerHTML=`<div><h3>Suben más</h3>${g.slice(0,4).map(row).join('')}</div><div><h3>Bajan más</h3>${g.slice(-4).reverse().map(row).join('')}</div>`;
 }
+function ind(el){const b=el.querySelector('[aria-pressed=true]');if(!b)return;let i=el.querySelector('.ind');
+ if(!i){i=document.createElement('i');i.className='ind';i.style.transition='none';el.appendChild(i);requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.transition=''))}
+ i.style.left=b.offsetLeft+'px';i.style.width=b.offsetWidth+'px';const w=b.dataset.who;i.style.setProperty('--ic',w&&w!=='G'?`var(--${w})`:'var(--ink)')}
+const indAll=()=>document.querySelectorAll('.seg').forEach(ind);
+function setSeg(el,html,attr,val){if(!el.dataset.built){el.innerHTML=html;el.dataset.built=1}el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val));ind(el)}
 function segs(){
- document.querySelectorAll('[data-seg]').forEach(el=>el.innerHTML=[{k:'G',n:'Grupo'},...PEOPLE].map(p=>`<button data-who="${p.k}" aria-pressed="${who===p.k}">${p.k!=='G'?`<i class="dot" style="--c:var(--${p.k})"></i>`:''}${p.n}</button>`).join(''));
- document.querySelectorAll('[data-per]').forEach(el=>el.innerHTML=PER.slice(1).map(p=>`<button data-p="${p[0]}" aria-pressed="${per===p[0]}">${p[1]}</button>`).join(''));
+ document.querySelectorAll('[data-seg]').forEach(el=>setSeg(el,[{k:'G',n:'Grupo'},...PEOPLE].map(p=>`<button data-who="${p.k}">${p.k!=='G'?`<i class="dot" style="--c:var(--${p.k})"></i>`:''}${p.n}</button>`).join(''),'who',who));
+ document.querySelectorAll('[data-per]').forEach(el=>setSeg(el,PER.slice(1).map(p=>`<button data-p="${p[0]}">${p[1]}</button>`).join(''),'p',per));
 }
 // MAPA
 function squarify(items,x,y,w,h){const out=[];let rest=items.slice();
@@ -319,7 +323,7 @@ function mapa(){
 // TABLA
 function tabla(){
  const F={all:()=>1,3:o=>o.k.length===3,2:o=>o.k.length===2,1:o=>o.k.length===1};
- $('#flt').innerHTML=[['all','Todas'],['3','Los tres'],['2','Dos'],['1','Uno']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${flt===k}">${l} <span style="opacity:.55">${C.filter(F[k]).length}</span></button>`).join('');
+ setSeg($('#flt'),[['all','Todas'],['3','Los tres'],['2','Dos'],['1','Uno']].map(([k,l])=>`<button data-f="${k}">${l} <span style="opacity:.5;font-weight:500">${C.filter(F[k]).length}</span></button>`).join(''),'f',flt);
  const cols=[{k:'n',l:'Empresa'},{k:'A',l:'Alfonso',c:'wa'},{k:'E',l:'Ernesto',c:'wa'},{k:'P',l:'Pablo',c:'wa'},{k:'G',l:'Grupo',c:'gg r'},{k:'p',l:'Precio',c:'px r'},{k:'d',l:'Día',c:'dy r'},{k:'r',l:perL()[1],c:'pr r'},{k:'dd',l:'Desde máx.',c:'dd r'}];
  const rp=per;
  const val=o=>sk==='n'?o.n:sk==='p'?o.p:sk==='d'?o.d:sk==='r'?o.r[rp]:sk==='dd'?o.dd:(o.w[sk]||0);
@@ -402,7 +406,7 @@ document.addEventListener('click',e=>{
  const w=e.target.closest('[data-who]');if(w){who=w.dataset.who;segs();mapa();reparto();if(w.hasAttribute('data-scroll'))$('#tm').scrollIntoView({behavior:'smooth',block:'center'});return}
  const pp=e.target.closest('[data-p]');if(pp){per=pp.dataset.p;segs();tabla();return}
  const f=e.target.closest('[data-f]');if(f){flt=f.dataset.f;tabla();return}
- const dm=e.target.closest('[data-dim]');if(dm){dim=dm.dataset.dim;document.querySelectorAll('#dim button').forEach(b=>b.setAttribute('aria-pressed',b===dm));reparto();return}
+ const dm=e.target.closest('[data-dim]');if(dm){dim=dm.dataset.dim;document.querySelectorAll('#dim button').forEach(b=>b.setAttribute('aria-pressed',b===dm));ind($('#dim'));reparto();return}
  const so=e.target.closest('[data-s]');if(so){const k=so.dataset.s;if(sk===k)asc=!asc;else{sk=k;asc=k==='n'||k==='dd'}tabla();return}
  const t=e.target.closest('[data-t]');if(t){ficha(t.dataset.t);return}});
 $('#more').addEventListener('click',()=>{all=!all;tabla()});
@@ -416,7 +420,8 @@ const links=[...document.querySelectorAll('#nav a')];
 const nio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section').forEach(x=>nio.observe(x));
 segs();hero();tabla();pairs();reparto();
-let rw=0;const ro=new ResizeObserver(()=>{mapa();cruce();const w=innerWidth;if(w!==rw){rw=w;tabla();reparto()}});ro.observe($('#tm'));ro.observe($('#vn'));
+let rw=0;const ro=new ResizeObserver(()=>{mapa();cruce();const w=innerWidth;if(w!==rw){rw=w;tabla();reparto();indAll()}});
+try{document.fonts.ready.then(indAll)}catch(e){}ro.observe($('#tm'));ro.observe($('#vn'));
 }
 </script>
 </body>
