@@ -34,7 +34,8 @@ nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);background:var(--alt)}
 .upd{font-size:14px;color:var(--mute);white-space:nowrap}
 /* secciones */
 section{padding:96px 0}
-section.alt{background:var(--alt)}
+section.alt{background:radial-gradient(60% 70% at 8% 12%,rgba(255,91,46,.22),transparent 60%),radial-gradient(55% 65% at 92% 8%,rgba(47,91,255,.22),transparent 60%),radial-gradient(60% 70% at 55% 100%,rgba(242,182,0,.25),transparent 60%),#FBFBFD}
+section.alt .seg{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .kick{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 12px}
 h2{font:800 clamp(32px,4vw,48px)/1.05 var(--d);letter-spacing:-.03em;margin:0}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
@@ -61,7 +62,13 @@ h2{font:800 clamp(32px,4vw,48px)/1.05 var(--d);letter-spacing:-.03em;margin:0}
 .pc .nm{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin-bottom:12px}
 .pc .v{font:700 24px/1 var(--d);letter-spacing:-.03em;display:block}
 .pc small{display:block;font-size:14px;color:var(--mute);margin-top:10px}
-.mv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.mv{display:block}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-bottom:28px}.cg:last-child{margin-bottom:0}
+.cg button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding-top:12px;border-top:2px solid var(--c);transition:transform .2s}
+.cg button:hover{transform:translateY(-2px)}
+.cg .lg{justify-content:flex-start}
+.cg .v{font:800 22px/1 var(--d);letter-spacing:-.03em}
+.cg svg{width:100%;height:36px;display:block}
 .mv h3{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 8px}
 .mr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;height:48px;width:100%;text-align:left;border-bottom:1px solid var(--line)}
 .mr:hover .n{text-decoration:underline}
@@ -171,7 +178,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
 @media(max-width:1080px){.hero{grid-template-columns:minmax(0,1fr);gap:48px}.cx{grid-template-columns:minmax(0,1fr);gap:48px}
  .tr{grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,1fr)) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.8fr);gap:16px}.tr .px,.tr .dd{display:none}}
 @media(max-width:760px){:root{--g:16px}nav,.upd{display:none}section{padding:64px 0}#hoy{padding:40px 0 64px}
- .ppl{column-gap:24px}.pc+.pc::before{left:-12px}.pc .v{font-size:19px}.pc small{font-size:13px}.mv{grid-template-columns:minmax(0,1fr);gap:24px}
+ .ppl{column-gap:24px}.pc+.pc::before{left:-12px}.pc .v{font-size:19px}.pc small{font-size:13px}.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}
  #tm{height:440px}
  .tr{grid-template-columns:minmax(0,1fr) 104px 64px;gap:12px;padding:12px 0}.tr .wa,.tr .gg,.tr .pr{display:none}
  .tr .mob{display:flex!important;order:1}.th .mob{display:block!important}.tr .dy{order:2}
@@ -288,8 +295,10 @@ function hero(){
  $('#hsub').textContent=`Media de las tres carteras · cotizaciones de las ${hh}`;
  $('#upd').textContent=`Actualizado a las ${hh} · retraso de unos 20 min`;
  $('#ppl').innerHTML=PEOPLE.map(p=>{const d=aggD(p.k);return`<button class="pc" data-who="${p.k}" data-scroll><span class="nm"><i class="dot" style="--c:var(--${p.k})"></i>${p.n}</span><span class="v ${cl(d)}">${sg(d,2)}</span><small>${port(p.k).length} empresas</small></button>`}).join('');
- const g=C.slice().sort((a,b)=>b.d-a.d),row=o=>`<button class="mr" data-t="${o.t}" title="${o.n}">${logo(o,44,24)}<span class="n">${o.s}</span><span class="v ${cl(o.d)}">${sg(o.d,2)}</span></button>`;
- $('#mv').innerHTML=`<div><h3>Suben más</h3>${g.slice(0,4).map(row).join('')}</div><div><h3>Bajan más</h3>${g.slice(-4).reverse().map(row).join('')}</div>`;
+ const g=C.slice().sort((a,b)=>b.d-a.d),col=o=>o.d>=0?'#14B866':'#F0443A';
+ const path=s=>{const mn=Math.min(...s),m=Math.max(...s);return s.map((v,i)=>`${i?'L':'M'}${(i/(s.length-1)*100).toFixed(1)},${(3+(1-(v-mn)/(m-mn||1))*30).toFixed(1)}`).join('')};
+ const card=o=>{const p=path([...o.w52.slice(-8),o.p]);return`<button data-t="${o.t}" title="${o.n}" style="--c:${col(o)}">${logo(o,64,26)}<span class="v ${cl(o.d)}">${sg(o.d,1)}</span><svg viewBox="0 0 100 36" preserveAspectRatio="none" aria-hidden="true"><path d="${p}L100,36L0,36Z" fill="${col(o)}" fill-opacity=".14"/><path d="${p}" fill="none" stroke="${col(o)}" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></button>`};
+ $('#mv').innerHTML=`<h3>Suben más</h3><div class="cg">${g.slice(0,4).map(card).join('')}</div><h3>Bajan más</h3><div class="cg">${g.slice(-4).reverse().map(card).join('')}</div>`;
 }
 function ind(){}
 const indAll=()=>document.querySelectorAll('.seg').forEach(ind);
