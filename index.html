@@ -175,7 +175,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  .tr .mob{display:flex!important;order:1}.th .mob{display:block!important}.tr .dy{order:2}
  .fn{display:none}.sn{display:inline}
  .cr,#cl.sec .cr{grid-template-columns:28px minmax(0,1fr) 64px;gap:8px 12px;padding:14px 0}#cl.sec .cr{grid-template-columns:minmax(0,1fr) 64px}#cl.sec .cr .bar{grid-column:1/3}.cr .bar{grid-column:2/4;grid-row:2}.cr .ls{grid-column:1/-1;grid-row:3}
- .head{margin-bottom:24px}#sheet{padding:24px 16px}.bar2 .lab{display:none}.seg button{padding:0 11px;font-size:13px}.seg.sm button{padding:0 9px}}
+ .head{margin-bottom:24px}#sheet{padding:24px 16px}.bar2 .lab{display:none}.mapb .leg+.leg{display:none}.seg button{padding:0 11px;font-size:13px}.seg.sm button{padding:0 9px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -198,7 +198,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  <div class="mapc">
   <div class="seg" data-seg></div>
   <div id="tm"></div>
-  <div class="mapb"><div class="seg sm" data-per></div><div class="leg"><span></span><b id="lgr"></b></div></div>
+  <div class="mapb"><div class="leg">Variación del día<span></span><b>−3% a +3%</b></div><div class="leg">Tamaño según peso</div></div>
  </div>
 </div></section>
 
@@ -265,7 +265,7 @@ for(const o of C){o.w.G=((o.w.A||0)+(o.w.E||0)+(o.w.P||0))/3;o.k=PEOPLE.filter(p
  const f=o.p/v;o.ser=ser.map(q=>q*f);const L=o.ser.length-1,ago=n=>o.ser[L-n];
  o.d=(rnd()+rnd()+rnd()-1.5)*3;o.r={d:o.d,'1S':(o.p/ago(1)-1)*100,'1M':(o.p/ago(4)-1)*100,'3M':(o.p/ago(13)-1)*100,'6M':(o.p/ago(26)-1)*100,YTD:(o.p/ago(49)-1)*100,'1A':(o.p/ago(52)-1)*100,'3A':(o.p/ago(156)-1)*100};
  o.w52=o.ser.slice(-52);o.max=Math.max(...o.w52);o.dd=(o.p/o.max-1)*100}
-let who='G',per='d',flt='all',sk='G',asc=false,all=false,dim='c';
+let who='G',per='YTD',flt='all',sk='G',asc=false,all=false,dim='c';
 const nf=(v,dg=1)=>v.toLocaleString('es-ES',{minimumFractionDigits:dg,maximumFractionDigits:dg});
 const sg=(v,dg=1)=>{v=Math.round(v*10**dg)/10**dg;return(v>0?'+':v<0?'−':'')+nf(Math.abs(v),dg)+'%'};
 const cl=v=>Math.abs(v)<.005?'':v>0?'pos':'neg';
@@ -290,7 +290,7 @@ function hero(){
 }
 function segs(){
  document.querySelectorAll('[data-seg]').forEach(el=>el.innerHTML=[{k:'G',n:'Grupo'},...PEOPLE].map(p=>`<button data-who="${p.k}" aria-pressed="${who===p.k}">${p.k!=='G'?`<i class="dot" style="--c:var(--${p.k})"></i>`:''}${p.n}</button>`).join(''));
- document.querySelectorAll('[data-per]').forEach(el=>el.innerHTML=PER.map(p=>`<button data-p="${p[0]}" aria-pressed="${per===p[0]}">${p[1]}</button>`).join(''));
+ document.querySelectorAll('[data-per]').forEach(el=>el.innerHTML=PER.slice(1).map(p=>`<button data-p="${p[0]}" aria-pressed="${per===p[0]}">${p[1]}</button>`).join(''));
 }
 // MAPA
 function squarify(items,x,y,w,h){const out=[];let rest=items.slice();
@@ -301,18 +301,17 @@ function squarify(items,x,y,w,h){const out=[];let rest=items.slice();
   else{const rh=S/w;let cx=x;for(const o of row){const c2=o.a/rh;out.push({...o,x:cx,y,w:c2,h:rh});cx+=c2}y+=rh;h-=rh}
   rest=rest.slice(i)}return out}
 const tiles={};
-const heat=v=>{const m=perL()[2],k=Math.max(-1,Math.min(1,v/m));return k>=0?`color-mix(in oklab,#14B866 ${Math.round(6+k*46)}%,#F7F7F4)`:`color-mix(in oklab,#F0443A ${Math.round(6-k*46)}%,#F7F7F4)`};
+const heat=v=>{const m=3,k=Math.max(-1,Math.min(1,v/m));return k>=0?`color-mix(in oklab,#14B866 ${Math.round(6+k*46)}%,#F7F7F4)`:`color-mix(in oklab,#F0443A ${Math.round(6-k*46)}%,#F7F7F4)`};
 function mapa(){
  const box=$('#tm'),W=box.clientWidth,Hh=box.clientHeight;if(!W||!Hh)return;
- const m=perL()[2];$('#lgr').textContent=`−${m}% a +${m}%`;
  const list=port(who).sort((a,b)=>b.w-a.w),tot=list.reduce((a,b)=>a+b.w,0);
  const lay=squarify(list.map(({o,w})=>({o,wt:w,a:w/tot*W*Hh})),0,0,W,Hh),seen=new Set();
  for(const r of lay){const o=r.o;seen.add(o.t);let el=tiles[o.t];
   if(!el){el=tiles[o.t]=document.createElement('button');el.className='tl';el.dataset.t=o.t;el.style.opacity=0;el.style.transform=`translate(${r.x+r.w/2}px,${r.y+r.h/2}px)`;el.style.width=el.style.height='0px';box.appendChild(el)}
-  const gw=Math.max(0,r.w-2),gh=Math.max(0,r.h-2),v=o.r[per],big=gw>92&&gh>96,mid=!big&&gw>60&&gh>66;
+  const gw=Math.max(0,r.w-2),gh=Math.max(0,r.h-2),v=o.d,big=gw>92&&gh>96,mid=!big&&gw>60&&gh>66;
   const lh=Math.round(Math.max(14,Math.min(48,gh*(big?.26:mid?.3:.44),gw*.36))),lw=Math.round(Math.min(gw*.72,lh*2.6));
   el.innerHTML=logo(o,lw,lh)+(big?`<span class="w">${nf(r.wt,1)}%</span><span class="c ${cl(v)}">${sg(v)}</span>`:mid?`<span class="c ${cl(v)}">${sg(v)}</span>`:'');
-  el.title=`${o.s} · peso ${nf(r.wt,1)}% · ${perL()[1]} ${sg(v)}`;el.style.background=heat(v);
+  el.title=`${o.s} · peso ${nf(r.wt,1)}% · día ${sg(v)}`;el.style.background=heat(v);
   requestAnimationFrame(()=>{el.style.opacity=1;el.style.transform=`translate(${r.x+1}px,${r.y+1}px)`;el.style.width=gw+'px';el.style.height=gh+'px'})}
  for(const t in tiles)if(!seen.has(t)){const el=tiles[t];el.style.opacity=0;el.style.width=el.style.height='0px'}
 }
@@ -320,8 +319,8 @@ function mapa(){
 function tabla(){
  const F={all:()=>1,3:o=>o.k.length===3,2:o=>o.k.length===2,1:o=>o.k.length===1};
  $('#flt').innerHTML=[['all','Todas'],['3','Los tres'],['2','Dos'],['1','Uno']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${flt===k}">${l} <span style="opacity:.55">${C.filter(F[k]).length}</span></button>`).join('');
- const cols=[{k:'n',l:'Empresa'},{k:'A',l:'Alfonso',c:'wa'},{k:'E',l:'Ernesto',c:'wa'},{k:'P',l:'Pablo',c:'wa'},{k:'G',l:'Grupo',c:'gg r'},{k:'p',l:'Precio',c:'px r'},{k:'d',l:'Día',c:'dy r'},{k:'r',l:per==='d'?'1S':perL()[1],c:'pr r'},{k:'dd',l:'Desde máx.',c:'dd r'}];
- const rp=per==='d'?'1S':per;
+ const cols=[{k:'n',l:'Empresa'},{k:'A',l:'Alfonso',c:'wa'},{k:'E',l:'Ernesto',c:'wa'},{k:'P',l:'Pablo',c:'wa'},{k:'G',l:'Grupo',c:'gg r'},{k:'p',l:'Precio',c:'px r'},{k:'d',l:'Día',c:'dy r'},{k:'r',l:perL()[1],c:'pr r'},{k:'dd',l:'Desde máx.',c:'dd r'}];
+ const rp=per;
  const val=o=>sk==='n'?o.n:sk==='p'?o.p:sk==='d'?o.d:sk==='r'?o.r[rp]:sk==='dd'?o.dd:(o.w[sk]||0);
  let L=C.filter(F[flt]).sort((a,b)=>{const x=val(a),y=val(b);return(typeof x==='string'?x.localeCompare(y):x-y)*(asc?1:-1)});
  const n=L.length;if(!all)L=L.slice(0,12);
@@ -398,7 +397,7 @@ const close=()=>document.body.classList.remove('open');
 // EVENTOS
 document.addEventListener('click',e=>{
  const w=e.target.closest('[data-who]');if(w){who=w.dataset.who;segs();mapa();reparto();if(w.hasAttribute('data-scroll'))$('#tm').scrollIntoView({behavior:'smooth',block:'center'});return}
- const pp=e.target.closest('[data-p]');if(pp){per=pp.dataset.p;segs();mapa();tabla();return}
+ const pp=e.target.closest('[data-p]');if(pp){per=pp.dataset.p;segs();tabla();return}
  const f=e.target.closest('[data-f]');if(f){flt=f.dataset.f;tabla();return}
  const dm=e.target.closest('[data-dim]');if(dm){dim=dm.dataset.dim;document.querySelectorAll('#dim button').forEach(b=>b.setAttribute('aria-pressed',b===dm));reparto();return}
  const so=e.target.closest('[data-s]');if(so){const k=so.dataset.s;if(sk===k)asc=!asc;else{sk=k;asc=k==='n'||k==='dd'}tabla();return}
