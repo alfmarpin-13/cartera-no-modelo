@@ -2,6 +2,7 @@
 
 La versión sale en la franja del pie de la web (`#ver` en `index.html`). Sube con cada PR.
 
+- **v0.11**: resto de la auditoría de PC: Nestlé más oscuro; cifra en más casillas del mapa; la portada cabe en 1280×800 y 1366×768; al saltar desde el menú no asoma la sección anterior; logo y hora alineados con el contenido; tabla sin sangría; cifras del día con un decimal; punto de miles en precios; las barras no vuelven a 0 al ordenar y las mínimas se ven como barra; pie de tabla con entrada; logos del Venn a tamaño óptico y zona gris suavizada.
 - **v0.10**: al pinchar una foto, la página ya no se mueve (antes, en el móvil, bajaba hasta el mapa).
 - **v0.9**: al pulsar «Ver menos» en la tabla de Empresas, la página se queda en la tabla en vez de saltar a otra sección.
 - **v0.8**: la leyenda del mapa pasa a «X suben · X bajan · X no cotizan» (de lo que se ve: grupo o persona) en lugar de la escala de color.
