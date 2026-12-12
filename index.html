@@ -312,7 +312,10 @@ const sg=(v,dg=1)=>{v=Math.round(v*10**dg)/10**dg;return(v>0?'+':v<0?'−':'')+n
 const cl=v=>Math.abs(v)<.005?'':v>0?'pos':'neg';
 const port=k=>C.filter(o=>o.w[k]).map(o=>({o,w:o.w[k]}));
 const aggD=k=>port(k).reduce((a,{o,w})=>a+o.d*w/100,0);
-const logo=(o,w,h)=>`<span class="lg" style="--lw:${w}px;--lh:${h}px">${AS.L[o.t]?`<img src="${AS.L[o.t]}" alt="${o.n}">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</span>`;
+// logos con dos versiones: [proporción corto, ruta ancho, proporción ancho]; la ancha solo si cabe con al menos 24 px de alto
+const WD={"UNH":[0.578,"logos/nyse-unh-ancho.webp",3.18]};
+const pick=(t,w,h)=>{const x=WD[t];if(!x||Math.min(h,w/x[2])<24)return AS.L[t];const b=w/h,d=r=>Math.abs(Math.log(r/b));return d(x[2])<d(x[0])?x[1]:AS.L[t]};
+const logo=(o,w,h)=>`<span class="lg" style="--lw:${w}px;--lh:${h}px">${AS.L[o.t]?`<img src="${pick(o.t,w,h)}" alt="${o.n}">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</span>`;
 const flag=c=>`<img class="fl" src="${AS.F[c]}" alt="${CN[c]}" title="${CN[c]}">`;
 const $=q=>document.querySelector(q);
 const TOP='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l4-4 3 2 5-7"/><path d="M10 4h4v4"/></svg>';
@@ -420,7 +423,7 @@ function reparto(){
 // FICHA
 function ficha(t){const o=by[t];if(!o)return;
  const mxw=Math.max(...PEOPLE.map(p=>o.w[p.k]||0),12),rank=k=>port(k).sort((a,b)=>b.w-a.w).findIndex(x=>x.o===o)+1;
- $('#sbody').innerHTML=`<div class="lg sl">${AS.L[o.t]?`<img src="${AS.L[o.t]}" alt="">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</div><h3>${o.n}</h3><div class="sx">${flag(o.c)}${CN[o.c]} · ${o.ind} · ${o.x}:${o.t}</div>
+ $('#sbody').innerHTML=`<div class="lg sl">${AS.L[o.t]?`<img src="${pick(o.t,132,56)}" alt="">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</div><h3>${o.n}</h3><div class="sx">${flag(o.c)}${CN[o.c]} · ${o.ind} · ${o.x}:${o.t}</div>
  <div class="spx"><b>${pv(o)}</b><span class="${cl(o.d)}">${sg(o.d,2)} hoy</span></div>
  <p class="sdd">${o.dd>-1?'En máximos de 52 semanas':`${sg(o.dd)} desde el máximo de 52 semanas (${pv(o,o.max)})`}</p>
  <svg id="chart"></svg>
