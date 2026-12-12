@@ -60,9 +60,9 @@ h2{font:800 clamp(32px,4vw,48px)/1.05 var(--d);letter-spacing:-.03em;margin:0}
 .seg .dot{width:8px;height:8px}
 /* hero */
 #hoy{padding:72px 0 96px}
+@media(min-width:761px){main{padding-top:0}#hoy{padding-top:150px}}
 .hero{display:grid;grid-template-columns:minmax(0,5.4fr) minmax(0,6.6fr);gap:56px;align-items:start}
-.hl{font:800 clamp(56px,7.4vw,104px)/.95 var(--d);letter-spacing:-.05em;margin:0 0 16px}
-.hsub{font-size:17px;color:var(--mute);margin:0 0 40px}
+.hl{font:800 clamp(56px,7.4vw,104px)/.95 var(--d);letter-spacing:-.05em;margin:0 0 40px}
 .ppl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:40px}
 .pc{text-align:left;padding:20px 0;position:relative}
 .pc+.pc::before{content:'';position:absolute;left:-20px;top:0;bottom:0;width:1px;background:var(--line)}
@@ -222,11 +222,10 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
 </div></header>
 
 <main>
-<section id="hoy"><div class="wrap hero">
+<section id="hoy" class="alt"><div class="wrap hero">
  <div>
   <p class="kick">El grupo hoy</p>
   <h1 class="hl" id="gday">0,00%</h1>
-  <p class="hsub" id="hsub"></p>
   <div class="ppl" id="ppl"></div>
   <div class="mv" id="mv"></div>
  </div>
@@ -237,19 +236,19 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  </div>
 </div></section>
 
-<section id="empresas" class="alt"><div class="wrap">
+<section id="empresas"><div class="wrap">
  <div class="head rv"><div><p class="kick">Empresas</p><h2>Quién tiene qué, y cuánto</h2></div></div>
  <div class="bar2 rv"><div class="seg" id="flt"></div><div class="lab">Rentabilidad<div class="seg sm" data-per></div></div></div>
  <div class="tb rv" id="tb"></div>
  <div class="tfoot"><span id="tcount"></span><button class="more" id="more">Ver todas</button></div>
 </div></section>
 
-<section id="cruce"><div class="wrap">
+<section id="cruce" class="alt"><div class="wrap">
  <div class="head rv"><div><p class="kick">Cruce</p><h2>Lo que compartís</h2></div></div>
  <div class="cx"><div id="vn" class="rv"></div><div class="pairs rv" id="pairs"></div></div>
 </div></section>
 
-<section id="reparto" class="alt"><div class="wrap">
+<section id="reparto"><div class="wrap">
  <div class="head rv"><div><p class="kick">Reparto</p><h2>Dónde está el peso</h2></div></div>
  <div class="bar2 rv"><div class="seg" id="dim"><button data-dim="c" aria-pressed="true">Países</button><button data-dim="s" aria-pressed="false">Sectores</button></div><div class="seg" data-seg></div></div>
  <div id="cl" class="rv"></div>
@@ -328,7 +327,6 @@ const now=new Date(),q=new Date(now-20*60000),hh=q.toLocaleTimeString('es-ES',{h
 function hero(){
  const gd=aggD('G'),big=$('#gday');big.className='hl '+cl(gd);
  const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/1000),e=1-(1-k)**3;big.textContent=sg(gd*e,2);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
- $('#hsub').textContent=`Media de las tres carteras · cotizaciones de las ${hh}`;
  $('#upd').innerHTML=`<i></i>${hh}`;$('#upd').title=`Cotizaciones de las ${hh} (Google Finance, unos 20 min de retraso)`;
  $('#ppl').innerHTML=PEOPLE.map(p=>{const d=aggD(p.k);return`<button class="pc" data-who="${p.k}" data-scroll><span class="nm"><i class="dot" style="--c:var(--${p.k})"></i>${p.n}</span><span class="v ${cl(d)}">${sg(d,2)}</span><small>${port(p.k).length} empresas</small></button>`}).join('');
  const g=C.slice().sort((a,b)=>b.d-a.d),col=o=>o.d>=0?'#14B866':'#F0443A';
