@@ -109,9 +109,9 @@ transition:transform .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.
 .tl .w{font:700 15px/1 var(--d);letter-spacing:-.02em}
 .tl .c{font-size:13px;font-weight:600}
 .tl .c.pos,.tl .w.pos{color:#0A5C35}.tl .c.neg,.tl .w.neg{color:#A3170F}
-.mapb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mapb{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 .leg{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);white-space:nowrap}
-.leg span{width:120px;height:8px;border-radius:9px;background:linear-gradient(90deg,#F39A93,#F7F7F4,#8ED9B1)}
+.leg{gap:18px;font-size:14px}.leg span{display:inline-flex;align-items:center;gap:7px}.leg em{font-style:normal}.leg b{color:var(--ink);font-weight:600}.leg i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 /* tabla */
 .tb{border-top:1px solid var(--line2)}
 .tr{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,.95fr)) minmax(0,.7fr) minmax(0,.9fr) minmax(0,.7fr) minmax(0,.7fr) minmax(0,1.1fr);align-items:center;gap:24px;min-height:68px;padding:0 8px;border-bottom:1px solid var(--line);width:100%;text-align:left}
@@ -249,7 +249,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  </div>
  <div class="mapc">
   <div id="tm"></div>
-  <div class="mapb"><div class="leg">Variación del día<span></span><b>−5% a +5%</b></div></div>
+  <div class="mapb"><div class="leg" id="cnt"></div></div>
  </div>
 </div></section>
 
@@ -271,7 +271,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.7</span></footer>
+<footer><span id="ver">Versión 0.8</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -395,6 +395,9 @@ function pinta(entra){
   const to=`translate(${r.x+1}px,${r.y+1}px)`;el.dataset.to=to;
   if(entra){el.style.opacity=1;el.style.transform=to+' scale(.94)';el.style.width=gw+'px';el.style.height=gh+'px'}
   else requestAnimationFrame(()=>{el.style.opacity=1;el.style.transform=to;el.style.width=gw+'px';el.style.height=gh+'px'})}
+ // leyenda: cuántas suben, bajan y no cotizan (sin cambio o sin dato) de lo que se ve
+ {const L=port(who).map(x=>x.o),su=L.filter(o=>o.d>0).length,ba=L.filter(o=>o.d<0).length,no=L.length-su-ba;
+  $('#cnt').innerHTML=`<span><i style="--c:#14B866"></i><em><b>${su}</b> suben</em></span><span><i style="--c:#F0443A"></i><em><b>${ba}</b> bajan</em></span><span><i style="--c:#C9C8C2"></i><em><b>${no}</b> no ${no===1?'cotiza':'cotizan'}</em></span>`}
  for(const t in tiles)if(!seen.has(t)){const el=tiles[t];el.style.opacity=0;el.style.width=el.style.height='0px';delete el.dataset.to}
 }
 // TABLA
