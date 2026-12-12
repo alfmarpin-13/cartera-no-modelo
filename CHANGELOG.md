@@ -2,6 +2,7 @@
 
 La versión sale en la franja del pie de la web (`#ver` en `index.html`). Sube con cada PR.
 
+- **v0.12**: precios y porcentajes reales. La web lee la hoja «Auxiliar No Modelo» a través de su script: precio, % del día y de cada plazo, «Desde máx.» y el gráfico de 52 semanas de la ficha. Guarda la última lectura en el navegador para enseñarla al abrir y la refresca al momento. Qué empresas tiene cada uno y sus pesos siguen siendo de ejemplo.
 - **v0.10**: al pinchar una foto, la página ya no se mueve (antes, en el móvil, bajaba hasta el mapa).
 - **v0.9**: al pulsar «Ver menos» en la tabla de Empresas, la página se queda en la tabla en vez de saltar a otra sección.
 - **v0.8**: la leyenda del mapa pasa a «X suben · X bajan · X no cotizan» (de lo que se ve: grupo o persona) en lugar de la escala de color.
