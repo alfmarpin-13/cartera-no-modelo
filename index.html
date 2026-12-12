@@ -76,9 +76,9 @@ h2{font:800 clamp(32px,4vw,48px)/1.05 var(--d);letter-spacing:-.03em;margin:0}
 .mv>div{display:flex;flex-direction:column}
 .mv h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:15px;font-weight:600;color:var(--mute)}
 .mv h3 svg{width:14px;height:14px;flex:none}
-.mv button{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;min-height:56px;width:100%;border-top:1px solid var(--line)}
+.mv button{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:1;min-height:44px;width:100%;border-top:1px solid var(--line)}
 .mv .lg{justify-content:flex-start}
-.mv .v{font:800 26px/1 var(--d);letter-spacing:-.04em;transition:transform .2s}
+.mv .v{font:700 16px/1 var(--d);letter-spacing:-.02em;transition:transform .2s}
 .mv button:hover .v{transform:translateX(-3px)}
 @media(min-width:1081px){.hero{align-items:stretch}.hero>div:first-child{display:flex;flex-direction:column}}
 .mr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;height:48px;width:100%;text-align:left;border-bottom:1px solid var(--line)}
@@ -189,7 +189,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
 @media(max-width:1080px){.hero{grid-template-columns:minmax(0,1fr);gap:48px}.cx{grid-template-columns:minmax(0,1fr);gap:48px}
  .tr{grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,1fr)) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.8fr);gap:16px}.tr .px,.tr .dd{display:none}}
 @media(max-width:760px){:root{--g:16px}nav,.upd{display:none}section{padding:64px 0}#hoy{padding:40px 0 64px}
- .ppl{column-gap:12px}.pc .v{font-size:19px}.pc .av{width:48px;height:48px;font-size:19px}.mv{column-gap:24px}.mv .v{font-size:20px}
+ .ppl{column-gap:12px}.pc .v{font-size:19px}.pc .av{width:48px;height:48px;font-size:19px}.mv{column-gap:24px}
  #tm{height:440px}
  .tr{grid-template-columns:minmax(0,1fr) 104px 64px;gap:12px;padding:12px 0}.tr .wa,.tr .gg,.tr .pr{display:none}
  .tr .mob{display:flex!important;order:1}.th .mob{display:block!important}.tr .dy{order:2}
@@ -334,9 +334,9 @@ function hero(){
  $('#upd').innerHTML=`<i></i>${hh}`;$('#upd').title=`Cotizaciones de las ${hh} (Google Finance, unos 20 min de retraso)`;
  $('#ppl').innerHTML=PEOPLE.map(p=>{const d=aggD(p.k);return`<button class="pc" data-who="${p.k}" data-scroll><span class="av" style="--c:var(--${p.k})">${p.foto?`<img src="${p.foto}" alt="">`:p.n[0]}</span><span class="nm">${p.n} <span>· ${port(p.k).length}</span></span><span class="v ${cl(d)}">${sg(d,2)}</span></button>`}).join('');
  const g=C.slice().sort((a,b)=>b.d-a.d),col=o=>o.d>=0?'#14B866':'#F0443A';
- const up=g.slice(0,4),dn=g.slice(-4).reverse();
+ const up=g.slice(0,6),dn=g.slice(-6).reverse();
  const ar=u=>`<svg viewBox="0 0 14 14" fill="${u?'#14B866':'#F0443A'}" aria-hidden="true"><path d="${u?'M7 2l6 9H1z':'M7 12L1 3h12z'}"/></svg>`;
- const row=o=>`<button data-t="${o.t}" title="${o.n}">${logo(o,72,28)}<span class="v ${cl(o.d)}">${sg(o.d,1)}</span></button>`;
+ const row=o=>`<button data-t="${o.t}" title="${o.n}">${logo(o,56,22)}<span class="v ${cl(o.d)}">${sg(o.d,1)}</span></button>`;
  $('#mv').innerHTML=`<div>${'<h3>'+ar(1)+'Suben más</h3>'}${up.map(row).join('')}</div><div>${'<h3>'+ar(0)+'Bajan más</h3>'}${dn.map(row).join('')}</div>`;
 }
 function ind(){}
