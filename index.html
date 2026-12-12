@@ -97,7 +97,7 @@ transition:transform .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.
 #tm.sw .tl{opacity:0!important;transition:opacity .16s}#tm.nt .tl{transition:none!important}
 .tl .w{font:700 15px/1 var(--d);letter-spacing:-.02em}
 .tl .c{font-size:13px;font-weight:600}
-.tl .c.pos{color:#0A5C35}.tl .c.neg{color:#A3170F}
+.tl .c.pos,.tl .w.pos{color:#0A5C35}.tl .c.neg,.tl .w.neg{color:#A3170F}
 .mapb{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .leg{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);white-space:nowrap}
 .leg span{width:120px;height:8px;border-radius:9px;background:linear-gradient(90deg,#F39A93,#F7F7F4,#8ED9B1)}
@@ -262,7 +262,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span id="ver">v0.4</span></div></footer>
+<footer><div class="wrap"><span id="ver">v0.5</span></div></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -362,7 +362,7 @@ function squarify(items,x,y,w,h){const out=[];let rest=items.slice();
   else{const rh=S/w;let cx=x;for(const o of row){const c2=o.a/rh;out.push({...o,x:cx,y,w:c2,h:rh});cx+=c2}y+=rh;h-=rh}
   rest=rest.slice(i)}return out}
 const tiles={};
-const heat=v=>{const m=5,k=Math.max(-1,Math.min(1,v/m));return k>=0?`color-mix(in oklab,#14B866 ${Math.round(6+k*46)}%,#F7F7F4)`:`color-mix(in oklab,#F0443A ${Math.round(6-k*46)}%,#F7F7F4)`};
+const heat=v=>{const m=5,k=Math.sign(v)*Math.sqrt(Math.min(1,Math.abs(v)/m));return k>=0?`color-mix(in oklab,#14B866 ${Math.round(6+k*46)}%,#F7F7F4)`:`color-mix(in oklab,#F0443A ${Math.round(6-k*46)}%,#F7F7F4)`};
 // al cambiar de persona: fundido corto de salida, recolocación sin animar y entrada suave (sin solapes ni saltos)
 let mapT=0;
 function mapa(fade){
@@ -375,9 +375,9 @@ function pinta(entra){
  const lay=squarify(list.map(({o,w})=>({o,wt:w,a:w/tot*W*Hh})),0,0,W,Hh),seen=new Set();
  for(const r of lay){const o=r.o;seen.add(o.t);let el=tiles[o.t];
   if(!el){el=tiles[o.t]=document.createElement('button');el.className='tl';el.dataset.t=o.t;el.style.opacity=0;el.style.transform=`translate(${r.x+r.w/2}px,${r.y+r.h/2}px)`;el.style.width=el.style.height='0px';box.appendChild(el)}
-  const gw=Math.max(0,r.w-2),gh=Math.max(0,r.h-2),v=o.d,big=gw>92&&gh>96,mid=!big&&gw>60&&gh>66;
-  const lh=Math.round(Math.max(14,Math.min(48,gh*(big?.26:mid?.3:.44),gw*.36))),lw=Math.round(Math.min(gw*.72,lh*2.6));
-  el.innerHTML=logo(o,lw,lh)+(big?`<span class="w">${nf(r.wt,1)}%</span><span class="c ${cl(v)}">${sg(v)}</span>`:mid?`<span class="c ${cl(v)}">${sg(v)}</span>`:'');
+  const gw=Math.max(0,r.w-2),gh=Math.max(0,r.h-2),v=o.d,big=gw>92&&gh>96,mid=!big&&gw>=40&&gh>=42;
+  const lh=Math.round(Math.max(14,Math.min(48,gh*(big?.3:mid?.34:.44),gw*.36))),lw=Math.round(Math.min(gw*.72,lh*2.6));
+  el.innerHTML=logo(o,lw,lh)+(big?`<span class="w ${cl(v)}">${sg(v)}</span>`:mid?`<span class="c ${cl(v)}">${sg(v)}</span>`:'');
   el.title=`${o.s} · peso ${nf(r.wt,1)}% · día ${sg(v)}`;el.style.background=heat(v);
   const to=`translate(${r.x+1}px,${r.y+1}px)`;el.dataset.to=to;
   if(entra){el.style.opacity=1;el.style.transform=to+' scale(.94)';el.style.width=gw+'px';el.style.height=gh+'px'}
