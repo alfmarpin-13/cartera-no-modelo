@@ -2,6 +2,7 @@
 
 La versión sale en la franja del pie de la web (`#ver` en `index.html`). Sube con cada PR.
 
+- **v0.10**: al pinchar una foto, la página ya no se mueve (antes, en el móvil, bajaba hasta el mapa).
 - **v0.9**: al pulsar «Ver menos» en la tabla de Empresas, la página se queda en la tabla en vez de saltar a otra sección.
 - **v0.8**: la leyenda del mapa pasa a «X suben · X bajan · X no cotizan» (de lo que se ve: grupo o persona) en lugar de la escala de color.
 - **v0.7** (PR 8): logo de la barra más grande (26 px de alto en vez de 18) y con más aire entre el asterisco y «No Modelo» (12 px en vez de 4,5).

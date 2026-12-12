@@ -271,7 +271,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.9</span></footer>
+<footer><span id="ver">Versión 0.10</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -346,7 +346,7 @@ function hero(){
  const gd=aggD('G'),big=$('#gday');big.className='hl '+cl(gd);
  const t0=performance.now(),step=t=>{const k=Math.min(1,(t-t0)/1000),e=1-(1-k)**3;big.textContent=sg(gd*e,2);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
  $('#upd').innerHTML=`<i></i>${hh}`;$('#upd').title=`Cotizaciones de las ${hh} (Google Finance, unos 20 min de retraso)`;
- $('#ppl').innerHTML=PEOPLE.map(p=>{const d=aggD(p.k);return`<button class="pc" data-who="${p.k}" data-scroll><span class="av" style="--c:var(--${p.k})">${p.foto?`<img src="${p.foto}" alt="" draggable="false">`:p.n[0]}</span><span class="x" aria-label="Volver al grupo"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6M8 2L2 8"/></svg></span><span class="nm">${p.n} <span>· ${port(p.k).length}</span></span><span class="v ${cl(d)}">${sg(d,2)}</span></button>`}).join('');
+ $('#ppl').innerHTML=PEOPLE.map(p=>{const d=aggD(p.k);return`<button class="pc" data-who="${p.k}"><span class="av" style="--c:var(--${p.k})">${p.foto?`<img src="${p.foto}" alt="" draggable="false">`:p.n[0]}</span><span class="x" aria-label="Volver al grupo"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6M8 2L2 8"/></svg></span><span class="nm">${p.n} <span>· ${port(p.k).length}</span></span><span class="v ${cl(d)}">${sg(d,2)}</span></button>`}).join('');
  mvs()}
 // Suben y Bajan: del grupo o de la persona elegida
 function mvs(){
@@ -488,7 +488,7 @@ function chart(o){
 const close=()=>document.body.classList.remove('open');
 // EVENTOS
 document.addEventListener('click',e=>{
- const w=e.target.closest('[data-who]');if(w){let k=w.dataset.who;if(w.classList.contains('pc')&&k===who)k='G';if(k===who)return;who=k;segs();mapa(1);reparto();mvs();if(w.hasAttribute('data-scroll')){const r=$('#tm').getBoundingClientRect();if(r.top<80||r.bottom>innerHeight)$('#tm').scrollIntoView({behavior:'smooth',block:'center'})}return}
+ const w=e.target.closest('[data-who]');if(w){let k=w.dataset.who;if(w.classList.contains('pc')&&k===who)k='G';if(k===who)return;who=k;segs();mapa(1);reparto();mvs();return}
  const pp=e.target.closest('[data-p]');if(pp){per=pp.dataset.p;segs();tabla();return}
  const f=e.target.closest('[data-f]');if(f){flt=f.dataset.f;tabla();return}
  const dm=e.target.closest('[data-dim]');if(dm){dim=dm.dataset.dim;document.querySelectorAll('#dim button').forEach(b=>b.setAttribute('aria-pressed',b===dm));ind($('#dim'));reparto();return}
