@@ -123,7 +123,8 @@ section.alt .bar{background:#E2E1DB}
 .more:hover{border-color:var(--ink)}
 /* cruce */
 .cx{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
-#vn{position:relative;aspect-ratio:1/.92;width:100%}
+#vn{position:relative;aspect-ratio:1/1;width:100%}
+@media(min-width:1081px){#vn{max-height:max(420px,calc(100svh - 324px))}.cx{align-items:stretch}#pairs{justify-content:space-between;gap:20px}}
 .ci{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--c) 9%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 60%,transparent)}
 .vl{position:absolute;font:700 15px/1 var(--d);color:var(--c);transform:translate(-50%,-50%);white-space:nowrap}
 .vl[data-w=P]{color:var(--Pt)}
@@ -144,16 +145,15 @@ section.alt .bar{background:#E2E1DB}
 /* reparto */
 .cr{display:grid;grid-template-columns:28px 170px minmax(0,1fr) 72px minmax(0,1.3fr);align-items:center;gap:24px;min-height:64px;border-bottom:1px solid var(--line2)}
 #cl{border-top:1px solid var(--line2)}
-#cl.sec .cr{grid-template-columns:170px minmax(0,1fr) 72px minmax(0,1.3fr)}
-#cl.sec .cr>span:first-child{display:none}
 .cr .fl{width:28px;height:28px}
 .cr .nm{font-weight:600;font-size:15px}
 .cr .bar{height:10px}
 .cr .p{font:700 17px/1 var(--d);text-align:right;letter-spacing:-.02em}
-.cr .ls{display:flex;gap:20px;align-items:center;overflow:hidden;mask:linear-gradient(90deg,#000 85%,transparent)}
+.cr .ls{display:flex;gap:20px;align-items:center;overflow:hidden}
+.cr .ls .mo{flex:none;font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
 .cr .ls button{flex:none}.cr .ls .lg{width:auto}.cr .ls .lg img{width:auto;height:auto;max-height:24px;max-width:64px}
 footer{padding:40px 0;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .wrap{display:flex;justify-content:flex-end}
 /* ficha */
 #scrim{position:fixed;inset:0;background:rgba(14,15,18,.35);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
 #sheet{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:#fff;z-index:31;transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.9,.2,1);padding:32px;overflow:auto}
@@ -191,7 +191,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  .tr{grid-template-columns:minmax(0,1fr) 104px 64px;gap:12px;padding:12px 0}.tr .wa,.tr .gg,.tr .pr{display:none}
  .tr .mob{display:flex!important;order:1}.th .mob{display:block!important}.tr .dy{order:2}
  .fn{display:none}.sn{display:inline}
- .cr,#cl.sec .cr{grid-template-columns:28px minmax(0,1fr) 64px;gap:8px 12px;padding:14px 0}#cl.sec .cr{grid-template-columns:minmax(0,1fr) 64px}#cl.sec .cr .bar{grid-column:1/3}.cr .bar{grid-column:2/4;grid-row:2}.cr .ls{grid-column:1/-1;grid-row:3}
+ .cr,#cl.sec .cr{grid-template-columns:28px minmax(0,1fr) 64px;gap:8px 12px;padding:14px 0}#cl.sec .cr{grid-template-columns:minmax(0,1fr) 64px}#cl.sec .cr>span:first-child{display:none}#cl.sec .cr .bar{grid-column:1/3}.cr .bar{grid-column:2/4;grid-row:2}.cr .ls{grid-column:1/-1;grid-row:3}
  .head{margin-bottom:24px}#sheet{padding:24px 16px}.bar2 .lab{display:none}.mapb .leg+.leg{display:none}.seg button{padding:0 11px;font-size:13px}.seg.sm button{padding:0 9px}}
 /* móvil: barra inferior con 4 apartados */
 .tabs{display:none}
@@ -254,7 +254,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span>Maqueta con datos de ejemplo. Cotizaciones de Google Finance con unos 20 minutos de retraso.</span><span>Solo pesos en %. Nunca importes.</span></div></footer>
+<footer><div class="wrap"><span id="ver">v0.3</span></div></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -387,7 +387,7 @@ function tabla(){
 function cruce(){
  const vn=$('#vn'),S=vn.clientWidth,SH=vn.clientHeight;if(!S)return;
  const groups={};for(const o of C)(groups[o.k]=groups[o.k]||[]).push(o);for(const k in groups)groups[k].sort((a,b)=>b.w.G-a.w.G);
- const u=Math.min(S,SH/.92),ox=(S-u)/2,r=u*.33,cs={A:[ox+u*.355,u*.37],E:[ox+u*.645,u*.37],P:[ox+u*.5,u*.62]};let res;
+ const u=Math.min(S,SH),ox=0,r=u*.33,cs={A:[ox+u*.355,u*.37],E:[ox+u*.645,u*.37],P:[ox+u*.5,u*.62]};let res;
  for(let c=Math.round(u*.09);c>=14;c--){const sx=c*1.7,sy=c*1.1,m=c*.85+4,pts={};let row=0;
   for(let y=sy/2;y<SH;y+=sy,row++)for(let x=ox+(row%2?sx:sx/2);x<ox+u;x+=sx){let key='',ok=true;
    for(const p of 'AEP'){const d=Math.hypot(x-cs[p][0],y-cs[p][1]);if(d<r-m)key+=p;else if(d<r+m){ok=false;break}}
@@ -417,9 +417,14 @@ function reparto(){
  const rows=Object.values(m).sort((a,b)=>b.w-a.w),mx=rows[0].w,col=who==='G'?'var(--ink)':`var(--${who})`;
  $('#cl').className=dim==='s'?'sec in':'in';
  $('#cl').innerHTML=rows.map(r=>`<div class="cr">${dim==='c'?flag(r.g):'<span></span>'}<span class="nm">${dim==='c'?CN[r.g]:r.g}</span><div class="bar"><i data-w="${r.w/mx*100}" style="--c:${col}"></i></div><span class="p">${nf(r.w,1)}%</span><div class="ls">${r.os.sort((a,b)=>b.w[who]-a.w[who]).map(o=>`<button data-t="${o.t}" title="${o.n}">${logo(o,64,24)}</button>`).join('')}</div></div>`).join('');
+ fitLs();Promise.all([...$('#cl').querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(fitLs);
  const N=Math.max(...['G','A','E','P'].flatMap(k=>['c','sec'].map(f=>new Set(port(k).map(x=>x.o[f])).size))),r1=$('#cl .cr');if(r1)$('#cl').style.minHeight=(N*r1.offsetHeight+2)+'px';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#cl .bar i').forEach(i=>i.style.width=i.dataset.w+'%')));
 }
+function fitLs(){document.querySelectorAll('#cl .ls').forEach(ls=>{ls.querySelector('.mo')?.remove();const bs=[...ls.querySelectorAll('button')];bs.forEach(b=>b.hidden=false);
+ const W=ls.clientWidth;if(!W)return;const L=ls.getBoundingClientRect().left,end=b=>b.getBoundingClientRect().right-L;
+ if(end(bs[bs.length-1])<=W)return;let k=bs.length;const fits=n=>end(bs[n-1])+20+44<=W;while(k>0&&!fits(k))k--;
+ const rest=bs.slice(k);rest.forEach(b=>b.hidden=true);ls.insertAdjacentHTML('beforeend',`<span class="mo" title="${rest.map(b=>b.title).join(', ')}">+${rest.length}</span>`)})}
 // FICHA
 function ficha(t){const o=by[t];if(!o)return;
  const mxw=Math.max(...PEOPLE.map(p=>o.w[p.k]||0),12),rank=k=>port(k).sort((a,b)=>b.w-a.w).findIndex(x=>x.o===o)+1;
