@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>No Modelo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
@@ -27,7 +29,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
 header .wrap{height:64px;display:flex;align-items:center;gap:32px}
 .brand{font:800 17px/1 var(--d);letter-spacing:-.02em;display:flex;align-items:center;gap:10px;white-space:nowrap}
-.brand i{display:flex;gap:3px}.brand i span{width:8px;height:20px;border-radius:3px;background:var(--c)}
+.brand img{display:block;height:18px;width:auto}
 nav{display:flex;gap:4px;margin-right:auto}
 nav a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:99px;transition:color .2s,background .2s}
 nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);background:var(--alt)}
@@ -222,7 +224,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
 </head>
 <body>
 <header><div class="wrap">
- <div class="brand"><i><span style="--c:var(--A)"></span><span style="--c:var(--E)"></span><span style="--c:var(--P)"></span></i>No Modelo</div>
+ <div class="brand"><img src="logo.svg" alt="No Modelo" width="130" height="18"></div>
  <nav id="nav"><a href="#hoy">Hoy</a><a href="#empresas">Empresas</a><a href="#cruce">Cruce</a><a href="#reparto">Reparto</a></nav>
  <span class="upd" id="upd"></span>
 </div></header>
@@ -260,7 +262,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><span id="ver">v0.3</span></div></footer>
+<footer><div class="wrap"><span id="ver">v0.4</span></div></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
