@@ -271,7 +271,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.8</span></footer>
+<footer><span id="ver">Versión 0.9</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -494,7 +494,8 @@ document.addEventListener('click',e=>{
  const dm=e.target.closest('[data-dim]');if(dm){dim=dm.dataset.dim;document.querySelectorAll('#dim button').forEach(b=>b.setAttribute('aria-pressed',b===dm));ind($('#dim'));reparto();return}
  const so=e.target.closest('[data-s]');if(so){const k=so.dataset.s;if(sk===k)asc=!asc;else{sk=k;asc=k==='n'||k==='dd'}tabla();return}
  const t=e.target.closest('[data-t]');if(t){ficha(t.dataset.t);return}});
-$('#more').addEventListener('click',()=>{all=!all;tabla()});
+// al plegar la tabla, el botón se queda en el mismo sitio de la pantalla (no salta a otra sección)
+$('#more').addEventListener('click',()=>{const b=$('#more'),y0=b.getBoundingClientRect().top;all=!all;tabla();if(!all){const d=b.getBoundingClientRect().top-y0;if(Math.abs(d)>1)scrollTo({top:scrollY+d,behavior:'instant'})}});
 $('#scrim').addEventListener('click',close);$('#x').addEventListener('click',close);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 // fotos y logos no se arrastran; el anillo de foco solo con teclado

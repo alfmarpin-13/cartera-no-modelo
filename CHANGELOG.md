@@ -2,6 +2,7 @@
 
 La versión sale en la franja del pie de la web (`#ver` en `index.html`). Sube con cada PR.
 
+- **v0.9**: al pulsar «Ver menos» en la tabla de Empresas, la página se queda en la tabla en vez de saltar a otra sección.
 - **v0.8**: la leyenda del mapa pasa a «X suben · X bajan · X no cotizan» (de lo que se ve: grupo o persona) en lugar de la escala de color.
 - **v0.7** (PR 8): logo de la barra más grande (26 px de alto en vez de 18) y con más aire entre el asterisco y «No Modelo» (12 px en vez de 4,5).
 - **v0.6** (PR 7): las fotos de la portada filtran: al pinchar una persona cambian el mapa y Suben/Bajan (solo sus empresas) y las demás se atenúan; la foto elegida lleva un aspa y se vuelve al grupo pinchándola otra vez o en la cifra grande. Fuera el selector de encima del mapa (el mapa crece para seguir alineado) y la frase «Tamaño según peso». Fotos y logos no se pueden arrastrar y el recuadro de foco solo sale con teclado. Menú de arriba con una sola pastilla que se desliza directa al apartado pinchado. La versión sale como «Versión 0.6» en una franja centrada al pie.
