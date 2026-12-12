@@ -271,7 +271,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.10</span></footer>
+<footer><span id="ver">Versión 0.12</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -324,9 +324,20 @@ for(const o of C){o.w.G=((o.w.A||0)+(o.w.E||0)+(o.w.P||0))/3;o.k=PEOPLE.filter(p
  const f=o.p/v;o.ser=ser.map(q=>q*f);const L=o.ser.length-1,ago=n=>o.ser[L-n];
  o.d=(rnd()+rnd()+rnd()-1.5)*3;o.r={d:o.d,'1S':(o.p/ago(1)-1)*100,'1M':(o.p/ago(4)-1)*100,'3M':(o.p/ago(13)-1)*100,'6M':(o.p/ago(26)-1)*100,YTD:(o.p/ago(49)-1)*100,'1A':(o.p/ago(52)-1)*100,'3A':(o.p/ago(156)-1)*100};
  o.w52=o.ser.slice(-52);o.max=Math.max(...o.w52);o.dd=(o.p/o.max-1)*100}
+// DATOS DE MERCADO REALES: hoja «Auxiliar No Modelo» a través de su Apps Script (solo lectura, sin clave).
+// Se guarda la última respuesta buena en el navegador: se pinta con ella al abrir y luego se refresca.
+// Las empresas que no están en la hoja se quedan con los datos de ejemplo.
+const MKT='https://script.google.com/macros/s/AKfycbyNthlSTDTZOY26-VfEIo-JjwL5kCpY4O_9XmS986WbMJdS0HLJrUmJHW6XI6fkE1ZF7w/exec',MKT_K='nm-mercado',ALIAS={'TYO:7974':'VIE:NTO'};
+function mercado(j){
+ const m={};for(const e of (j&&j.empresas)||[])m[e.ticker]=e;
+ for(const o of C){const k=o.x+':'+o.t,e=m[ALIAS[k]||k];if(!e||e.precio==null)continue;
+  const f=e.moneda==='GBP'?100:1;o.cur=e.moneda==='GBP'?'GBX':e.moneda;o.p=e.precio*f;o.d=e.r.d;o.r=Object.assign({},e.r);
+  o.w52=e.serie&&e.serie.length?e.serie.map(v=>v*f):[o.p];
+  o.dd=e.max52!=null?e.max52:(o.p/Math.max(o.p,...o.w52)-1)*100;o.max=o.p/(1+o.dd/100)}}
+let mkt=null;try{mkt=localStorage.getItem(MKT_K);if(mkt)mercado(JSON.parse(mkt))}catch(e){mkt=null}
 let who='G',per='YTD',flt='all',sk='G',asc=false,all=false,dim='c';
 const nf=(v,dg=1)=>v.toLocaleString('es-ES',{minimumFractionDigits:dg,maximumFractionDigits:dg});
-const sg=(v,dg=1)=>{v=Math.round(v*10**dg)/10**dg;return(v>0?'+':v<0?'−':'')+nf(Math.abs(v),dg)+'%'};
+const sg=(v,dg=1)=>{if(v==null)return'—';v=Math.round(v*10**dg)/10**dg;return(v>0?'+':v<0?'−':'')+nf(Math.abs(v),dg)+'%'};
 const cl=v=>Math.abs(v)<.005?'':v>0?'pos':'neg';
 const port=k=>C.filter(o=>o.w[k]).map(o=>({o,w:o.w[k]}));
 const aggD=k=>port(k).reduce((a,{o,w})=>a+o.d*w/100,0);
@@ -522,6 +533,12 @@ addEventListener('resize',()=>{const a=links.find(a=>a.classList.contains('on'))
 try{document.fonts.ready.then(()=>{const a=links.find(a=>a.classList.contains('on'));if(a)marca(a.getAttribute('href').slice(1),0)})}catch(e){}
 addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);spy();
 segs();hero();tabla();pairs();reparto();
+// refresco con los datos del momento (sin repetir la animación de la cifra grande)
+{const t0=Date.now();fetch(MKT).then(r=>r.json()).then(j=>{if(!j||!j.empresas)return;const txt=JSON.stringify(j);
+ try{localStorage.setItem(MKT_K,txt)}catch(e){}if(txt===mkt)return;
+ setTimeout(()=>{mercado(j);const big=$('#gday'),gd=aggD('G');big.className='hl '+cl(gd);big.textContent=sg(gd,2);
+  document.querySelectorAll('#ppl .pc').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
+  mvs();mapa(1);tabla()},Math.max(0,1200-(Date.now()-t0)))}).catch(()=>{})}
 // MÓVIL: pestañas inferiores
 {const tabs=$('#tabs'),bt=[...tabs.querySelectorAll('[data-tab]')],mq=matchMedia('(max-width:760px)'),pos={},seen={};let tab='hoy';
  const bar=()=>{const b=bt.find(x=>x.dataset.tab===tab);tabs.querySelector('.ind').style.transform=`translateX(${b.offsetLeft+(b.offsetWidth-28)/2}px)`};
