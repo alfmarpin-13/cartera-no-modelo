@@ -1,0 +1,17 @@
+{
+  "name": "No Modelo",
+  "short_name": "No Modelo",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png?v=13",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
