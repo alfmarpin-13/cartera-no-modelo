@@ -2,6 +2,7 @@
 
 La versión sale en la franja del pie de la web (`#ver` en `index.html`). Sube con cada PR.
 
+- **v0.20**: tabla de Empresas en PC con todas las columnas a la vista y sin selector de plazo: vuelve Precio y salen Día, 1S, 1M, 3M, 6M, YTD, 1A y 3A a la vez (se queda el minigráfico del año). En el iPhone y en pantallas estrechas sigue el selector, porque no caben.
 - **v0.19**: barra de arriba plana y a lo ancho, sin línea debajo y con la sección marcada con un subrayado, en lugar de la pastilla flotante con sombra. En el iPhone es más baja (52 px) y el contenido empieza antes. Colores y fondo, igual.
 - **v0.18**: fuera la línea gris entre secciones; siguen sin difuminado.
 - **v0.17**: cambios de la auditoría funcional. La barra dice de cuándo son los datos (hora de la hoja, también en el iPhone; «Cerrado» y «El grupo el viernes» fuera de sesión; la empresa que aún no ha cotizado hoy no cuenta y sale en gris) y la web pide datos otra vez al volver a la app; manifest para abrirla como app. Una sola persona para toda la web: las fotos también en Empresas y Reparto, en lugar de «Todas · Los tres · Dos · Uno» y del selector de Reparto. Tabla del iPhone con la cifra del peso, «Peso» ordenable y el plazo a la vista. Nunca «+N»: en Reparto y Cruce salen todos los logos, más pequeños y en varias líneas si hace falta. Cada empresa tiene su enlace (#ASML), Atrás cierra la ficha y hay botón de compartir. Divisas en Reparto. Minigráfico del año en lugar de Precio en la tabla del PC. Secciones separadas por una línea, sin difuminado.
