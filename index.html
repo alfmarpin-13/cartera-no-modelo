@@ -306,11 +306,11 @@ h2{text-wrap:balance}
 
 <section id="reparto"><div class="wrap">
  <div class="head rv"><div><p class="kick">Reparto</p><h2>Dónde está el peso</h2></div></div>
- <div class="bar2 rv"><div class="seg" id="dim"><button data-dim="c" aria-pressed="true">Países</button><button data-dim="s" aria-pressed="false">Sectores</button><button data-dim="m" aria-pressed="false">Divisas</button></div><div class="who3" data-who3></div></div>
+ <div class="bar2 rv"><div class="seg" id="dim"><button data-dim="c" aria-pressed="true">Países</button><button data-dim="s" aria-pressed="false">Industrias</button><button data-dim="m" aria-pressed="false">Divisas</button></div><div class="who3" data-who3></div></div>
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.22</span></footer>
+<footer><span id="ver">Versión 0.23</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -327,28 +327,30 @@ const AS={"L":{"BN":"logos/nyse-bn.webp","BAM":"logos/nyse-bn.webp","BBVA":"logo
 // foto: ruta opcional (p. ej. 'fotos/alfonso.webp'); sin foto sale la inicial
 const PEOPLE=[{k:'A',n:'Alfonso',foto:'fotos/alfonso.webp'},{k:'E',n:'Ernesto',foto:'fotos/ernesto.webp'},{k:'P',n:'Pablo',foto:'fotos/pablo.webp'}];
 const CN={ca:'Canadá',es:'España',fr:'Francia',jp:'Japón',nl:'Países Bajos',gb:'Reino Unido',ch:'Suiza',ar:'Argentina',us:'EE. UU.',cn:'China'};
+// país tal como lo escribe la hoja → bandera; un país sin bandera sale con su nombre
+const PH={'Canadá':'ca','España':'es','Francia':'fr','Japón':'jp','Países Bajos':'nl','Reino Unido':'gb','Suiza':'ch','Argentina':'ar','USA':'us','EE. UU.':'us','China':'cn'};
+const cnm=c=>c==null?'Sin dato':CN[c]||c;
 const PER=[['d','Día',3],['1S','1S',6],['1M','1M',10],['3M','3M',18],['6M','6M',25],['YTD','YTD',35],['1A','1A',40],['3A','3A',80]];
 const SH={BN:'Brookfield',BAM:'Brookfield AM',LSEG:'LSEG',BATS:'BAT',TXN:'Texas Instr.',JNJ:'J&J',CNR:'CN Railway',CP:'CPKC','0144':'CM Port',ASTS:'AST Space',BMY:'Bristol-Myers',IIPR:'IIPR',MELI:'MercadoLibre'};
-// ticker, nombre, país, mercado, precio, moneda, sector, industria, color inicial
+// ticker, nombre, mercado, precio, moneda, color inicial
+// país e industria NO van aquí: salen solo de la hoja auxiliar («—» si la empresa no está en ella)
 const C=[
-['BN','Brookfield Corporation','ca','NYSE',61.2,'USD','Finanzas','Gestión de activos'],['BAM','Brookfield Asset Mgmt.','ca','NYSE',56.8,'USD','Finanzas','Gestión de activos'],
-['BBVA','BBVA','es','BME',13.42,'EUR','Finanzas','Banca'],['VID','Vidrala','es','BME',94.6,'EUR','Materiales','Envases de vidrio'],['VIS','Viscofán','es','BME',58.9,'EUR','Consumo','Alimentación'],
-['RMS','Hermès','fr','EPA',2364,'EUR','Consumo','Lujo'],['OR',"L'Oréal",'fr','EPA',372.5,'EUR','Consumo','Cosmética'],['MC','LVMH','fr','EPA',618.3,'EUR','Consumo','Lujo'],
-['7974','Nintendo','jp','TYO',11240,'JPY','Comunicación','Videojuegos','#E60012'],['ASML','ASML','nl','AMS',905.1,'EUR','Tecnología','Semiconductores'],
-['DGE','Diageo','gb','LON',1892,'GBX','Consumo','Bebidas'],['LSEG','London Stock Exchange','gb','LON',9640,'GBX','Finanzas','Datos financieros'],['BATS','British American Tobacco','gb','LON',4170,'GBX','Consumo','Tabaco'],
-['NESN','Nestlé','ch','SWX',79.6,'CHF','Consumo','Alimentación'],['MELI','MercadoLibre','ar','NASDAQ',2088,'USD','Consumo','Comercio electrónico'],
-['GOOGL','Alphabet','us','NASDAQ',254.3,'USD','Comunicación','Internet'],['AMZN','Amazon','us','NASDAQ',231.8,'USD','Consumo','Comercio electrónico'],['ASTS','AST SpaceMobile','us','NASDAQ',58.4,'USD','Comunicación','Telecomunicaciones'],
-['KO','Coca-Cola','us','NYSE',70.9,'USD','Consumo','Bebidas'],['META','Meta','us','NASDAQ',712.6,'USD','Comunicación','Internet'],['SPGI','S&P Global','us','NYSE',521.4,'USD','Finanzas','Datos financieros'],
-['TXN','Texas Instruments','us','NASDAQ',188.2,'USD','Tecnología','Semiconductores'],['UBER','Uber','us','NYSE',88.7,'USD','Industria','Transporte'],['ADBE','Adobe','us','NASDAQ',372.1,'USD','Tecnología','Software'],
-['DHR','Danaher','us','NYSE',221.5,'USD','Salud','Ciencias de la vida'],['JNJ','Johnson & Johnson','us','NYSE',166.3,'USD','Salud','Farmacia'],['MCD',"McDonald's",'us','NYSE',301.9,'USD','Consumo','Restauración'],
-['MSFT','Microsoft','us','NASDAQ',508.7,'USD','Tecnología','Software'],['MSCI','MSCI','us','NYSE',577.2,'USD','Finanzas','Datos financieros'],['UNP','Union Pacific','us','NYSE',236.4,'USD','Industria','Ferrocarril'],
-['V','Visa','us','NYSE',348.6,'USD','Finanzas','Pagos'],['ZTS','Zoetis','us','NYSE',149.8,'USD','Salud','Salud animal'],
-['CNR','Canadian National Railway','ca','TSE',141.3,'CAD','Industria','Ferrocarril'],['CP','Canadian Pacific Kansas City','ca','TSE',104.6,'CAD','Industria','Ferrocarril'],
-['0144','China Merchants Port','cn','HKG',14.1,'HKD','Industria','Puertos'],['0001','CK Hutchison','cn','HKG',54.7,'HKD','Industria','Conglomerado','#A6192E'],
-['ANA','Acciona','es','BME',121.4,'EUR','Utilities','Renovables','#E30613'],['IBE','Iberdrola','es','BME',17.08,'EUR','Utilities','Electricidad'],
-['MMM','3M','us','NYSE',154.2,'USD','Industria','Industria diversificada'],['BMY','Bristol-Myers Squibb','us','NYSE',47.9,'USD','Salud','Farmacia'],['FICO','FICO','us','NYSE',1712,'USD','Tecnología','Software','#0A4EE4'],
-['IIPR','Innovative Industrial Prop.','us','NYSE',54.3,'USD','Inmobiliario','Inmobiliario','#2F3B45'],['UNH','UnitedHealth','us','NYSE',331.5,'USD','Salud','Seguros médicos','#002677']
-].map(a=>({t:a[0],n:a[1],c:a[2],x:a[3],p:a[4],cur:a[5],sec:a[6],ind:a[7],col:a[8]||'#333',s:SH[a[0]]||a[1],cm:a[5]==='GBX'?'GBP':a[5],w:{},r:{}}));
+['BN','Brookfield Corporation','NYSE',61.2,'USD'],['BAM','Brookfield Asset Mgmt.','NYSE',56.8,'USD'],['BBVA','BBVA','BME',13.42,'EUR'],
+['VID','Vidrala','BME',94.6,'EUR'],['VIS','Viscofán','BME',58.9,'EUR'],['RMS','Hermès','EPA',2364,'EUR'],
+['OR',"L'Oréal",'EPA',372.5,'EUR'],['MC','LVMH','EPA',618.3,'EUR'],['7974','Nintendo','TYO',11240,'JPY','#E60012'],
+['ASML','ASML','AMS',905.1,'EUR'],['DGE','Diageo','LON',1892,'GBX'],['LSEG','London Stock Exchange','LON',9640,'GBX'],
+['BATS','British American Tobacco','LON',4170,'GBX'],['NESN','Nestlé','SWX',79.6,'CHF'],['MELI','MercadoLibre','NASDAQ',2088,'USD'],
+['GOOGL','Alphabet','NASDAQ',254.3,'USD'],['AMZN','Amazon','NASDAQ',231.8,'USD'],['ASTS','AST SpaceMobile','NASDAQ',58.4,'USD'],
+['KO','Coca-Cola','NYSE',70.9,'USD'],['META','Meta','NASDAQ',712.6,'USD'],['SPGI','S&P Global','NYSE',521.4,'USD'],
+['TXN','Texas Instruments','NASDAQ',188.2,'USD'],['UBER','Uber','NYSE',88.7,'USD'],['ADBE','Adobe','NASDAQ',372.1,'USD'],
+['DHR','Danaher','NYSE',221.5,'USD'],['JNJ','Johnson & Johnson','NYSE',166.3,'USD'],['MCD',"McDonald's",'NYSE',301.9,'USD'],
+['MSFT','Microsoft','NASDAQ',508.7,'USD'],['MSCI','MSCI','NYSE',577.2,'USD'],['UNP','Union Pacific','NYSE',236.4,'USD'],
+['V','Visa','NYSE',348.6,'USD'],['ZTS','Zoetis','NYSE',149.8,'USD'],['CNR','Canadian National Railway','TSE',141.3,'CAD'],
+['CP','Canadian Pacific Kansas City','TSE',104.6,'CAD'],['0144','China Merchants Port','HKG',14.1,'HKD'],['0001','CK Hutchison','HKG',54.7,'HKD','#A6192E'],
+['ANA','Acciona','BME',121.4,'EUR','#E30613'],['IBE','Iberdrola','BME',17.08,'EUR'],['MMM','3M','NYSE',154.2,'USD'],
+['BMY','Bristol-Myers Squibb','NYSE',47.9,'USD'],['FICO','FICO','NYSE',1712,'USD','#0A4EE4'],['IIPR','Innovative Industrial Prop.','NYSE',54.3,'USD','#2F3B45'],
+['UNH','UnitedHealth','NYSE',331.5,'USD','#002677']
+].map(a=>({t:a[0],n:a[1],x:a[2],p:a[3],cur:a[4],col:a[5]||'#333',s:SH[a[0]]||a[1],cm:a[4]==='GBX'?'GBP':a[4],c:null,ind:null,w:{},r:{}}));
 const H={
 A:'BN BBVA VID VIS RMS OR MC 7974 ASML DGE LSEG NESN MELI GOOGL AMZN ASTS KO META SPGI TXN UBER',
 E:'BAM BN VID RMS OR MC 7974 ASML BATS DGE NESN ADBE GOOGL AMZN ASTS DHR JNJ MCD META MSFT MSCI SPGI TXN UBER UNP V ZTS',
@@ -366,7 +368,7 @@ let GEN=null,ABRE=true;
 const MKT='https://script.google.com/macros/s/AKfycbyNthlSTDTZOY26-VfEIo-JjwL5kCpY4O_9XmS986WbMJdS0HLJrUmJHW6XI6fkE1ZF7w/exec',MKT_K='nm-mercado',ALIAS={'TYO:7974':'VIE:NTO'};
 function mercado(j){
  const m={};for(const e of (j&&j.empresas)||[])m[e.ticker]=e;
- for(const o of C){const k=o.x+':'+o.t,e=m[ALIAS[k]||k];if(!e||e.precio==null)continue;
+ for(const o of C){const k=o.x+':'+o.t,e=m[ALIAS[k]||k];o.c=e&&e.pais?PH[e.pais]||e.pais:null;o.ind=e&&e.industria||null;if(!e||e.precio==null)continue;
   const f=e.moneda==='GBP'?100:1;o.cur=e.moneda==='GBP'?'GBX':e.moneda;o.p=e.precio*f;o.d=e.r.d;o.r=Object.assign({},e.r);
   o.w52=(e.serie||[]).filter(v=>v!=null).map(v=>v*f);
   o.dd=e.max52!=null?e.max52:o.w52.length?(o.p/Math.max(o.p,...o.w52)-1)*100:null;o.max=o.dd==null?null:o.p/(1+o.dd/100);o.hoy=e.cotizaHoy!==false}
@@ -389,7 +391,7 @@ const WD={"BN":["logos/nyse-bn-ancho.webp",6.667],"BAM":["logos/nyse-bam-ancho.w
 const pick=(t,w,h,A)=>{const x=WD[t];return x&&Math.min(h,w/x[1],A?Math.sqrt(A/x[1]):h)>=14?x[0]:AS.L[t]};
 // sq: siempre el logo pequeño (cuadrado), aunque haya versión ancha
 const logo=(o,w,h,A,sq)=>`<span class="lg" style="--lw:${w}px;--lh:${h}px">${AS.L[o.t]?`<img src="${sq?AS.L[o.t]:pick(o.t,w,h,A)}" alt="${o.n}">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</span>`;
-const flag=c=>`<img class="fl" src="${AS.F[c]}" alt="${CN[c]}" title="${CN[c]}">`;
+const flag=c=>AS.F[c]?`<img class="fl" src="${AS.F[c]}" alt="${CN[c]}" title="${CN[c]}">`:'';
 const $=q=>document.querySelector(q);
 const H0=decodeURIComponent(location.hash.slice(1)).toUpperCase();
 const TOP='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l4-4 3 2 5-7"/><path d="M10 4h4v4"/></svg>';
@@ -485,7 +487,7 @@ function tabla(){
  const pw=tabla.pw||(tabla.pw={});
  const wcell=(o,k)=>{const w=o.w[k];return`<div class="wc wa ${w?'':'no'}"><b>${w?nf(w,1)+'%':'—'}</b><div class="bar"><i data-w="${wb(w)}" data-k="${o.t}${k}" style="--c:var(--${k});width:${pw[o.t+k]||0}%${w?';min-width:8px':''}"></i></div></div>`};
  $('#tb').innerHTML=`<div class="tr th">${cols.map(c=>`<div class="${c.c||''}"><button data-s="${c.k}" class="${sk===c.k?'on'+(asc?' asc':''):''}">${c.l}</button></div>`).join('')}<div class="mob"><button data-s="${who}" class="${sk===who?'on'+(asc?' asc':''):''}">Peso</button></div></div>`+
- L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28,900,1)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r pv">${pv(o)}</div><div class="num r px">${spark(o)}</div><div class="num r dy ${cl(o.d)}">${o.no?'—':sg(o.d,1)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div>${PLC.map(q=>`<div class="num r pl ${cl(o.r[q])}">${sg(o.r[q])}</div>`).join('')}<div class="num r dd${o.dd!=null&&o.dd>-1?' top':''}">${o.dd!=null&&o.dd>-1?TOP+'En máx.':sg(o.dd)}</div><div class="mob tri"><b>${o.w[who]?nf(o.w[who],1)+'%':'—'}</b>${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
+ L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28,900,1)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind||'—'}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r pv">${pv(o)}</div><div class="num r px">${spark(o)}</div><div class="num r dy ${cl(o.d)}">${o.no?'—':sg(o.d,1)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div>${PLC.map(q=>`<div class="num r pl ${cl(o.r[q])}">${sg(o.r[q])}</div>`).join('')}<div class="num r dd${o.dd!=null&&o.dd>-1?' top':''}">${o.dd!=null&&o.dd>-1?TOP+'En máx.':sg(o.dd)}</div><div class="mob tri"><b>${o.w[who]?nf(o.w[who],1)+'%':'—'}</b>${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
  $('#tcount').textContent=all||n<=12?`${n} empresas`:`12 de ${n} empresas`;
  $('#more').style.visibility=n>12?'':'hidden';$('#more').textContent=all?'Ver menos':'Ver todas';
  const tb=$('#tb'),r1=tb.querySelector('button.tr'),h1=tb.querySelector('.th');tb.style.minHeight=!all&&r1?(h1.offsetHeight+12*r1.offsetHeight+2)+'px':'';
@@ -524,12 +526,12 @@ function pairs(){
 // divisa de la cotización principal (Nintendo cuenta como yen aunque el precio se lea en Viena)
 const CY={USD:['$','Dólar'],EUR:['€','Euro'],GBP:['£','Libra'],CHF:['Fr','Franco suizo'],JPY:['¥','Yen'],CAD:['C$','Dólar canadiense'],HKD:['HK$','Dólar de Hong Kong']};
 function reparto(){
- const key=dim==='c'?'c':dim==='m'?'cm':'sec',m={};for(const {o,w} of port(who)){const g=o[key];(m[g]=m[g]||{g,w:0,os:[]}).w+=w;m[g].os.push(o)}
- const rows=Object.values(m).sort((a,b)=>b.w-a.w),mx=rows[0].w,col=who==='G'?'var(--ink)':`var(--${who})`;
+ const key=dim==='c'?'c':dim==='m'?'cm':'ind',m={};for(const {o,w} of port(who)){const g=o[key]??null;(m[g]=m[g]||{g,w:0,os:[]}).w+=w;m[g].os.push(o)}
+ const rows=Object.values(m).sort((a,b)=>(a.g==null)-(b.g==null)||b.w-a.w),mx=rows[0].w,col=who==='G'?'var(--ink)':`var(--${who})`;
  $('#cl').className=dim==='s'?'sec in':'in';
- $('#cl').innerHTML=rows.map(r=>`<div class="cr">${dim==='c'?flag(r.g):dim==='m'?`<span class="cy" style="--f:${[0,18,14,11][CY[r.g][0].length]}px">${CY[r.g][0]}</span>`:'<span></span>'}<span class="nm">${dim==='c'?CN[r.g]:dim==='m'?CY[r.g][1]:r.g}</span><div class="bar"><i data-w="${r.w/mx*100}" data-k="${dim}:${r.g}" style="--c:${col};width:${(reparto.pw||{})[dim+':'+r.g]||0}%"></i></div><span class="p">${nf(r.w,1)}%</span><div class="ls">${r.os.sort((a,b)=>b.w[who]-a.w[who]).map(o=>`<button data-t="${o.t}" title="${o.n}">${logo(o,72,26,1000)}</button>`).join('')}</div></div>`).join('');
+ $('#cl').innerHTML=rows.map(r=>`<div class="cr">${dim==='c'?flag(r.g)||'<span></span>':dim==='m'?`<span class="cy" style="--f:${[0,18,14,11][CY[r.g][0].length]}px">${CY[r.g][0]}</span>`:'<span></span>'}<span class="nm">${dim==='c'?cnm(r.g):dim==='m'?CY[r.g][1]:r.g??'Sin dato'}</span><div class="bar"><i data-w="${r.w/mx*100}" data-k="${dim}:${r.g}" style="--c:${col};width:${(reparto.pw||{})[dim+':'+r.g]||0}%"></i></div><span class="p">${nf(r.w,1)}%</span><div class="ls">${r.os.sort((a,b)=>b.w[who]-a.w[who]).map(o=>`<button data-t="${o.t}" title="${o.n}">${logo(o,72,26,1000)}</button>`).join('')}</div></div>`).join('');
  optico($('#cl'),1000,26,72);fitLs();Promise.all([...$('#cl').querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{optico($('#cl'),1000,26,72);fitLs()});
- const N=Math.max(...['G','A','E','P'].flatMap(k=>['c','sec','cm'].map(f=>new Set(port(k).map(x=>x.o[f])).size))),r1=$('#cl .cr');if(r1)$('#cl').style.minHeight=(N*r1.offsetHeight+2)+'px';
+ const N=Math.max(...['G','A','E','P'].flatMap(k=>['c','ind','cm'].map(f=>new Set(port(k).map(x=>x.o[f])).size))),r1=$('#cl .cr');if(r1)$('#cl').style.minHeight=(N*r1.offsetHeight+2)+'px';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#cl .bar i').forEach(i=>{i.style.width=i.dataset.w+'%';(reparto.pw=reparto.pw||{})[i.dataset.k]=i.dataset.w})));
 }
 // todos los logos a la vista: si no caben en una línea se encogen (hasta ~0,55) y pasan a la siguiente
@@ -539,7 +541,7 @@ function fitLs(){const SM=innerWidth<=760?.6:.55;document.querySelectorAll('#cl 
 // FICHA
 function ficha(t,pop){const o=by[t];if(!o)return;
  const mxw=Math.max(...PEOPLE.map(p=>o.w[p.k]||0),12),rank=k=>port(k).sort((a,b)=>b.w-a.w).findIndex(x=>x.o===o)+1;
- $('#sbody').innerHTML=`<div class="lg sl">${AS.L[o.t]?`<img src="${pick(o.t,132,56)}" alt="">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</div><h3>${o.n}</h3><div class="sx">${flag(o.c)}${CN[o.c]} · ${o.ind} · ${o.x}:${o.t}</div>
+ $('#sbody').innerHTML=`<div class="lg sl">${AS.L[o.t]?`<img src="${pick(o.t,132,56)}" alt="">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</div><h3>${o.n}</h3><div class="sx">${flag(o.c)}${o.c?cnm(o.c):'—'} · ${o.ind||'—'} · ${o.x}:${o.t}</div>
  <div class="spx"><b>${pv(o)}</b><span class="${cl(o.d)}">${o.d==null?'':sg(o.d,1)+' '+DIAc()}</span></div>
  <svg id="chart"></svg>
  <div class="ret">${PER.slice(1).map(p=>`<div><small>${p[1]}</small><b class="${cl(o.r[p[0]])}">${sg(o.r[p[0]])}</b></div>`).join('')}<div><small>Máx. 52s</small><b>${pv(o,o.max)}</b></div></div>
@@ -607,7 +609,7 @@ let tF=0;const carga=()=>{const t0=tF=Date.now();fetch(MKT).then(r=>r.json()).th
  try{localStorage.setItem(MKT_K,txt)}catch(e){}if(txt===mkt)return;const nuevo=!mkt;mkt=txt;
  setTimeout(()=>{mercado(j);cifra(nuevo);
   document.querySelectorAll('#ppl .pc').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
-  estado();mvs();mapa(1);tabla();if(cur&&document.body.classList.contains('open'))ficha(cur.t)},nuevo?0:Math.max(0,1200-(Date.now()-t0)))}).catch(()=>{})};carga();
+  estado();mvs();mapa(1);tabla();reparto();if(cur&&document.body.classList.contains('open'))ficha(cur.t)},nuevo?0:Math.max(0,1200-(Date.now()-t0)))}).catch(()=>{})};carga();
 addEventListener('pageshow',e=>{if(e.persisted)carga()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-tF>3e5)carga()});
 // MÓVIL: pestañas inferiores
