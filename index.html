@@ -38,8 +38,8 @@ header .wrap{height:64px;display:flex;align-items:center;gap:32px}
 nav{display:flex;gap:4px;margin-right:auto}
 nav a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:99px;transition:color .2s,background .2s}
 nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);background:var(--alt)}
-/* barra plana a lo ancho: fondo blanco translúcido, línea fina abajo, sin pastilla ni sombra */
-header{background:rgba(255,255,255,.9);border-bottom:1px solid #CFCEC8;margin-bottom:-65px}
+/* barra plana a lo ancho: fondo blanco translúcido, sin línea, sin pastilla ni sombra */
+header{background:rgba(255,255,255,.9);border:0;margin-bottom:-64px}
 header .wrap{max-width:var(--w);height:64px}
 main{padding-top:78px}
 @media(min-width:761px){header .wrap{display:grid;grid-template-columns:1fr auto 1fr}}
@@ -47,8 +47,8 @@ nav{margin:0}
 .upd{justify-self:end}
 nav a.on{background:transparent;color:var(--ink)}
 #nav{position:relative}#nav a{position:relative;z-index:1}
-/* la sección activa se marca con un subrayado pegado a la línea de la barra */
-#nav .pl{position:absolute;left:0;bottom:-14px;height:2px;width:0;background:var(--ink);z-index:0;pointer-events:none}
+/* la sección activa se marca con un subrayado al pie de la barra */
+#nav .pl{position:absolute;left:0;bottom:-13px;height:2px;width:0;background:var(--ink);z-index:0;pointer-events:none}
 #nav .pl.go{transition:transform .5s cubic-bezier(.3,1,.35,1),width .5s cubic-bezier(.3,1,.35,1)}
 .upd{font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
 .upd i{width:8px;height:8px;border-radius:50%;background:#14B866;box-shadow:0 0 0 3px rgba(20,184,102,.18)}
@@ -223,7 +223,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  main>section,#hoy{padding:32px 0 calc(109px + env(safe-area-inset-bottom));min-height:calc(100svh - 78px)}
  main>section:not(.cur){display:none}
  main{padding-top:0}main>section,#hoy{padding-top:80px;min-height:100svh}
- header{margin-bottom:-53px}header .wrap{height:52px}.brand img{height:20px}
+ header{margin-bottom:-52px}header .wrap{height:52px}.brand img{height:20px}
  footer{display:none}
  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:25;padding:0 8px env(safe-area-inset-bottom);background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--line)}
  .tabs button{height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.01em;color:var(--mute);-webkit-tap-highlight-color:transparent;transition:color .2s}
