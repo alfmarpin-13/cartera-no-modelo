@@ -2,6 +2,7 @@
 
 La versión sale en la franja del pie de la web (`#ver` en `index.html`). Sube con cada PR.
 
+- **v0.13**: icono del iPhone (pantalla de inicio) con el degradado suave de la web de fondo en lugar del crudo liso. El favicon sigue sin fondo.
 - **v0.12**: precios y porcentajes reales. La web lee la hoja «Auxiliar No Modelo» a través de su script: precio, % del día y de cada plazo, «Desde máx.» y el gráfico de 52 semanas de la ficha. Guarda la última lectura en el navegador para enseñarla al abrir y la refresca al momento. Qué empresas tiene cada uno y sus pesos siguen siendo de ejemplo.
 - **v0.11**: resto de la auditoría de PC: Nestlé más oscuro; cifra en más casillas del mapa; la portada cabe en 1280×800 y 1366×768; al saltar desde el menú no asoma la sección anterior; logo y hora alineados con el contenido; tabla sin sangría; cifras del día con un decimal; punto de miles en precios; las barras no vuelven a 0 al ordenar y las mínimas se ven como barra; pie de tabla con entrada; logos del Venn a tamaño óptico y zona gris suavizada.
 - **v0.10**: al pinchar una foto, la página ya no se mueve (antes, en el móvil, bajaba hasta el mapa).
