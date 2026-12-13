@@ -419,7 +419,8 @@ const tiles={};
 const kind=o=>o.no||o.d==null||Math.abs(o.d)<.05?'z':o.d>0?'u':'d';
 const heat=o=>{const v=o.d,a=Math.abs(v);if(kind(o)==='z')return'#E8E7E2';if(a>=5)return v>0?'#2F6B4F':'#8E3A33';return`color-mix(in oklab,${v>0?'#4E9A74':'#C4655B'} ${a<1?22:a<2.5?38:56}%,#F7F6F2)`};
 // al cambiar de persona: fundido corto de salida, recolocación sin animar y entrada suave (sin solapes ni saltos)
-let mapT=0;
+let mapT=0,selT=0;// selT: Reparto y la tabla se repintan cuando acaba el movimiento del mosaico, para que no lo frenen
+
 function mapa(fade){
  const box=$('#tm');
  if(fade&&Object.keys(tiles).length){const id=++mapT;box.classList.add('sw');setTimeout(()=>{if(id!==mapT)return;box.classList.add('nt');pinta(1);box.offsetWidth;box.classList.remove('nt','sw');requestAnimationFrame(()=>box.querySelectorAll('.tl').forEach(el=>{if(el.dataset.to)el.style.transform=el.dataset.to}))},170);return}
@@ -438,7 +439,10 @@ function pinta(entra){
   const src=!AS.L[o.t]?null:!x?AS.L[o.t]:sh||hw>=Math.max(16,lh*.5)?x[0]:AS.L[o.t];
   const lgo=`<span class="lg" style="--lw:${lw}px;--lh:${lh}px">${src?`<img src="${src}" alt="${o.n}"${sh?' data-keep="1"':''}>`:`<b>${o.n[0]}</b>`}</span>`;
   el.className='tl '+kind(o)+(v!=null&&!o.no&&Math.abs(v)>=5?' x':'');
-  el.innerHTML=(gw>18&&gh>12?lgo:'')+(gw>=48&&gh>=lh+26?`<span class="w">${sg(v)}</span>`:'');
+  // si el logo y la cifra son los mismos, solo se cambia su tamaño (sin volver a crear la imagen: sin parpadeos al moverse)
+  const key=(gw>18&&gh>12?src||'b':'')+'|'+(gw>=48&&gh>=lh+26?sg(v):''),lgE=el.querySelector('.lg');
+  if(el.dataset.k===key&&lgE){lgE.style.setProperty('--lw',lw+'px');lgE.style.setProperty('--lh',lh+'px')}
+  else{el.dataset.k=key;el.innerHTML=(gw>18&&gh>12?lgo:'')+(gw>=48&&gh>=lh+26?`<span class="w">${sg(v)}</span>`:'')}
   optico(el,A,lh,lw);el.title=`${o.s} · peso ${nf(r.wt,1)}% · día ${sg(v)}`;el.style.background=heat(o);
   const to=`translate(${r.x}px,${r.y}px)`;el.dataset.to=to;
   if(entra){el.style.opacity=1;el.style.transform=to+' scale(.94)';el.style.width=gw+'px';el.style.height=gh+'px'}
@@ -544,7 +548,7 @@ addEventListener('popstate',()=>{const h=decodeURIComponent(location.hash.slice(
 $('#share').addEventListener('click',()=>{if(!cur)return;const u=location.origin+location.pathname+'#'+cur.t;if(navigator.share)navigator.share({title:cur.n+' · No Modelo',url:u}).catch(()=>{});else navigator.clipboard?.writeText(u)});
 // EVENTOS
 document.addEventListener('click',e=>{
- const w=e.target.closest('[data-who]');if(w){let k=w.dataset.who;if(w.matches('.pc,.pf')&&k===who)k='G';if(k===who)return;who=k;sk=k;asc=false;segs();mapa(1);reparto();mvs();tabla();return}
+ const w=e.target.closest('[data-who]');if(w){let k=w.dataset.who;if(w.matches('.pc,.pf')&&k===who)k='G';if(k===who)return;who=k;sk=k;asc=false;segs();mapa();clearTimeout(selT);selT=setTimeout(()=>{reparto();tabla()},750);return}
  const pp=e.target.closest('[data-p]');if(pp){per=pp.dataset.p;segs();tabla();return}
  const f=e.target.closest('[data-f]');if(f){flt=f.dataset.f;tabla();return}
  const dm=e.target.closest('[data-dim]');if(dm){dim=dm.dataset.dim;document.querySelectorAll('#dim button').forEach(b=>b.setAttribute('aria-pressed',b===dm));ind($('#dim'));reparto();return}
