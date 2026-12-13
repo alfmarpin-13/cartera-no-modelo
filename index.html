@@ -144,7 +144,7 @@ section.alt .bar{background:#E2E1DB}
 .tr .g{font:700 15px/1 var(--d);letter-spacing:-.02em}
 .tr .dd{color:var(--mute)}
 .tr .dd.top{color:var(--up);align-items:center;gap:6px;white-space:nowrap}.tr .dd.top svg{width:16px;height:16px;flex:none}
-@media(min-width:1081px){.tr{grid-template-columns:minmax(0,1fr) repeat(3,60px) 48px 70px 58px 50px repeat(6,52px) 60px 76px;gap:8px}.tr .pr,.bar2 .lab{display:none}.tr .pl,.tr .pv,.tr .dy,.tr .dd{font-size:13px;font-variant-numeric:tabular-nums}.tr .wc b{font-size:13px}}
+@media(min-width:1081px){.tr{grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,.85fr)) minmax(0,.7fr) minmax(0,1.05fr) 72px repeat(4,minmax(0,.7fr)) minmax(0,1fr);gap:20px}.tr .pr,.bar2 .lab{display:none}.tr .pl,.tr .pv,.tr .dy,.tr .dd{font-variant-numeric:tabular-nums}.tr .pv{white-space:nowrap}}
 @media(max-width:1080px){.tr .pl,.tr .pv{display:none}}
 .tfoot{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:14px;color:var(--mute)}
 .more{height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line2);font-weight:600;font-size:14px;background:var(--bg)}
@@ -310,7 +310,7 @@ h2{text-wrap:balance}
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.20</span></footer>
+<footer><span id="ver">Versión 0.21</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -470,10 +470,12 @@ function pinta(entra){
 }
 // TABLA
 // minigráfico de las 52 semanas (verde si el año sube, rojo si baja, como el gráfico de la ficha)
-const spark=o=>{const s=o.w52;if(!s||s.length<2)return'';const W=58,H=28,mn=Math.min(...s),mx=Math.max(...s),Y=v=>mx>mn?3+(1-(v-mn)/(mx-mn))*(H-6):H/2,c=o.r['1A']>=0?'#14B866':'#F0443A';
+const spark=o=>{const s=o.w52;if(!s||s.length<2)return'';const W=72,H=28,mn=Math.min(...s),mx=Math.max(...s),Y=v=>mx>mn?3+(1-(v-mn)/(mx-mn))*(H-6):H/2,c=o.r['1A']>=0?'#14B866':'#F0443A';
  return`<svg class="sp" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${s.map((v,i)=>`${(i/(s.length-1)*(W-3)).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${W-3}" cy="${Y(s[s.length-1]).toFixed(1)}" r="2.5" fill="${c}"/></svg>`};
+// plazos que salen como columnas en la tabla de PC (además de Día)
+const PLC=['1M','YTD','1A'];
 function tabla(){
- const cols=[{k:'n',l:'Empresa'},{k:'A',l:'Alfonso',c:'wa'},{k:'E',l:'Ernesto',c:'wa'},{k:'P',l:'Pablo',c:'wa'},{k:'G',l:'Grupo',c:'gg r'},{k:'p',l:'Precio',c:'pv r'},{k:'sp',l:'1 año',c:'px r'},{k:'d',l:'Día',c:'dy r'},{k:'r',l:perL()[1],c:'pr r'},...PER.slice(1).map(q=>({k:'R_'+q[0],l:q[1],c:'pl r'})),{k:'dd',l:'Desde máx.',c:'dd r'}];
+ const cols=[{k:'n',l:'Empresa'},{k:'A',l:'Alfonso',c:'wa'},{k:'E',l:'Ernesto',c:'wa'},{k:'P',l:'Pablo',c:'wa'},{k:'G',l:'Grupo',c:'gg r'},{k:'p',l:'Precio',c:'pv r'},{k:'sp',l:'1 año',c:'px r'},{k:'d',l:'Día',c:'dy r'},{k:'r',l:perL()[1],c:'pr r'},...PLC.map(q=>({k:'R_'+q,l:q,c:'pl r'})),{k:'dd',l:'Desde máx.',c:'dd r'}];
  const rp=per;
  const val=o=>sk.startsWith('R_')?o.r[sk.slice(2)]:sk==='n'?o.n:sk==='sp'?o.r['1A']:sk==='p'?o.p:sk==='d'?o.d:sk==='r'?o.r[rp]:sk==='dd'?o.dd:(o.w[sk]||0);
  let L=C.filter(o=>who==='G'||o.w[who]).sort((a,b)=>{const x=val(a),y=val(b);if(x==null||y==null)return(x==null)-(y==null);return(typeof x==='string'?x.localeCompare(y):x-y)*(asc?1:-1)});
@@ -482,7 +484,7 @@ function tabla(){
  const pw=tabla.pw||(tabla.pw={});
  const wcell=(o,k)=>{const w=o.w[k];return`<div class="wc wa ${w?'':'no'}"><b>${w?nf(w,1)+'%':'—'}</b><div class="bar"><i data-w="${wb(w)}" data-k="${o.t}${k}" style="--c:var(--${k});width:${pw[o.t+k]||0}%${w?';min-width:8px':''}"></i></div></div>`};
  $('#tb').innerHTML=`<div class="tr th">${cols.map(c=>`<div class="${c.c||''}"><button data-s="${c.k}" class="${sk===c.k?'on'+(asc?' asc':''):''}">${c.l}</button></div>`).join('')}<div class="mob"><button data-s="${who}" class="${sk===who?'on'+(asc?' asc':''):''}">Peso</button></div></div>`+
- L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28,900)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r pv">${pv(o)}</div><div class="num r px">${spark(o)}</div><div class="num r dy ${cl(o.d)}">${o.no?'—':sg(o.d,1)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div>${PER.slice(1).map(q=>`<div class="num r pl ${cl(o.r[q[0]])}">${sg(o.r[q[0]])}</div>`).join('')}<div class="num r dd${o.dd!=null&&o.dd>-1?' top':''}">${o.dd!=null&&o.dd>-1?TOP+'En máx.':sg(o.dd)}</div><div class="mob tri"><b>${o.w[who]?nf(o.w[who],1)+'%':'—'}</b>${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
+ L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28,900)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r pv">${pv(o)}</div><div class="num r px">${spark(o)}</div><div class="num r dy ${cl(o.d)}">${o.no?'—':sg(o.d,1)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div>${PLC.map(q=>`<div class="num r pl ${cl(o.r[q])}">${sg(o.r[q])}</div>`).join('')}<div class="num r dd${o.dd!=null&&o.dd>-1?' top':''}">${o.dd!=null&&o.dd>-1?TOP+'En máx.':sg(o.dd)}</div><div class="mob tri"><b>${o.w[who]?nf(o.w[who],1)+'%':'—'}</b>${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
  $('#tcount').textContent=all||n<=12?`${n} empresas`:`12 de ${n} empresas`;
  $('#more').style.visibility=n>12?'':'hidden';$('#more').textContent=all?'Ver menos':'Ver todas';
  const tb=$('#tb'),r1=tb.querySelector('button.tr'),h1=tb.querySelector('.th');tb.style.minHeight=!all&&r1?(h1.offsetHeight+12*r1.offsetHeight+2)+'px':'';
