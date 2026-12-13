@@ -234,11 +234,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  .tr .fn{display:inline}.tr .sn{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
-@media(min-width:1081px){#empresas,#cruce,#reparto{padding:104px 0 48px}.head{margin-bottom:24px}.bar2{margin-bottom:16px}
- .tr{min-height:56px}.tr.th{min-height:44px}.th button{height:44px}.tfoot{padding-top:16px}
- #vn{max-height:max(420px,calc(100svh - 270px))}}
-@media(min-width:1081px) and (max-height:960px){.cr{min-height:48px}.cr .fl{width:24px;height:24px}}
-@media(min-width:1081px){main>section{min-height:100svh}main>section:last-child{min-height:calc(100svh - 57px)}#hoy{display:flex;flex-direction:column;justify-content:center}#hoy>.wrap{width:100%}}
+@media(min-width:1081px){#vn{max-height:max(420px,calc(100svh - 270px))}}
 @media(max-width:760px){#vn{margin:0 calc(-1*var(--g));width:calc(100% + 2*var(--g))}}
 .vm{position:absolute;transform:translate(-50%,-50%);font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
 .mv .v{align-self:center}.mv .emp{flex:1;min-height:46px}
@@ -295,7 +291,7 @@ h2{text-wrap:balance}
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.14</span></footer>
+<footer><span id="ver">Versión 0.15</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -445,15 +441,15 @@ function tabla(){
  const rp=per;
  const val=o=>sk==='n'?o.n:sk==='p'?o.p:sk==='d'?o.d:sk==='r'?o.r[rp]:sk==='dd'?o.dd:(o.w[sk]||0);
  let L=C.filter(F[flt]).sort((a,b)=>{const x=val(a),y=val(b);return(typeof x==='string'?x.localeCompare(y):x-y)*(asc?1:-1)});
- const n=L.length,tb0=$('#tb'),N=innerWidth>1080?Math.max(6,Math.min(12,Math.floor((innerHeight-(tb0.offsetTop-$('#empresas').offsetTop)-44-60-48)/56))):12;if(!all)L=L.slice(0,N);
+ const n=L.length;if(!all)L=L.slice(0,12);
  const wb=w=>w?Math.min(100,w/14*100):0;
  const pw=tabla.pw||(tabla.pw={});
  const wcell=(o,k)=>{const w=o.w[k];return`<div class="wc wa ${w?'':'no'}"><b>${w?nf(w,1)+'%':'—'}</b><div class="bar"><i data-w="${wb(w)}" data-k="${o.t}${k}" style="--c:var(--${k});width:${pw[o.t+k]||0}%${w?';min-width:8px':''}"></i></div></div>`};
  $('#tb').innerHTML=`<div class="tr th">${cols.map(c=>`<div class="${c.c||''}"><button data-s="${c.k}" class="${sk===c.k?'on'+(asc?' asc':''):''}">${c.l}</button></div>`).join('')}<div class="mob">Peso</div></div>`+
  L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28,900)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r px">${pv(o)}</div><div class="num r dy ${cl(o.d)}">${sg(o.d,1)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div><div class="num r dd${o.dd>-1?' top':''}">${o.dd>-1?TOP+'En máx.':sg(o.dd)}</div><div class="mob tri">${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
- $('#tcount').textContent=all||n<=N?`${n} empresas`:`${N} de ${n} empresas`;
- $('#more').style.visibility=n>N?'':'hidden';$('#more').textContent=all?'Ver menos':'Ver todas';
- const tb=$('#tb'),r1=tb.querySelector('button.tr'),h1=tb.querySelector('.th');tb.style.minHeight=!all&&r1?(h1.offsetHeight+N*r1.offsetHeight+2)+'px':'';
+ $('#tcount').textContent=all||n<=12?`${n} empresas`:`12 de ${n} empresas`;
+ $('#more').style.visibility=n>12?'':'hidden';$('#more').textContent=all?'Ver menos':'Ver todas';
+ const tb=$('#tb'),r1=tb.querySelector('button.tr'),h1=tb.querySelector('.th');tb.style.minHeight=!all&&r1?(h1.offsetHeight+12*r1.offsetHeight+2)+'px':'';
  innerWidth>760?optico($('#tb'),900,28,56):optico($('#tb'),520,24,44);requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#tb .bar i').forEach(i=>{i.style.width=i.dataset.w+'%';pw[i.dataset.k]=i.dataset.w})));
 }
 // CRUCE

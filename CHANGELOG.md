@@ -2,6 +2,7 @@
 
 La versión sale en la franja del pie de la web (`#ver` en `index.html`). Sube con cada PR.
 
+- **v0.15**: se deshace «cada sección cabe en una pantalla» de la v0.14: vuelven las 12 filas de la tabla, los espaciados y alturas de antes. El resto de la v0.14 se queda (el Venn conserva su altura para que quepan todos los logos).
 - **v0.14**: los 10 cambios de la auditoría final. Cada sección cabe en una pantalla de PC (la tabla enseña las filas que caben y «Ver todas» abre el resto); logos al mismo tamaño a la vista en tabla, Reparto, mapa y Suben/Bajan, y Brookfield AM con su logo; Venn centrado y legible en el iPhone, con «+N» cuando no caben; «Suben más» y «Bajan más» solo con su signo y cifra centrada con el logo; cifras del mapa con la misma letra; ficha sin texto de más, cabe a 1280×800 y no mueve la página de detrás; Reparto con un solo borde izquierdo y barras que no vuelven a 0; cifras de la tabla a 15 px alineadas y titulares equilibrados; degradado fundido; la cifra grande arranca en 0,00 %.
 - **v0.13**: icono del iPhone (pantalla de inicio) con el degradado suave de la web de fondo en lugar del crudo liso. El favicon sigue sin fondo.
 - **v0.12**: precios y porcentajes reales. La web lee la hoja «Auxiliar No Modelo» a través de su script: precio, % del día y de cada plazo, «Desde máx.» y el gráfico de 52 semanas de la ficha. Guarda la última lectura en el navegador para enseñarla al abrir y la refresca al momento. Qué empresas tiene cada uno y sus pesos siguen siendo de ejemplo.
