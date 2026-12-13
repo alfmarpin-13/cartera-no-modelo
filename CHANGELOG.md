@@ -2,6 +2,7 @@
 
 La versión sale en la franja del pie de la web (`#ver` en `index.html`). Sube con cada PR.
 
+- **v0.24**: en Reparto (Países, Sectores y Divisas) los logos ya no tocan las líneas de separación cuando ocupan varias filas: cada fila deja 12 px arriba y abajo.
 - **v0.22**: en la tabla de Empresas, siempre el logo pequeño de cada empresa (el ancho solo se usa fuera de la tabla).
 - **v0.21**: la tabla de PC se queda con los plazos que se miran: Día, 1M, YTD y 1A (más Precio y el minigráfico del año), sin selector y con las cifras a su tamaño de antes.
 - **v0.20**: tabla de Empresas en PC con todas las columnas a la vista y sin selector de plazo: vuelve Precio y salen Día, 1S, 1M, 3M, 6M, YTD, 1A y 3A a la vez (se queda el minigráfico del año). En el iPhone y en pantallas estrechas sigue el selector, porque no caben.

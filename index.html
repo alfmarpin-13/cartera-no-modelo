@@ -171,7 +171,7 @@ section.alt .bar{background:#E2E1DB}
 .cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:24px;margin-top:8px}
 .cnt div{font-size:14px;color:var(--mute)}.cnt b{display:block;font:700 32px/1.1 var(--d);color:var(--ink)}
 /* reparto */
-.cr{display:grid;grid-template-columns:28px 170px minmax(0,1fr) 72px minmax(0,1.3fr);align-items:center;gap:24px;min-height:64px;border-bottom:1px solid var(--line2)}
+.cr{display:grid;grid-template-columns:28px 170px minmax(0,1fr) 72px minmax(0,1.3fr);align-items:center;gap:24px;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line2)}
 #cl{border-top:1px solid var(--line2)}
 .cr .fl{width:28px;height:28px}
 .cr .nm{font-weight:600;font-size:15px}
@@ -310,7 +310,7 @@ h2{text-wrap:balance}
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.22</span></footer>
+<footer><span id="ver">Versión 0.24</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -535,7 +535,7 @@ function reparto(){
 // todos los logos a la vista: si no caben en una línea se encogen (hasta ~0,55) y pasan a la siguiente
 function fitLs(){const SM=innerWidth<=760?.6:.55;document.querySelectorAll('#cl .ls').forEach(ls=>{const bs=[...ls.querySelectorAll('button')],W=ls.clientWidth;if(!W||!bs.length)return;
  ls.style.columnGap='';bs.forEach(b=>b.style.zoom='');const G=parseFloat(getComputedStyle(ls).columnGap)||20,tot=bs.reduce((a,b)=>a+b.getBoundingClientRect().width,0)+G*(bs.length-1);if(tot<=W)return;
- const k=Math.max(W/tot,SM);bs.forEach(b=>b.style.zoom=k);ls.style.columnGap=(G*Math.max(k,.7))+'px'})}
+ const k=Math.max((W-4)/tot,SM);bs.forEach(b=>b.style.zoom=k);ls.style.columnGap=(G*Math.max(k,.7))+'px'})}
 // FICHA
 function ficha(t,pop){const o=by[t];if(!o)return;
  const mxw=Math.max(...PEOPLE.map(p=>o.w[p.k]||0),12),rank=k=>port(k).sort((a,b)=>b.w-a.w).findIndex(x=>x.o===o)+1;
