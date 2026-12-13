@@ -2,6 +2,7 @@
 
 La versión sale en la franja del pie de la web (`#ver` en `index.html`). Sube con cada PR.
 
+- **v0.25**: el nombre, el país, la industria y la moneda de cada empresa salen solo de la hoja «Auxiliar No Modelo», no de una tabla escrita a mano en la web. Las empresas que no están en la hoja salen con su ticker como nombre, «—» en país e industria, sin bandera, y en una fila «Sin dato» al final de Reparto. En Reparto, «Sectores» pasa a «Industrias» (la hoja no tiene sectores). Nintendo cuenta en Divisas como euro, que es como la lee la hoja (Viena).
 - **v0.24**: en Reparto (Países, Sectores y Divisas) los logos ya no tocan las líneas de separación cuando ocupan varias filas: cada fila deja 12 px arriba y abajo.
 - **v0.22**: en la tabla de Empresas, siempre el logo pequeño de cada empresa (el ancho solo se usa fuera de la tabla).
 - **v0.21**: la tabla de PC se queda con los plazos que se miran: Día, 1M, YTD y 1A (más Precio y el minigráfico del año), sin selector y con las cifras a su tamaño de antes.
