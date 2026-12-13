@@ -291,7 +291,7 @@ h2{text-wrap:balance}
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.15</span></footer>
+<footer><span id="ver">Versión 0.16</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -335,48 +335,52 @@ A:'BN BBVA VID VIS RMS OR MC 7974 ASML DGE LSEG NESN MELI GOOGL AMZN ASTS KO MET
 E:'BAM BN VID RMS OR MC 7974 ASML BATS DGE NESN ADBE GOOGL AMZN ASTS DHR JNJ MCD META MSFT MSCI SPGI TXN UBER UNP V ZTS',
 P:'BAM BN CNR CP 0144 0001 ANA IBE RMS OR MC BATS DGE MMM GOOGL AMZN ASTS BMY FICO IIPR JNJ META MSCI SPGI UBER UNH ZTS'};
 let s=20261211;const rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const gau=()=>{let u=0;for(let i=0;i<6;i++)u+=rnd();return(u-3)/Math.SQRT2};
 const by=Object.fromEntries(C.map(o=>[o.t,o]));
 for(const p of PEOPLE){const ts=H[p.k].split(' ');const raw=ts.map(()=>-Math.log(1-rnd())+.25);const sum=raw.reduce((a,b)=>a+b,0);ts.forEach((t,i)=>by[t].w[p.k]=raw[i]/sum*100)}
-// 157 cierres semanales (3 años) que terminan en el precio actual
+// Sin datos de mercado hasta que lleguen de la hoja: nunca cifras inventadas («—» = sin dato)
 for(const o of C){o.w.G=((o.w.A||0)+(o.w.E||0)+(o.w.P||0))/3;o.k=PEOPLE.filter(p=>o.w[p.k]).map(p=>p.k).join('');
- const vol=(.18+rnd()*.3)/Math.sqrt(52),mu=(-.08+rnd()*.32)/52;let v=1,ser=[1];for(let i=0;i<156;i++){v*=Math.exp(mu+vol*gau());ser.push(v)}
- const f=o.p/v;o.ser=ser.map(q=>q*f);const L=o.ser.length-1,ago=n=>o.ser[L-n];
- o.d=(rnd()+rnd()+rnd()-1.5)*3;o.r={d:o.d,'1S':(o.p/ago(1)-1)*100,'1M':(o.p/ago(4)-1)*100,'3M':(o.p/ago(13)-1)*100,'6M':(o.p/ago(26)-1)*100,YTD:(o.p/ago(49)-1)*100,'1A':(o.p/ago(52)-1)*100,'3A':(o.p/ago(156)-1)*100};
- o.w52=o.ser.slice(-52);o.max=Math.max(...o.w52);o.dd=(o.p/o.max-1)*100}
+ o.p=o.d=o.max=o.dd=null;o.r={d:null,'1S':null,'1M':null,'3M':null,'6M':null,YTD:null,'1A':null,'3A':null};o.w52=[]}
 // DATOS DE MERCADO REALES: hoja «Auxiliar No Modelo» a través de su Apps Script (solo lectura, sin clave).
 // Se guarda la última respuesta buena en el navegador: se pinta con ella al abrir y luego se refresca.
-// Las empresas que no están en la hoja se quedan con los datos de ejemplo.
+// Las empresas que no están en la hoja se quedan sin dato («—»).
 const MKT='https://script.google.com/macros/s/AKfycbyNthlSTDTZOY26-VfEIo-JjwL5kCpY4O_9XmS986WbMJdS0HLJrUmJHW6XI6fkE1ZF7w/exec',MKT_K='nm-mercado',ALIAS={'TYO:7974':'VIE:NTO'};
 function mercado(j){
  const m={};for(const e of (j&&j.empresas)||[])m[e.ticker]=e;
  for(const o of C){const k=o.x+':'+o.t,e=m[ALIAS[k]||k];if(!e||e.precio==null)continue;
   const f=e.moneda==='GBP'?100:1;o.cur=e.moneda==='GBP'?'GBX':e.moneda;o.p=e.precio*f;o.d=e.r.d;o.r=Object.assign({},e.r);
-  o.w52=e.serie&&e.serie.length?e.serie.map(v=>v*f):[o.p];
-  o.dd=e.max52!=null?e.max52:(o.p/Math.max(o.p,...o.w52)-1)*100;o.max=o.p/(1+o.dd/100)}}
+  o.w52=(e.serie||[]).filter(v=>v!=null).map(v=>v*f);
+  o.dd=e.max52!=null?e.max52:o.w52.length?(o.p/Math.max(o.p,...o.w52)-1)*100:null;o.max=o.dd==null?null:o.p/(1+o.dd/100)}
+ genT=j&&j.generado?new Date(j.generado):null}
+let genT=null;
 let mkt=null;try{mkt=localStorage.getItem(MKT_K);if(mkt)mercado(JSON.parse(mkt))}catch(e){mkt=null}
 let who='G',per='YTD',flt='all',sk='G',asc=false,all=false,dim='c';
 const nf=(v,dg=1)=>{const t=v.toLocaleString('es-ES',{minimumFractionDigits:dg,maximumFractionDigits:dg});return/^-?\d{4},?/.test(t)?t.replace(/^(-?\d)(\d{3})/,'$1.$2'):t};
 const sg=(v,dg=1)=>{if(v==null)return'—';v=Math.round(v*10**dg)/10**dg;return(v>0?'+':v<0?'−':'')+nf(Math.abs(v),dg)+'%'};
 const cl=v=>Math.abs(v)<.005?'':v>0?'pos':'neg';
 const port=k=>C.filter(o=>o.w[k]).map(o=>({o,w:o.w[k]}));
-const aggD=k=>port(k).reduce((a,{o,w})=>a+o.d*w/100,0);
+// % del día ponderado solo con las empresas que tienen dato; sin ninguna, sin dato
+const aggD=k=>{let s=0,t=0;for(const{o,w}of port(k))if(o.d!=null){s+=o.d*w;t+=w}return t?s/t:null};
 // versión ancha del logo: [ruta, proporción]; se usa siempre que quepa con al menos 14 px de alto
-const WD={"BN":["logos/nyse-bn-ancho.webp",6.667],"BAM":["logos/nyse-bam-ancho.webp",3.667],"BBVA":["logos/bme-bbva-ancho.webp",3.346],"VID":["logos/bme-vid-ancho.webp",4.306],"VIS":["logos/bme-vis-ancho.webp",2.32],"RMS":["logos/epa-rms-ancho.webp",1.724],"OR":["logos/epa-or-ancho.webp",5.521],"MC":["logos/epa-mc-ancho.webp",4.206],"ASML":["logos/ams-asml-ancho.webp",3.571],"DGE":["logos/lon-dge-ancho.webp",4.663],"LSEG":["logos/lon-lseg-ancho.webp",3.0],"NESN":["logos/swx-nesn-ancho.webp",3.533],"MELI":["logos/nasdaq-meli-ancho.webp",3.947],"GOOGL":["logos/nasdaq-googl-ancho.webp",3.03],"AMZN":["logos/nasdaq-amzn-ancho.webp",3.321],"ASTS":["logos/nasdaq-asts-ancho.webp",2.103],"KO":["logos/nyse-ko-ancho.webp",3.18],"META":["logos/nasdaq-meta-ancho.webp",4.972],"SPGI":["logos/nyse-spgi-ancho.webp",4.615],"TXN":["logos/nasdaq-txn-ancho.webp",8.036],"UBER":["logos/nyse-uber-ancho.webp",2.875],"BATS":["logos/lon-bats-ancho.webp",2.932],"ADBE":["logos/nasdaq-adbe-ancho.webp",3.982],"DHR":["logos/nyse-dhr-ancho.webp",1.844],"JNJ":["logos/nyse-jnj-ancho.webp",10.68],"MCD":["logos/nyse-mcd-ancho.webp",1.456],"MSFT":["logos/nasdaq-msft-ancho.webp",4.688],"ZTS":["logos/nyse-zts-ancho.webp",2.655],"CP":["logos/tse-cp-ancho.webp",4.712],"IBE":["logos/bme-ibe-ancho.webp",4.036],"7974":["logos/vie-nto-ancho.webp",4.054],"UNH":["logos/nyse-unh-ancho.webp",3.18]};
+const WD={"BN":["logos/nyse-bn-ancho.webp",6.667],"BAM":["logos/nyse-bam-ancho.webp",3.667],"BBVA":["logos/bme-bbva-ancho.webp",3.346],"VID":["logos/bme-vid-ancho.webp",4.306],"VIS":["logos/bme-vis-ancho.webp",2.32],"RMS":["logos/epa-rms-ancho.webp",1.724],"OR":["logos/epa-or-ancho.webp",5.521],"MC":["logos/epa-mc-ancho.webp",4.206],"ASML":["logos/ams-asml-ancho.webp",3.571],"DGE":["logos/lon-dge-ancho.webp",4.663],"LSEG":["logos/lon-lseg-ancho.webp",3.0],"NESN":["logos/swx-nesn-ancho.webp",3.533],"MELI":["logos/nasdaq-meli-ancho.webp",3.947],"GOOGL":["logos/nasdaq-googl-ancho.webp",3.03],"AMZN":["logos/nasdaq-amzn-ancho.webp",3.321],"ASTS":["logos/nasdaq-asts-ancho.webp",2.103],"KO":["logos/nyse-ko-ancho.webp",3.18],"META":["logos/nasdaq-meta-ancho.webp",4.972],"SPGI":["logos/nyse-spgi-ancho.webp",4.615],"TXN":["logos/nasdaq-txn-ancho.webp",8.036],"UBER":["logos/nyse-uber-ancho.webp",2.875],"BATS":["logos/lon-bats-ancho.webp",2.932],"ADBE":["logos/nasdaq-adbe-ancho.webp",3.982],"DHR":["logos/nyse-dhr-ancho.webp",1.844],"JNJ":["logos/nyse-jnj-ancho.webp",10.68],"MCD":["logos/nyse-mcd-ancho.webp",1.456],"MSFT":["logos/nasdaq-msft-ancho.webp",4.688],"ZTS":["logos/nyse-zts-ancho.webp",2.655],"CP":["logos/tse-cp-ancho.webp",4.712],"IBE":["logos/bme-ibe-ancho.webp",4.036],"7974":["logos/vie-nto-ancho.webp",4.054],"UNH":["logos/nyse-unh-ancho.webp",3.18],"ANA":["logos/bme-ana-ancho.webp",2.286]};
 const pick=(t,w,h,A)=>{const x=WD[t];return x&&Math.min(h,w/x[1],A?Math.sqrt(A/x[1]):h)>=14?x[0]:AS.L[t]};
 const logo=(o,w,h,A)=>`<span class="lg" style="--lw:${w}px;--lh:${h}px">${AS.L[o.t]?`<img src="${pick(o.t,w,h,A)}" alt="${o.n}">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</span>`;
 const flag=c=>`<img class="fl" src="${AS.F[c]}" alt="${CN[c]}" title="${CN[c]}">`;
 const $=q=>document.querySelector(q);
 const TOP='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l4-4 3 2 5-7"/><path d="M10 4h4v4"/></svg>';
 const CS={USD:'$',EUR:'€',GBX:'p',CHF:'CHF',JPY:'¥',CAD:'C$',HKD:'HK$'};
-const pv=(o,v=o.p)=>{let c=CS[o.cur];if(o.cur==='GBX'){v/=100;c='£'}return(v>=1000?nf(v,0):nf(v,2))+' '+c};
+const pv=(o,v=o.p)=>{if(v==null)return'—';let c=CS[o.cur];if(o.cur==='GBX'){v/=100;c='£'}return(v>=1000?nf(v,0):nf(v,2))+' '+c};
 const perL=()=>PER.find(p=>p[0]===per);
 // HERO
-const now=new Date(),q=new Date(now-20*60000),hh=q.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+const now=new Date();
+function upd(){const u=$('#upd');if(!genT||isNaN(genT)){u.innerHTML='';u.title='';return}
+ const hh=genT.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});u.innerHTML=`<i></i>${hh}`;u.title=`Datos de las ${hh} (Google Finance, hasta 20 min de retraso)`}
+// cifra grande del grupo; con anim arranca en 0 (una animación nueva corta la anterior)
+let cifraN=0;function cifra(anim){const gd=aggD('G'),big=$('#gday'),n=++cifraN;big.className='hl '+cl(gd);
+ if(!anim||gd==null){big.textContent=sg(gd,2);return}
+ const t0=performance.now(),step=t=>{if(n!==cifraN)return;const k=Math.max(0,Math.min(1,(t-t0)/1000)),e=1-(1-k)**3;big.textContent=sg(gd*e,2);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function hero(){
- const gd=aggD('G'),big=$('#gday');big.className='hl '+cl(gd);
- const t0=performance.now(),step=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1000)),e=1-(1-k)**3;big.textContent=sg(gd*e,2);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
- $('#upd').innerHTML=`<i></i>${hh}`;$('#upd').title=`Cotizaciones de las ${hh} (Google Finance, unos 20 min de retraso)`;
+ cifra(1);
+ upd();
  $('#ppl').innerHTML=PEOPLE.map(p=>{const d=aggD(p.k);return`<button class="pc" data-who="${p.k}"><span class="av" style="--c:var(--${p.k})">${p.foto?`<img src="${p.foto}" alt="" draggable="false">`:p.n[0]}</span><span class="x" aria-label="Volver al grupo"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6M8 2L2 8"/></svg></span><span class="nm">${p.n} <span>· ${port(p.k).length}</span></span><span class="v ${cl(d)}">${sg(d,2)}</span></button>`}).join('');
  mvs()}
 // tamaño óptico: misma superficie para todos los logos (los alargados salen más bajos), con tope de alto y ancho
@@ -440,13 +444,13 @@ function tabla(){
  const cols=[{k:'n',l:'Empresa'},{k:'A',l:'Alfonso',c:'wa'},{k:'E',l:'Ernesto',c:'wa'},{k:'P',l:'Pablo',c:'wa'},{k:'G',l:'Grupo',c:'gg r'},{k:'p',l:'Precio',c:'px r'},{k:'d',l:'Día',c:'dy r'},{k:'r',l:perL()[1],c:'pr r'},{k:'dd',l:'Desde máx.',c:'dd r'}];
  const rp=per;
  const val=o=>sk==='n'?o.n:sk==='p'?o.p:sk==='d'?o.d:sk==='r'?o.r[rp]:sk==='dd'?o.dd:(o.w[sk]||0);
- let L=C.filter(F[flt]).sort((a,b)=>{const x=val(a),y=val(b);return(typeof x==='string'?x.localeCompare(y):x-y)*(asc?1:-1)});
+ let L=C.filter(F[flt]).sort((a,b)=>{const x=val(a),y=val(b);if(x==null||y==null)return(x==null)-(y==null);return(typeof x==='string'?x.localeCompare(y):x-y)*(asc?1:-1)});
  const n=L.length;if(!all)L=L.slice(0,12);
  const wb=w=>w?Math.min(100,w/14*100):0;
  const pw=tabla.pw||(tabla.pw={});
  const wcell=(o,k)=>{const w=o.w[k];return`<div class="wc wa ${w?'':'no'}"><b>${w?nf(w,1)+'%':'—'}</b><div class="bar"><i data-w="${wb(w)}" data-k="${o.t}${k}" style="--c:var(--${k});width:${pw[o.t+k]||0}%${w?';min-width:8px':''}"></i></div></div>`};
  $('#tb').innerHTML=`<div class="tr th">${cols.map(c=>`<div class="${c.c||''}"><button data-s="${c.k}" class="${sk===c.k?'on'+(asc?' asc':''):''}">${c.l}</button></div>`).join('')}<div class="mob">Peso</div></div>`+
- L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28,900)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r px">${pv(o)}</div><div class="num r dy ${cl(o.d)}">${sg(o.d,1)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div><div class="num r dd${o.dd>-1?' top':''}">${o.dd>-1?TOP+'En máx.':sg(o.dd)}</div><div class="mob tri">${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
+ L.map(o=>`<button class="tr" data-t="${o.t}"><div class="co">${logo(o,56,28,900)}<div class="t"><span class="n" title="${o.n}"><span class="fn">${o.n}</span><span class="sn">${o.s}</span></span><span class="x">${flag(o.c)}<span class="in2">${o.ind}</span></span></div></div>${PEOPLE.map(p=>wcell(o,p.k)).join('')}<div class="num r gg"><span class="g">${nf(o.w.G,1)}%</span></div><div class="num r px">${pv(o)}</div><div class="num r dy ${cl(o.d)}">${sg(o.d,1)}</div><div class="num r pr ${cl(o.r[rp])}">${sg(o.r[rp])}</div><div class="num r dd${o.dd!=null&&o.dd>-1?' top':''}">${o.dd!=null&&o.dd>-1?TOP+'En máx.':sg(o.dd)}</div><div class="mob tri">${PEOPLE.map(p=>`<div class="bar"><i data-w="${wb(o.w[p.k])}" style="--c:var(--${p.k})"></i></div>`).join('')}</div></button>`).join('');
  $('#tcount').textContent=all||n<=12?`${n} empresas`:`12 de ${n} empresas`;
  $('#more').style.visibility=n>12?'':'hidden';$('#more').textContent=all?'Ver menos':'Ver todas';
  const tb=$('#tb'),r1=tb.querySelector('button.tr'),h1=tb.querySelector('.th');tb.style.minHeight=!all&&r1?(h1.offsetHeight+12*r1.offsetHeight+2)+'px':'';
@@ -500,7 +504,7 @@ function fitLs(){document.querySelectorAll('#cl .ls').forEach(ls=>{ls.querySelec
 function ficha(t){const o=by[t];if(!o)return;
  const mxw=Math.max(...PEOPLE.map(p=>o.w[p.k]||0),12),rank=k=>port(k).sort((a,b)=>b.w-a.w).findIndex(x=>x.o===o)+1;
  $('#sbody').innerHTML=`<div class="lg sl">${AS.L[o.t]?`<img src="${pick(o.t,132,56)}" alt="">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</div><h3>${o.n}</h3><div class="sx">${flag(o.c)}${CN[o.c]} · ${o.ind} · ${o.x}:${o.t}</div>
- <div class="spx"><b>${pv(o)}</b><span class="${cl(o.d)}">${sg(o.d,1)} hoy</span></div>
+ <div class="spx"><b>${pv(o)}</b><span class="${cl(o.d)}">${o.d==null?'':sg(o.d,1)+' hoy'}</span></div>
  <svg id="chart"></svg>
  <div class="ret">${PER.slice(1).map(p=>`<div><small>${p[1]}</small><b class="${cl(o.r[p[0]])}">${sg(o.r[p[0]])}</b></div>`).join('')}<div><small>Máx. 52s</small><b>${pv(o,o.max)}</b></div></div>
  <p class="sh4">Peso en cada cartera</p>
@@ -508,13 +512,13 @@ function ficha(t){const o=by[t];if(!o)return;
  document.body.classList.add('open');$('#x').focus({preventScroll:true});cur=o;cro.observe($('#chart'))}
 let cur=null;const cro=new ResizeObserver(()=>cur&&chart(cur));
 function chart(o){
- const svg=$('#chart');if(!svg)return;const W=svg.clientWidth,Hc=svg.clientHeight||180,pt=20,pb=24,sp=o.w52,mn=Math.min(...sp)*.98,mx=o.max*1.01;
- const X=i=>i/(sp.length-1)*W,Y=v=>pt+(1-(v-mn)/(mx-mn))*(Hc-pt-pb),c=o.r['1A']>=0?'#14B866':'#F0443A';
+ const svg=$('#chart');if(!svg)return;svg.style.display=o.w52.length>1?'':'none';if(o.w52.length<2){svg.innerHTML='';return}const W=svg.clientWidth,Hc=svg.clientHeight||180,pt=20,pb=24,sp=o.w52,mn=Math.min(...sp)*.98,mx=Math.max(o.max==null?0:o.max,...sp)*1.01;
+ const X=i=>i/(sp.length-1)*W,Y=v=>pt+(1-(v-mn)/(mx-mn))*(Hc-pt-pb),c=(o.r['1A']!=null?o.r['1A']:sp[sp.length-1]-sp[0])>=0?'#14B866':'#F0443A';
  const d=sp.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
- const ym=Y(o.max),first=new Date(now-51*7*864e5).toLocaleDateString('es-ES',{month:'short',year:'numeric'});
+ const ym=o.max==null?null:Y(o.max),first=new Date(now-51*7*864e5).toLocaleDateString('es-ES',{month:'short',year:'numeric'});
  svg.setAttribute('viewBox',`0 0 ${W} ${Hc}`);
  svg.innerHTML=`<defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".2"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
- <line x1="0" x2="${W}" y1="${ym}" y2="${ym}" stroke="#9A9DA4" stroke-dasharray="3 4"/><text x="0" y="${ym-6}" font-size="11" fill="#6C7079">Máx. 52s</text>
+ ${ym==null?'':`<line x1="0" x2="${W}" y1="${ym}" y2="${ym}" stroke="#9A9DA4" stroke-dasharray="3 4"/><text x="0" y="${ym-6}" font-size="11" fill="#6C7079">Máx. 52s</text>`}
  <path d="${d}L${W},${Hc-pb}L0,${Hc-pb}Z" fill="url(#gf)"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.5" stroke-linejoin="round"/>
  <circle cx="${X(sp.length-1)}" cy="${Y(sp[sp.length-1])}" r="4" fill="${c}" stroke="#fff" stroke-width="2"/>
  <line x1="0" x2="${W}" y1="${Hc-pb}" y2="${Hc-pb}" stroke="#E6E5E0"/>
@@ -559,9 +563,9 @@ segs();hero();tabla();pairs();reparto();
 // refresco con los datos del momento (sin repetir la animación de la cifra grande)
 {const t0=Date.now();fetch(MKT).then(r=>r.json()).then(j=>{if(!j||!j.empresas)return;const txt=JSON.stringify(j);
  try{localStorage.setItem(MKT_K,txt)}catch(e){}if(txt===mkt)return;
- setTimeout(()=>{mercado(j);const big=$('#gday'),gd=aggD('G');big.className='hl '+cl(gd);big.textContent=sg(gd,2);
+ setTimeout(()=>{const nuevo=!mkt;mercado(j);cifra(nuevo);
   document.querySelectorAll('#ppl .pc').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
-  mvs();mapa(1);tabla()},Math.max(0,1200-(Date.now()-t0)))}).catch(()=>{})}
+  upd();mvs();mapa(1);tabla();if(cur&&document.body.classList.contains('open'))ficha(cur.t)},mkt?Math.max(0,1200-(Date.now()-t0)):0)}).catch(()=>{})}
 // MÓVIL: pestañas inferiores
 {const tabs=$('#tabs'),bt=[...tabs.querySelectorAll('[data-tab]')],mq=matchMedia('(max-width:760px)'),pos={},seen={};let tab='hoy';
  const bar=()=>{const b=bt.find(x=>x.dataset.tab===tab);tabs.querySelector('.ind').style.transform=`translateX(${b.offsetLeft+(b.offsetWidth-28)/2}px)`};
