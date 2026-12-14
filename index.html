@@ -241,11 +241,14 @@ h2{text-wrap:balance}
 .pc[aria-pressed=true] .v{display:none}
 .pc .big{font:800 0/1 var(--d);letter-spacing:-.055em;white-space:nowrap;opacity:0;transition:opacity .3s}
 .pc[aria-pressed=true] .big{font-size:46px;opacity:1;margin-left:auto;padding-right:8px}
+@media(min-width:761px){.pc[aria-pressed=true] .big{transition:opacity .35s .22s}}
 /* mosaico: casillas separadas y redondeadas; gris = no cotiza o entre −0,05 y +0,05 %; ±5 % o más, casilla oscura con logo y cifra en blanco */
 #tm{position:relative;height:clamp(440px,calc(100svh - 320px),620px)}
-.tl{position:absolute;left:0;top:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 4px;border-radius:8px;
- transition:transform .7s cubic-bezier(.2,.8,.2,1),width .7s cubic-bezier(.2,.8,.2,1),height .7s cubic-bezier(.2,.8,.2,1),opacity .4s,background-color .6s}
-.tl:hover{filter:brightness(.97)}
+.tl{position:absolute;left:0;top:0;z-index:1;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.tl[hidden]{display:none}.tl.out{z-index:0;pointer-events:none}
+.tl .bg{position:absolute;inset:0;border-radius:8px;transform-origin:0 0;transition:background-color .6s}
+.tl .ct{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 4px}
+.tl:hover .bg{filter:brightness(.97)}
 .tl .w{font:500 13px/1 Inter,system-ui,sans-serif}
 .tl.u img{filter:url(#fu)}.tl.d img{filter:url(#fd)}.tl.z img{filter:url(#fz)}.tl.x img{filter:url(#fw)}
 .tl.u .w,.tl.u .lg b{color:#012A16}.tl.d .w,.tl.d .lg b{color:#560803}.tl.z .w,.tl.z .lg b{color:#33353A}.tl.x .w,.tl.x .lg b{color:#fff}
@@ -350,7 +353,7 @@ body.cco #cc{visibility:visible;transform:none;transition:transform .45s cubic-b
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
- <p class="cv" id="ver">Versión 0.33 · 14 dic 2026</p>
+ <p class="cv" id="ver">Versión 0.34 · 14 dic 2026</p>
 </aside>
 
 <main>
@@ -532,19 +535,31 @@ const tiles={};
 // gris: sin dato o entre −0,05 y +0,05 %; hasta 1 % claro, 1–2,5 medio, 2,5–5 fuerte; desde 5 % casilla oscura (logo y cifra en blanco)
 const kind=o=>o.no||o.d==null||Math.abs(o.d)<.05?'z':o.d>0?'u':'d';
 const heat=o=>{const v=o.d,a=Math.abs(v);if(kind(o)==='z')return'#E8E7E2';if(a>=5)return v>0?'#2F6B4F':'#8E3A33';return`color-mix(in oklab,${v>0?'#4E9A74':'#C4655B'} ${a<1?22:a<2.5?38:56}%,#F7F6F2)`};
-// al cambiar de persona: fundido corto de salida, recolocación sin animar y entrada suave (sin solapes ni saltos)
+// al cambiar de persona (v0.34): cada casilla viaja de donde está a donde va (técnica FLIP: solo transform y opacity, que mueve la tarjeta gráfica)
+// el fondo se estira con escala y el logo se mueve sin deformarse; las que se van se desvanecen y las nuevas entran detrás
+// si se cambia otra vez a mitad, parte de donde se ve cada casilla en ese momento (sin saltos)
 let mapT=0,selT=0;// selT: Reparto y la tabla se repintan cuando acaba el movimiento del mosaico, para que no lo frenen
-
-function mapa(fade){
- const box=$('#tm');
- if(fade&&Object.keys(tiles).length){const id=++mapT;box.classList.add('sw');setTimeout(()=>{if(id!==mapT)return;box.classList.add('nt');pinta(1);box.offsetWidth;box.classList.remove('nt','sw');requestAnimationFrame(()=>box.querySelectorAll('.tl').forEach(el=>{if(el.dataset.to)el.style.transform=el.dataset.to}))},170);return}
- ++mapT;box.classList.remove('sw','nt');pinta(0)}
-function pinta(entra){
+const MOV=matchMedia('(prefers-reduced-motion: reduce)'),EZ='cubic-bezier(.22,1,.36,1)',TMS=640;
+// casillas de personas en el iPhone: la elegida sube a la primera fila; las demás se deslizan a su hueco en vez de saltar
+function pcFlip(r0){if(MOV.matches)return;document.querySelectorAll('#ppl .pc').forEach(b=>{const a=r0.get(b);if(!a)return;const r=b.getBoundingClientRect(),dx=a.left-r.left,dy=a.top-r.top;if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
+ if(Math.abs(a.width-r.width)<2)b.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:480,easing:EZ});
+ else b.animate([{opacity:0,transform:`translateY(${dy>0?-10:10}px)`},{opacity:1,transform:'none'}],{duration:420,easing:EZ})})}
+function mapa(anim){pinta(anim!==false&&!MOV.matches)}
+function pinta(anim){
  const box=$('#tm'),G=6,W=box.clientWidth+G,Hh=box.clientHeight+G;if(W<=G||Hh<=G)return;
+ const gen=++mapT,intro=!Object.keys(tiles).length,bb=box.getBoundingClientRect(),prev={};
+ // 1 · dónde se ve ahora cada casilla (con la animación que lleve en curso)
+ if(anim)for(const t in tiles){const el=tiles[t];if(el.hidden||el.classList.contains('out'))continue;
+  const b=el.firstChild.getBoundingClientRect();if(b.width<1)continue;
+  const c=el.querySelector('.ct:not(.old)'),ci=c&&(c.querySelector('img')||c.firstChild),cr=c&&c.getBoundingClientRect(),ir=ci&&ci.getBoundingClientRect();
+  prev[t]={x:b.left-bb.left,y:b.top-bb.top,w:b.width,h:b.height,cx:cr?cr.left+cr.width/2-bb.left:0,cy:cr?cr.top+cr.height/2-bb.top:0,iw:ir?ir.width:0,ih:ir?ir.height:0,op:+getComputedStyle(el).opacity}}
+ box.getAnimations({subtree:true}).forEach(a=>a.cancel());box.querySelectorAll('.ct.old').forEach(e=>e.remove());
  const list=port(who).sort((a,b)=>b.w-a.w),tot=list.reduce((a,b)=>a+b.w,0);
- const lay=squarify(list.map(({o,w})=>({o,wt:w,a:w/tot*W*Hh})),0,0,W,Hh),seen=new Set();
+ const lay=squarify(list.map(({o,w})=>({o,wt:w,a:w/tot*W*Hh})),0,0,W,Hh),seen=new Set(),job=[];
+ // 2 · se coloca todo en su sitio final, sin animar
  for(const r of lay){const o=r.o;seen.add(o.t);let el=tiles[o.t];
-  if(!el){el=tiles[o.t]=document.createElement('button');el.dataset.t=o.t;el.style.opacity=0;el.style.transform=`translate(${r.x+r.w/2}px,${r.y+r.h/2}px)`;el.style.width=el.style.height='0px';box.appendChild(el)}
+  if(!el){el=tiles[o.t]=document.createElement('button');el.dataset.t=o.t;el.innerHTML='<i class="bg"></i>';box.appendChild(el)}
+  el.hidden=false;
   const gw=Math.max(0,r.w-G),gh=Math.max(0,r.h-G),v=o.d,big=gw>92&&gh>90;
   const lh=Math.max(9,Math.min(44,gh*(big?.3:.36))),lw=gw*.72,A=Math.min(lw*lh*.55,gw*gh*.15);
   // logo ancho; si en casilla pequeña quedaría como una raya, el pequeño, más cuadrado
@@ -553,15 +568,42 @@ function pinta(entra){
   const src=!AS.L[o.t]?null:!x?AS.L[o.t]:sh||hw>=Math.max(16,lh*.5)?x[0]:AS.L[o.t];
   const lgo=`<span class="lg" style="--lw:${lw}px;--lh:${lh}px">${src?`<img src="${src}" alt="${o.n}"${sh?' data-keep="1"':''}>`:`<b>${o.n[0]}</b>`}</span>`;
   el.className='tl '+kind(o)+(v!=null&&!o.no&&Math.abs(v)>=5?' x':'');
-  // si el logo y la cifra son los mismos, solo se cambia su tamaño (sin volver a crear la imagen: sin parpadeos al moverse)
-  const key=(gw>18&&gh>12?src||'b':'')+'|'+(gw>=48&&gh>=lh+26?sg(v):''),lgE=el.querySelector('.lg');
-  if(el.dataset.k===key&&lgE){lgE.style.setProperty('--lw',lw+'px');lgE.style.setProperty('--lh',lh+'px')}
-  else{el.dataset.k=key;el.innerHTML=(gw>18&&gh>12?lgo:'')+(gw>=48&&gh>=lh+26?`<span class="w">${sg(v)}</span>`:'')}
-  optico(el,A,lh,lw);el.title=`${o.s} · peso ${nf(r.wt,1)}% · día ${sg(v)}`;el.style.background=heat(o);
-  const to=`translate(${r.x}px,${r.y}px)`;el.dataset.to=to;
-  if(entra){el.style.opacity=1;el.style.transform=to+' scale(.94)';el.style.width=gw+'px';el.style.height=gh+'px'}
-  else requestAnimationFrame(()=>{el.style.opacity=1;el.style.transform=to;el.style.width=gw+'px';el.style.height=gh+'px'})}
- for(const t in tiles)if(!seen.has(t)){const el=tiles[t];el.style.opacity=0;el.style.width=el.style.height='0px';delete el.dataset.to}
+  // si el logo y la cifra son los mismos, solo se cambia su tamaño; si cambian, el contenido viejo se queda un instante y se funde con el nuevo
+  const key=(gw>18&&gh>12?src||'b':'')+'|'+(gw>=48&&gh>=lh+26?sg(v):''),ct0=el.querySelector('.ct'),p=prev[o.t];let ct=ct0,old=null;
+  if(el.dataset.k===key&&ct0){const lg=ct0.querySelector('.lg');if(lg){lg.style.setProperty('--lw',lw+'px');lg.style.setProperty('--lh',lh+'px')}}
+  else{el.dataset.k=key;ct=document.createElement('span');ct.className='ct';ct.innerHTML=(gw>18&&gh>12?lgo:'')+(gw>=48&&gh>=lh+26?`<span class="w">${sg(v)}</span>`:'');
+   if(ct0){if(p&&ct0.firstChild){old=ct0;old.classList.add('old')}else ct0.remove()}el.appendChild(ct)}
+  optico(ct,A,lh,lw);el.title=`${o.s} · peso ${nf(r.wt,1)}% · día ${sg(v)}`;el.firstChild.style.background=heat(o);
+  el.style.width=gw+'px';el.style.height=gh+'px';el.style.transform=`translate(${r.x}px,${r.y}px)`;
+  if(anim)job.push({el,ct,old,p,x:r.x,y:r.y,w:gw,h:gh})}
+ // las que ya no están: se quedan donde se veían y se desvanecen por debajo
+ for(const t in tiles)if(!seen.has(t)){const el=tiles[t],p=prev[t];if(el.hidden)continue;
+  if(!anim||!p){el.hidden=true;el.classList.remove('out');continue}
+  el.classList.add('out');el.style.width=p.w+'px';el.style.height=p.h+'px';el.style.transform=`translate(${p.x}px,${p.y}px)`;
+  const a=el.animate([{opacity:p.op,transform:`translate(${p.x}px,${p.y}px)`},{opacity:0,transform:`translate(${p.x+p.w*.04}px,${p.y+p.h*.04}px) scale(.92)`}],{duration:180,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+  a.onfinish=()=>{if(gen===mapT&&el.classList.contains('out')){el.hidden=true;el.classList.remove('out');a.cancel()}}}
+ for(const t in tiles)if(seen.has(t))tiles[t].classList.remove('out');
+ if(!anim)return;
+ // 3 · cada casilla arranca de donde se veía y llega a su sitio (lectura de tamaños en bloque, escritura en bloque)
+ const fin=job.map(j=>{const im=j.ct.querySelector('img')||j.ct.firstChild;return im?[im.offsetWidth,im.offsetHeight]:[0,0]});
+ job.forEach((j,i)=>{const{el,ct,old,p}=j,bg=el.firstChild,cx=j.x+j.w/2,cy=j.y+j.h/2;
+  if(!p){// entra: crece desde su centro, con un pequeño retraso (en la primera carga, en ola de arriba a la izquierda hacia abajo a la derecha)
+   const k=(j.x+j.y)/(W+Hh),d=intro?Math.round(k*420):Math.round(40+k*100);
+   const z=.8;
+   el.animate([{opacity:0},{opacity:1}],{duration:300,delay:d,easing:'ease-out',fill:'backwards'});
+   bg.animate([{transform:`translate(${j.w*(1-z)/2}px,${j.h*(1-z)/2}px) scale(${z})`},{transform:'none'}],{duration:520,delay:d,easing:EZ,fill:'backwards'});
+   ct.animate([{transform:`scale(${z})`},{transform:'none'}],{duration:520,delay:d,easing:EZ,fill:'backwards'});return}
+  const sx=p.w/Math.max(1,j.w),sy=p.h/Math.max(1,j.h),dx=p.cx-cx,dy=p.cy-cy;
+  if(p.op<.99)el.animate([{opacity:p.op},{opacity:1}],{duration:300,easing:'ease-out'});
+  bg.animate([{transform:`translate(${p.x-j.x}px,${p.y-j.y}px) scale(${sx},${sy})`},{transform:'none'}],{duration:TMS,easing:EZ});
+  // esquinas: compensan la escala para que no se deformen (solo si cambia mucho de tamaño: repintarlas cuesta)
+  if(Math.abs(sx-1)>.2||Math.abs(sy-1)>.2)bg.animate([{borderRadius:`${8/sx}px / ${8/sy}px`},{borderRadius:'8px'}],{duration:TMS,easing:EZ});
+  // el logo viaja con la casilla y cambia de tamaño sin deformarse: arranca del tamaño al que se veía
+  const s=p.iw&&fin[i][0]?Math.max(.3,Math.min(3,old?1:p.iw/fin[i][0])):Math.min(sx,sy);
+  if(!old)ct.animate([{transform:`translate(${dx}px,${dy}px) scale(${s})`},{transform:'none'}],{duration:TMS,easing:EZ});
+  else{const so=Math.max(.3,Math.min(3,Math.min(sx,sy)));
+   old.animate([{transform:`translate(${dx}px,${dy}px)`,opacity:1},{opacity:0,offset:.35},{transform:`scale(${1/so})`,opacity:0}],{duration:TMS,easing:EZ,fill:'forwards'}).onfinish=()=>old.remove();
+   ct.animate([{transform:`translate(${dx}px,${dy}px) scale(${so})`,opacity:0},{opacity:0,offset:.15},{opacity:1,offset:.6},{transform:'none',opacity:1}],{duration:TMS,easing:EZ})}})
 }
 // TABLA
 // minigráfico de las 52 semanas (verde si el año sube, rojo si baja, como el gráfico de la ficha)
@@ -680,7 +722,7 @@ addEventListener('popstate',()=>{const h=decodeURIComponent(location.hash.slice(
 $('#share').addEventListener('click',()=>{if(!cur)return;const u=location.origin+location.pathname+'#'+cur.t;if(navigator.share)navigator.share({title:cur.n+' · No Modelo',url:u}).catch(()=>{});else navigator.clipboard?.writeText(u)});
 // EVENTOS
 document.addEventListener('click',e=>{
- const w=e.target.closest('[data-who]');if(w){let k=w.dataset.who;if(w.matches('.pc,.pf')&&k===who)k='G';if(k===who)return;who=k;sk=k;asc=false;segs();mapa();clearTimeout(selT);selT=setTimeout(()=>{reparto();tabla()},750);return}
+ const w=e.target.closest('[data-who]');if(w){let k=w.dataset.who;if(w.matches('.pc,.pf')&&k===who)k='G';if(k===who)return;who=k;sk=k;asc=false;const r0=new Map([...document.querySelectorAll('#ppl .pc')].map(b=>[b,b.getBoundingClientRect()]));segs();pcFlip(r0);mapa();clearTimeout(selT);selT=setTimeout(()=>{reparto();tabla()},820);return}
  const pp=e.target.closest('[data-p]');if(pp){per=pp.dataset.p;segs();tabla();return}
  const f=e.target.closest('[data-f]');if(f){flt=f.dataset.f;tabla();return}
  const dm=e.target.closest('[data-dim]');if(dm){dim=dm.dataset.dim;document.querySelectorAll('#dim button').forEach(b=>b.setAttribute('aria-pressed',b===dm));ind($('#dim'));reparto();return}
@@ -771,7 +813,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
  const h=location.hash.slice(1);show(bt.some(b=>b.dataset.tab===h)?h:'hoy',true);
  requestAnimationFrame(()=>requestAnimationFrame(()=>tabs.querySelector('.ind').style.transition=''));tabs.querySelector('.ind').style.transition='none'}
 
-let rw=0,tmW=0,tmH=0;const ro=new ResizeObserver(()=>{const tm=$('#tm'),w0=tm.clientWidth,h0=tm.clientHeight;if(Math.abs(w0-tmW)>2||Math.abs(h0-tmH)>2){tmW=w0;tmH=h0;mapa()}cruce();const w=innerWidth;if(w!==rw){rw=w;tabla();reparto();indAll()}});
+let rw=0,tmW=0,tmH=0;const ro=new ResizeObserver(()=>{const tm=$('#tm'),w0=tm.clientWidth,h0=tm.clientHeight;if(Math.abs(w0-tmW)>2||Math.abs(h0-tmH)>2){const ya=tmW>0;tmW=w0;tmH=h0;mapa(ya?false:undefined)}cruce();const w=innerWidth;if(w!==rw){rw=w;tabla();reparto();indAll()}});
 try{document.fonts.ready.then(indAll)}catch(e){}ro.observe($('#tm'));ro.observe($('#vn'));
 if(by[H0]){document.body.classList.add('ptr');ficha(H0)}
 }
