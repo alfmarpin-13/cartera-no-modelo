@@ -99,27 +99,34 @@ section.alt .bar{background:#E2E1DB}
 .tfoot{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:14px;color:var(--mute)}
 .more{height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line2);font-weight:600;font-size:14px;background:var(--bg)}
 .more:hover{border-color:var(--ink)}
-/* cruce */
-.cx{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:64px;align-items:center}
-#vn{position:relative;aspect-ratio:1/1;width:100%}
-@media(min-width:1081px){#vn{max-height:max(420px,calc(100svh - 324px))}.cx{align-items:stretch}#pairs{justify-content:space-between;gap:20px}}
-.ci{position:absolute;border-radius:50%;background:color-mix(in srgb,var(--c) 5%,transparent);border:1.5px solid color-mix(in srgb,var(--c) 60%,transparent)}
-.vl{position:absolute;font:700 15px/1 var(--d);color:var(--c);transform:translate(-50%,-50%);white-space:nowrap}
-.vl[data-w=P]{color:var(--Pt)}
-.vc{position:absolute;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s}
-.vc.in{transform:translate(-50%,-50%) scale(1);opacity:1}
-.vc.in:hover{transform:translate(-50%,-50%) scale(1.18)}
-.pairs{display:flex;flex-direction:column;gap:32px}
-.ph{margin:0;font-size:15px;font-weight:600;color:var(--mute)}
-.pair .tp{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
-.pair .who{display:flex;align-items:center;gap:8px;font-weight:600}
-.pair .who em{font-style:normal;color:var(--mute);font-weight:400}
-.pair .v{font:700 32px/1 var(--d);letter-spacing:-.03em}
-.pbar{height:10px;border-radius:9px;background:var(--alt);overflow:hidden}
-.pbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.pair p{margin:8px 0 0;font-size:14px;color:var(--mute)}
-.cnt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:24px;margin-top:8px}
-.cnt div{font-size:14px;color:var(--mute)}.cnt b{display:block;font:700 32px/1.1 var(--d);color:var(--ink)}
+/* cruce (v0.33) · «La rueda», versión vidriera: tres círculos con tinta plana que se mezcla y un hueco transparente entre zonas, como en el logo.
+   Cada empresa en su zona; fotos sentadas en el borde de su círculo; el parecido de cada pareja junto a su zona común */
+#vn{position:relative;width:100%;height:860px}
+#vn svg.rd{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.vc{position:absolute;transform:translate(-50%,-50%) scale(.4);opacity:0;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .4s}
+.vc.in{transform:translate(-50%,-50%);opacity:1}
+.vc.in:hover{transform:translate(-50%,-50%) scale(1.12)}
+#vn .pp{position:absolute;display:flex;align-items:center;gap:14px}
+#vn .pp img{width:76px;height:76px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--c),0 16px 32px -14px rgba(14,15,18,.4)}
+#vn .pp b{display:block;font:800 20px/1 var(--d);letter-spacing:-.03em;color:var(--c)}
+#vn .pp[data-w=P] b{color:var(--Pt)}
+#vn .pp small{display:block;margin-top:6px;font-size:14px;color:var(--mute);white-space:nowrap}
+#vn .pp.l{flex-direction:row-reverse;text-align:right}
+#vn .pp.b{flex-direction:column;gap:12px;text-align:center}
+#vn .ln{position:absolute;white-space:nowrap;text-align:center;transform:translate(-50%,-50%)}
+#vn .ln .w{display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600}
+#vn .ln .w em{font-style:normal;font-weight:400;color:var(--mute)}
+#vn .ln .v{display:block;font:800 56px/1 var(--d);letter-spacing:-.05em;margin:8px 0 6px}
+#vn .ln .v i{font-style:normal;font-size:.5em;letter-spacing:-.02em;margin-left:3px}
+#vn .ln small{display:block;font-size:14px;color:var(--mute)}
+/* estrecho: fotos sin nombre en el borde y los tres parecidos en fila debajo */
+#vn.nar .pp img{width:44px;height:44px;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--c),0 10px 20px -10px rgba(14,15,18,.4)}
+#vn.nar .pp>div{display:none}
+#vn.nar .lr{position:absolute;left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 var(--g)}
+#vn.nar .ln{position:static;transform:none;white-space:normal}
+#vn.nar .ln .w{flex-wrap:wrap;font-size:12.5px;gap:4px}
+#vn.nar .ln .v{font-size:34px;margin:6px 0 4px}
+#vn.nar .ln small{font-size:12.5px}
 /* reparto */
 .cr{display:grid;grid-template-columns:28px 170px minmax(0,1fr) 72px minmax(0,1.3fr);align-items:center;gap:24px;min-height:64px;padding:12px 0;border-bottom:1px solid var(--line2)}
 #cl{border-top:1px solid var(--line2)}
@@ -158,7 +165,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
 .rv.in{opacity:1;transform:none}
 .mob{display:none!important}.sn{display:none}
 .tri{display:flex;flex-direction:column;gap:5px}.tri .bar{height:4px}
-@media(max-width:1080px){.hero{grid-template-columns:minmax(0,1fr);gap:48px}.cx{grid-template-columns:minmax(0,1fr);gap:48px}
+@media(max-width:1080px){.hero{grid-template-columns:minmax(0,1fr);gap:48px}
  .tr{grid-template-columns:minmax(0,2.3fr) repeat(3,minmax(0,1fr)) minmax(0,.8fr) minmax(0,.7fr) minmax(0,.8fr);gap:16px}.tr .px,.tr .dd{display:none}}
 @media(max-width:760px){:root{--g:16px}nav{display:none}section{padding:64px 0}#hoy{padding:40px 0 64px}
  .tr{grid-template-columns:minmax(0,1fr) 104px 64px;gap:12px;padding:12px 0}.tr .wa,.tr .gg,.tr .pr{display:none}
@@ -188,7 +195,6 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  .tr .fn{display:inline}.tr .sn{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
-@media(min-width:1081px){#vn{max-height:max(420px,calc(100svh - 270px))}}
 @media(max-width:760px){#vn{margin:0 calc(-1*var(--g));width:calc(100% + 2*var(--g))}}
 section.alt{position:relative;isolation:isolate}section.alt>.wrap{position:relative;z-index:1}
 @media(min-width:761px) and (max-height:940px){#sheet{padding:24px 32px}.spx{margin-top:20px}#chart{height:150px}}
@@ -344,7 +350,7 @@ body.cco #cc{visibility:visible;transform:none;transition:transform .45s cubic-b
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
- <p class="cv" id="ver">Versión 0.32 · 14 dic 2026</p>
+ <p class="cv" id="ver">Versión 0.33 · 14 dic 2026</p>
 </aside>
 
 <main>
@@ -371,7 +377,7 @@ body.cco #cc{visibility:visible;transform:none;transition:transform .45s cubic-b
 
 <section id="cruce" class="alt"><div class="wrap">
  <div class="head rv"><div><p class="kick">Cruce</p><h2>Lo que compartís</h2></div></div>
- <div class="cx"><div id="vn" class="rv"></div><div class="pairs rv" id="pairs"></div></div>
+ <div id="vn" class="rv"></div>
 </div></section>
 
 <section id="reparto"><div class="wrap">
@@ -580,33 +586,51 @@ function tabla(){
  innerWidth>760?optico($('#tb'),900,28,56):optico($('#tb'),520,24,44);requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#tb .bar i').forEach(i=>{i.style.width=i.dataset.w+'%';pw[i.dataset.k]=i.dataset.w})));
 }
 // CRUCE
+// CRUCE (v0.33) · «La rueda», vidriera: tres círculos con la tinta de cada uno y un hueco transparente entre zonas, como el logo.
+// Cada empresa en su zona (cada zona con el tamaño de logo más grande con el que caben todas); fotos en el borde de su círculo;
+// el parecido de cada pareja (suma de los pesos que comparten) junto a su zona común. En estrecho, los parecidos van en fila debajo.
 function cruce(){
- const vn=$('#vn'),S=vn.clientWidth,SH=vn.clientHeight;if(!S)return;
- const groups={};for(const o of C)(groups[o.k]=groups[o.k]||[]).push(o);for(const k in groups)groups[k].sort((a,b)=>b.w.G-a.w.G);
- const u=Math.min(S,SH),ox=(S-u)/2,r=u*.33,cs={A:[ox+u*.355,u*.37],E:[ox+u*.645,u*.37],P:[ox+u*.5,u*.62]};let res;
- const cMin=8;for(let c=Math.round(u*.09);c>=cMin;c--){const sx=c*1.7,sy=c*1.1,m=c*.85+4,pts={};let row=0;
-  for(let y=sy/2;y<SH;y+=sy,row++)for(let x=ox+(row%2?sx:sx/2);x<ox+u;x+=sx){let key='',ok=true;
-   for(const p of 'AEP'){const d=Math.hypot(x-cs[p][0],y-cs[p][1]);if(d<r-m)key+=p;else if(d<r+m){ok=false;break}}
-   if(ok&&key)(pts[key]=pts[key]||[]).push([x,y])}
-  if(Object.keys(groups).every(k=>(pts[k]||[]).length>=groups[k].length)||c===cMin){res={c,pts};break}}
- if(!res)return;
- let h=PEOPLE.map(p=>`<div class="ci" style="--c:var(--${p.k});left:${cs[p.k][0]-r}px;top:${cs[p.k][1]-r}px;width:${2*r}px;height:${2*r}px"></div>`).join('');
- const lp={A:[cs.A[0]-r*.62,cs.A[1]-r*1.08],E:[cs.E[0]+r*.62,cs.E[1]-r*1.08],P:[cs.P[0],cs.P[1]+r*1.1]};
- h+=PEOPLE.map(p=>`<span class="vl" data-w="${p.k}" style="--c:var(--${p.k});left:${lp[p.k][0]}px;top:${lp[p.k][1]}px">${p.n}</span>`).join('');
+ const vn=$('#vn'),W=vn.clientWidth;if(!W)return;
+ const g={};for(const o of C)(g[o.k]=g[o.k]||[]).push(o);for(const k in g)g[k].sort((a,b)=>b.w.G-a.w.G);
+ const nar=W<900,s3=Math.sqrt(3),s=Math.min(1,W/1176);
+ const r=nar?Math.min(W*.31,230):252*s,d=nar?r*.84:212*s,cx=W/2,cy=(nar?30:118*s+16)+d/(2*s3)+r,gap=nar?5:7,ph=nar?22:38;
+ const cs={A:[cx-d/2,cy-d/(2*s3)],E:[cx+d/2,cy-d/(2*s3)],P:[cx,cy+d/s3]};
+ const un=p=>{const[x,y]=cs[p],l=Math.hypot(x-cx,y-cy);return[(x-cx)/l,(y-cy)/l]};
+ const fo=['A','E','P'].map(p=>{const[ux,uy]=un(p);return[cs[p][0]+ux*r,cs[p][1]+uy*r]});
+ // rejilla al tresbolillo por zona, sin pisar las fotos
+ const zona=c=>{const sx=c*1.75,sy=c*1.2,m=c*.9+(nar?4:8)+gap,pts={};let row=0;
+  for(let y=cy-d-r;y<cy+d+r;y+=sy,row++)for(let x=cx-d-r+(row%2?sx/2:0);x<cx+d+r;x+=sx){let key='',ok=true;
+   for(const p of 'AEP'){const q=Math.hypot(x-cs[p][0],y-cs[p][1]);if(q<r-m)key+=p;else if(q<r+m){ok=false;break}}
+   if(ok&&key&&fo.every(f=>Math.hypot(x-f[0],y-f[1])>ph+14+c*1.1))(pts[key]=pts[key]||[]).push([x,y])}return pts};
+ const res={};for(const k in g){for(let c=Math.round(42*(nar?W/700:s));c>=7;c--){const P=zona(c)[k]||[];if(P.length>=g[k].length||c===7){res[k]={c,P};break}}}
+ const Hd=cy+d/s3+r;
+ // tinta de cada círculo (más intensa hacia fuera) y hueco transparente entre zonas
+ const H=nar?Hd+ph+40+150:Hd+ph+96;vn.style.height=H+'px';
+ let h=`<svg class="rd" aria-hidden="true"><defs><radialGradient id="luz"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`+
+  `<mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${PEOPLE.map(p=>`<circle cx="${cs[p.k][0]}" cy="${cs[p.k][1]}" r="${r}" fill="none" stroke="#000" stroke-width="${gap*2}"/>`).join('')}</mask>`+
+  PEOPLE.map(p=>{const[ux,uy]=un(p.k);return`<radialGradient id="rg${p.k}" gradientUnits="userSpaceOnUse" cx="${cs[p.k][0]+ux*r*.5}" cy="${cs[p.k][1]+uy*r*.5}" r="${r*1.5}"><stop offset="0" stop-color="var(--${p.k})" stop-opacity=".34"/><stop offset="1" stop-color="var(--${p.k})" stop-opacity=".16"/></radialGradient>`}).join('')+
+  `</defs><g mask="url(#mk)">${PEOPLE.map(p=>`<circle cx="${cs[p.k][0]}" cy="${cs[p.k][1]}" r="${r}" fill="url(#rg${p.k})" style="mix-blend-mode:multiply"/>`).join('')}<circle cx="${cx}" cy="${cy}" r="${r*.55}" fill="url(#luz)"/></g></svg>`;
+ // fotos sentadas en el borde de su círculo, por fuera
+ const nE=k=>C.filter(o=>o.w[k]).length,pf=k=>PEOPLE.find(q=>q.k===k);
+ for(const p of 'AEP'){const[x,y]=fo['AEP'.indexOf(p)],P=pf(p);
+  const st=p==='P'?`left:${x}px;top:${y-ph}px;transform:translateX(-50%)`:p==='A'?`right:${W-x-ph}px;top:${y}px;transform:translateY(-50%)`:`left:${x-ph}px;top:${y}px;transform:translateY(-50%)`;
+  h+=`<div class="pp ${p==='A'?'l':p==='P'?'b':'r'}" data-w="${p}" style="--c:var(--${p});${st}"><img src="${P.foto}" alt="${P.n}"><div><b>${P.n}</b><small>${nE(p)} empresas</small></div></div>`}
+ // parecido de cada pareja, centrado junto a la punta exterior de su zona común
+ const ov=(a,b)=>C.reduce((t,o)=>t+Math.min(o.w[a]||0,o.w[b]||0),0),sh=(a,b)=>C.filter(o=>o.w[a]&&o.w[b]).length,hh=Math.sqrt(r*r-d*d/4);
+ const tip=(a,b)=>{const mx=(cs[a][0]+cs[b][0])/2,my=(cs[a][1]+cs[b][1])/2,l=Math.hypot(mx-cx,my-cy);return[mx+(mx-cx)/l*hh,my+(my-cy)/l*hh]};
+ const lab=(a,b,st='')=>`<div class="ln" style="${st}"><span class="w"><i class="dot" style="--c:var(--${a})"></i><i class="dot" style="--c:var(--${b})"></i>&nbsp;${pf(a).n} <em>y</em> ${pf(b).n}</span><b class="v">${nf(ov(a,b),0)}<i>%</i></b><small>${sh(a,b)} en común</small></div>`;
+ if(nar)h+=`<div class="lr" style="top:${Hd+ph+40}px">${lab('A','E')}${lab('E','P')}${lab('A','P')}</div>`;
+ else{let[x,y]=tip('A','E');h+=lab('A','E',`left:${x}px;top:${y-gap-70}px`);
+  [x,y]=tip('E','P');h+=lab('E','P',`left:${x+120}px;top:${y+40}px`);
+  [x,y]=tip('A','P');h+=lab('A','P',`left:${x-120}px;top:${y+40}px`)}
+ // logos: los de más peso, más cerca del centro de su zona
  let n=0;
- for(const k in groups){const P=res.pts[k]||[];if(!P.length)continue;const cx=P.reduce((a,b)=>a+b[0],0)/P.length,cy=P.reduce((a,b)=>a+b[1],0)/P.length;
-  P.sort((a,b)=>Math.hypot(a[0]-cx,a[1]-cy)-Math.hypot(b[0]-cx,b[1]-cy));
-  const fit=Math.min(P.length,groups[k].length);
-  groups[k].slice(0,fit).forEach((o,i)=>{h+=`<button class="vc" data-t="${o.t}" title="${o.n}" style="left:${P[i][0]}px;top:${P[i][1]}px;transition-delay:${(n++)*22}ms">${logo(o,Math.round(res.c*1.6),Math.round(res.c*.82),res.c*res.c)}</button>`})}
- vn.innerHTML=h;optico(vn,res.c*res.c,res.c*.82,res.c*1.6);
+ for(const k in g){const R=res[k];if(!R||!R.P.length)continue;const{P,c}=R,mx=P.reduce((a,b)=>a+b[0],0)/P.length,my=P.reduce((a,b)=>a+b[1],0)/P.length;
+  P.sort((a,b)=>Math.hypot(a[0]-mx,(a[1]-my)*1.3)-Math.hypot(b[0]-mx,(b[1]-my)*1.3));
+  h+=g[k].slice(0,P.length).map((o,i)=>`<button class="vc" data-t="${o.t}" title="${o.n}" data-c="${c}" style="left:${P[i][0]}px;top:${P[i][1]}px;transition-delay:${(n++)*25}ms">${logo(o,Math.round(c*1.6),Math.round(c*.82),c*c)}</button>`).join('')}
+ vn.className=vn.className.replace(/ ?nar/,'')+(nar?' nar':'');
+ vn.innerHTML=h;vn.querySelectorAll('.vc').forEach(b=>{const c=+b.dataset.c;optico(b,c*c,c*.82,c*1.6)});
  if(vn.classList.contains('in'))requestAnimationFrame(()=>vn.querySelectorAll('.vc').forEach(e=>e.classList.add('in')));
-}
-function pairs(){
- const ov=(a,b)=>C.reduce((s,o)=>s+Math.min(o.w[a]||0,o.w[b]||0),0),sh=(a,b)=>C.filter(o=>o.w[a]&&o.w[b]).length;
- const pr=[['A','E'],['A','P'],['E','P']].map(([a,b])=>({a,b,v:ov(a,b),n:sh(a,b)})).sort((x,y)=>y.v-x.v);
- const nm=k=>PEOPLE.find(p=>p.k===k).n,cnt=l=>C.filter(o=>o.k.length===l).length;
- $('#pairs').innerHTML='<h3 class="ph">Cuánto se parecen sus carteras</h3>'+pr.map(p=>`<div class="pair"><div class="tp"><span class="who"><i class="dot" style="--c:var(--${p.a})"></i>${nm(p.a)} <em>y</em> <i class="dot" style="--c:var(--${p.b})"></i>${nm(p.b)}</span><span class="v">${nf(p.v,0)}%</span></div><div class="pbar"><i data-w="${p.v}" style="--c1:var(--${p.a});--c2:var(--${p.b})"></i></div><p>${p.n} empresas en común</p></div>`).join('')+
- `<div class="cnt"><div><b>${cnt(3)}</b>de los tres</div><div><b>${cnt(2)}</b>de dos</div><div><b>${cnt(1)}</b>de uno solo</div></div>`;
 }
 // REPARTO
 // divisa tal como la da la hoja (Nintendo se lee en Viena: euro)
@@ -670,8 +694,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 document.addEventListener('pointerdown',()=>document.body.classList.add('ptr'));document.addEventListener('keydown',e=>{if(e.key==='Tab')document.body.classList.remove('ptr')});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const el=en.target;el.classList.add('in');io.unobserve(el);
- if(el.id==='vn')el.querySelectorAll('.vc').forEach(e=>e.classList.add('in'));
- if(el.id==='pairs')el.querySelectorAll('.pbar i').forEach(i=>i.style.width=i.dataset.w+'%')}),{threshold:.15});
+ if(el.id==='vn')el.querySelectorAll('.vc').forEach(e=>e.classList.add('in'));}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('#nav a')];
 const secs=[...document.querySelectorAll('main section')];let spyQ=0;
@@ -692,7 +715,7 @@ addEventListener('scroll',()=>{if(navLock){clearTimeout(navT);navT=setTimeout(()
 addEventListener('resize',()=>{const a=links.find(a=>a.classList.contains('on'));if(a)marca(a.getAttribute('href').slice(1),0)});
 try{document.fonts.ready.then(()=>{const a=links.find(a=>a.classList.contains('on'));if(a)marca(a.getAttribute('href').slice(1),0)})}catch(e){}
 addEventListener('scroll',()=>{if(!spyQ)spyQ=requestAnimationFrame(spy)},{passive:true});addEventListener('resize',spy);spy();
-segs();hero();tabla();pairs();reparto();
+segs();hero();tabla();reparto();
 // refresco con los datos del momento (sin repetir la animación de la cifra grande)
 // pide datos al abrir y otra vez al volver a la app (iOS la restaura sin recargar) si tienen más de 5 min
 // devuelve una promesa: 'nuevo' (llegaron datos distintos y ya están pintados), 'igual' o 'error'
