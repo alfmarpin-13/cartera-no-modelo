@@ -2,6 +2,7 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.76**: la web abre al instante. Antes, cada vez que se abría (sobre todo en el iPhone con datos móviles) volvía a descargar la página, el mapa, los logos y las fotos, y la portada esperaba hasta 3 s a tenerlos antes de enseñarse, aunque ya tuviera datos guardados. Ahora la web se guarda en el dispositivo la primera vez (`sw.js`) y las siguientes sale desde ahí con los últimos datos guardados (la hora de la barra dice de cuándo son) mientras pide los nuevos por detrás. En las pruebas con red de móvil lenta: de 3,3 s a 0,5 s; sin conexión también abre, con lo último guardado. La página se sigue pidiendo primero a internet (máx. 1,5 s), así que una versión nueva se ve en cuanto se publica. La primera vez que se abre en un dispositivo sin datos guardados sigue esperando al script. El diseño no cambia.
 - **v0.74**: arreglos elegidos de la revisión completa (números de la revisión). El diseño no cambia salvo donde se dice.
   - **1** «Los tres» es siempre la media de Alfonso, Ernesto y Pablo; si alguno aún no tiene cifra (por la mañana, antes de abrir Europa), sale «—» en lugar de la cifra de las pocas empresas que ya cotizan.
   - **2** En PC, pasar el ratón por el mosaico mientras viaja la selección ya no tapa ni bloquea el selector.
