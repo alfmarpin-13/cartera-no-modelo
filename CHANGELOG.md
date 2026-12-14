@@ -2,6 +2,10 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.79**: el selector de arriba de Hoy, pulido.
+  - El signo de la cifra grande (− o +) ya no choca con el primer número: lleva un pequeño hueco.
+  - Con «Los tres» elegidos, la selección ya no es gris: lleva el degradado de la marca (naranja, azul y amarillo, como el fondo de Hoy). Al elegir a otro, su tinte entra con un fundido.
+  - Al elegir a alguien la selección ya no tiembla antes de quedarse fija. En PC iba hacia donde estaba la casilla en ese momento (que aún se estaba ensanchando), se pasaba de largo y volvía; además, a mitad del viaje la cortaba otro ajuste y la hacía saltar. Ahora va directa al sitio donde acaba la casilla.
 - **v0.78**: en la ficha de empresa, al pasar por una casilla semanal pone «semana del 12 dic» en lugar de «semana al 12 dic». Nada más cambia.
 - **v0.77**: dos arreglos más de la revisión completa.
   - **9** La cifra grande de Hoy ya no «cuenta» al cambiar de persona: antes pasaba en 0,38 s por una docena de valores intermedios que no eran de nadie; ahora sale la cifra nueva tal cual, con un fundido corto. Con «Reducir movimiento» activado en el iPhone, sin fundido. (La portada en blanco de la primera visita va en otro arreglo.)
