@@ -632,7 +632,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
-<p class="cv" id="ver">Versión 0.77 · 14 dic 2026</p>
+<p class="cv" id="ver">Versión 0.78 · 14 dic 2026</p>
 </aside>
 
 <main>
@@ -1031,7 +1031,7 @@ function SEM(o){const s=ser(o);if(s.length<3)return null;
  return{S,n,vd,best,worst,ra,sgn,sem,tx,
   rt:ra===1?(sgn>0?'semana al alza':'semana a la baja'):(sgn>0?'semanas seguidas al alza':'semanas seguidas a la baja'),
   chart:`<div class="gx sdG" data-g="${o.t}" data-m=".1"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${q.d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="sdE" style="left:100%;top:${(q.Y(q.s[n-1])/H*100).toFixed(2)}%;--c:${c}"></i><i class="cur"></i><span class="tip"></span></div>`,
-  tiles:`<div class="sdC" style="grid-template-columns:repeat(${S.length},minmax(0,1fr))">${S.map(x=>`<i class="h${tono(x.v,1.5)}${x===best?' mx':x===worst?' mn':''}" data-sem="${x.i===n-1&&hayHoy(o)?'esta semana':'semana al '+fd(fecha(o,x.i))}" data-v="${fpc(x.v)}"></i>`).join('')}<span class="tip"></span></div>`,
+  tiles:`<div class="sdC" style="grid-template-columns:repeat(${S.length},minmax(0,1fr))">${S.map(x=>`<i class="h${tono(x.v,1.5)}${x===best?' mx':x===worst?' mn':''}" data-sem="${x.i===n-1&&hayHoy(o)?'esta semana':'semana del '+fd(fecha(o,x.i))}" data-v="${fpc(x.v)}"></i>`).join('')}<span class="tip"></span></div>`,
   months:`<div class="sdM">${ms}</div>`,
   people:`<div class="sdP">${PEOPLE.map(p=>{const w=o.w[p.k];return w?`<div>${fotoP(p)}<span>${p.n}</span><b style="color:${PC(p.k)}">${nf(w,1)}%</b><small>${nro(o,p.k)}.ª de ${port(p.k).length}</small></div>`:`<div class="no">${fotoP(p)}<span>${p.n}</span><em>No la tiene</em></div>`}).join('')}</div>`}}
 document.addEventListener('pointerover',e=>{const i=e.target.closest('.sdC i');if(!i)return;const g=i.parentNode,t=g.querySelector('.tip'),r=g.getBoundingClientRect(),q=i.getBoundingClientRect();
@@ -1049,7 +1049,7 @@ function F(o){const z=SEM(o);if(!z)return nD(o);
    <defs><linearGradient id="vj${o.t}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
    <path d="${q.d}L${W},${H}L0,${H}Z" fill="url(#vj${o.t})"/><path d="${q.d}" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
    <i class="vjE" style="left:100%;top:${(q.Y(q.s[n-1])/H*100).toFixed(2)}%"></i><i class="cur"></i><span class="tip"></span></div>
-  <div class="sdC vjC" style="grid-template-columns:repeat(${z.S.length},minmax(0,1fr))">${z.S.map(x=>`<i class="k${tn(x.v)}${x===z.best?' mx':x===z.worst?' mn':''}" data-sem="${x.i===n-1&&hayHoy(o)?'esta semana':'semana al '+fd(fecha(o,x.i))}" data-v="${fpc(x.v)}"></i>`).join('')}<span class="tip"></span></div>
+  <div class="sdC vjC" style="grid-template-columns:repeat(${z.S.length},minmax(0,1fr))">${z.S.map(x=>`<i class="k${tn(x.v)}${x===z.best?' mx':x===z.worst?' mn':''}" data-sem="${x.i===n-1&&hayHoy(o)?'esta semana':'semana del '+fd(fecha(o,x.i))}" data-v="${fpc(x.v)}"></i>`).join('')}<span class="tip"></span></div>
   ${z.months}
  </div>
  <div class="vjS">
