@@ -2,6 +2,24 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.74**: arreglos elegidos de la revisión completa (números de la revisión). El diseño no cambia salvo donde se dice.
+  - **1** «Los tres» es siempre la media de Alfonso, Ernesto y Pablo; si alguno aún no tiene cifra (por la mañana, antes de abrir Europa), sale «—» en lugar de la cifra de las pocas empresas que ya cotizan.
+  - **2** En PC, pasar el ratón por el mosaico mientras viaja la selección ya no tapa ni bloquea el selector.
+  - **3** En el iPhone, al abrir una empresa su fila ya no queda debajo de la franja de arriba.
+  - **4** Al abrir una empresa con otra abierta más arriba, la nueva ya no se va de la pantalla: la de arriba se cierra sin mover la que pulsas.
+  - **5** Si el script falla, viene vacío o le falta una empresa, se queda la última lectura buena o sale «—» (nunca una cifra vieja mezclada ni «undefined»).
+  - **6** En el iPhone, el final de Industrias ya no queda debajo de la barra de abajo.
+  - **7** Industrias en PC: los nombres largos van en dos líneas sin cortarse, las casillas pequeñas no pierden el nombre y los logos que no caben no se montan.
+  - **8** Con la bolsa cerrada, la barra dice «Cerrado · vie» y el menú «Cerrado · cifras del viernes».
+  - **10** Si los datos no son de hoy, la hora lo dice («lun 13:00») y el menú pone «Datos del lunes, 14 dic».
+  - **11** En el mapa, Alaska (y cualquier trozo lejos del resto de su país) lleva también los tres colores al elegir el país.
+  - **14** En el iPhone, Hoy ya no se puede arrastrar de lado.
+  - **15** y **18** En el iPhone, al volver a Hoy el mosaico está quieto y todo visible desde el primer momento.
+  - **16** En PC, al recargar con #hoy, #empresas, #cruce o #reparto en la dirección, la página empieza arriba.
+  - **17** Abrir una empresa desde el mosaico, el cruce o el reparto la deja en su sitio a la primera, sin saltos.
+  - **19** Al ordenar la tabla o pulsar «Ver todas», las barras de peso ya no crecen desde cero.
+  - **25** Las cifras de la columna Grupo, de los pesos y la cifra grande van con números de ancho fijo: las comas quedan alineadas.
+  - **27** Si el script no responde en 15 s, se corta: la rueda para y «Actualizar» dice «Sin conexión» (antes giraba para siempre).
 - **v0.73**: fuera la cebra de Empresas (no queremos aspecto de tabla). Las filas van todas en blanco y solo la empresa abierta, con su ficha, lleva fondo crema; al pasar el ratón por una fila se sigue resaltando suave. La casilla «—» de la fila abierta, que se perdía en el fondo, va un punto más oscura. Igual en el iPhone.
 - **v0.72**: la ficha de una empresa ya no parpadea al pinchar una semana. Cada casilla semanal llevaba guardada su fecha con el mismo nombre que usan los rótulos de la tabla para ordenar, así que al pincharla la web creía que pedías ordenar por esa columna y volvía a pintar la tabla entera. Ahora solo ordenan los rótulos de la cabecera. Además, salen siempre 52 semanas en una sola fila: la hoja trae a veces 53 cierres semanales, el último de la semana en curso (igual al precio de hoy), y sobraba una casilla que bajaba a otra fila; con ella, «semanas en verde» decía /53 y la racha salía en 0. Esa semana a medias ya no se cuenta.
 - **v0.71**: la cifra grande de Hoy sale en el acto. Al abrir la web ya aparece con su valor (antes contaba desde 0 durante un segundo). Al cambiar de persona ya no se apaga mientras la selección viaja: se ve siempre y llega al valor nuevo en 0,38 s (antes se escondía casi medio segundo y tardaba 0,7 s en contar). En PC la selección y las casillas se mueven también más rápido (0,34 s en lugar de 0,55 s). El diseño no cambia.
