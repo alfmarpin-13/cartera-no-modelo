@@ -378,12 +378,8 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 .t2 .b2h button.on::after{content:'↓';font-size:11px}.t2 .b2h button.on.asc::after{content:'↑'}
 .t2 .b2h .r button{margin-left:auto}.t2 .b2h .r button.on::after{content:none}.t2 .b2h .r button.on::before{content:'↓';font-size:11px}.t2 .b2h .r button.on.asc::before{content:'↑'}
 .t2 .b2{border-radius:14px;margin:0 -12px;transition:background-color .2s}
-.t2 .b2:nth-child(odd){background:#F6F5F1}
-.t2 .b2:hover,.t2 .b2.op{background:#EEEDE8}
-.t2 .b2:nth-child(odd) .hp.z{background:#EAE9E3}
-/* con una empresa abierta, la cebra se aparta: solo la abierta lleva fondo */
-.t2:has(.b2.op) .b2:not(.op):not(:hover){background:transparent}
-.t2:has(.b2.op) .b2:not(.op) .hp.z{background:#EEEDE8}
+.t2 .b2:hover{background:#F6F5F1}
+/* sin cebra: solo la empresa abierta lleva fondo */
 .t2 .b2.op{background:#F1EFE9}
 .t2 .b2.op .hp.z{background:#E2E0D9}
 .t2 .b2r{min-height:66px;padding:0 12px}
