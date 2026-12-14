@@ -260,7 +260,11 @@ h2{text-wrap:balance}
 #ppl .pc .big{display:none}
 #ppl .sl{position:absolute;left:0;top:0;z-index:0;border-radius:13px;pointer-events:none;display:flex;align-items:center;justify-content:flex-end;padding-right:24px;overflow:hidden;
  background:color-mix(in oklab,var(--c,#888) 10%,#fff);transition:background-color .35s}
-#ppl .sl.g{background:#F1F0EB}
+/* v0.79: con «Los tres» elegidos, la selección lleva el degradado de la marca (las tres manchas de color, como el fondo de Hoy) en lugar del gris; entra y sale con un fundido */
+#ppl .sl.g{background-color:#FBFBFD}
+#ppl .sl::before{content:'';position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .35s;
+ background:radial-gradient(75% 140% at 4% 0%,rgba(255,91,46,.30),transparent 70%),radial-gradient(70% 140% at 96% 0%,rgba(47,91,255,.28),transparent 70%),radial-gradient(85% 130% at 55% 100%,rgba(242,182,0,.32),transparent 70%),#FBFBFD}
+#ppl .sl.g::before{opacity:1}
 #ppl .sl .big{font:800 46px/1 var(--d);letter-spacing:-.055em;white-space:nowrap}
 @media(max-width:760px){#ppl .sl{padding-right:22px}#ppl .sl .big{font-size:40px}
  /* la elegida mide lo mismo que cuando llevaba la cifra dentro (40 px + 10 px arriba y abajo) */
@@ -606,6 +610,8 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
  #reparto>.wrap>.head [data-ppl]{position:absolute;right:0;top:0}
  #reparto>.wrap>.head+.rbk{margin-top:0}
  #reparto>.wrap>.head+.rbk .rh{height:38px;display:flex;align-items:center;margin-bottom:12px}}
+/* v0.79: el signo de la cifra grande (− o +) ya no choca con el primer número: con la letra tan apretada (−0,055em) se tocaban */
+#ppl .sl .big .sg0{margin-right:.1em}
 /* v0.74: cifras de ancho fijo también donde el atajo font: las quitaba (columna Grupo, peso del iPhone y cifra grande): las comas ya no bailan */
 .t2 .b2g,.t2 .b2n .gm,.t2 .co .n .gm,#ppl .sl .big{font-variant-numeric:tabular-nums}
 </style>
@@ -632,7 +638,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
-<p class="cv" id="ver">Versión 0.78 · 14 dic 2026</p>
+<p class="cv" id="ver">Versión 0.79 · 14 dic 2026</p>
 </aside>
 
 <main>
@@ -800,7 +806,7 @@ const now=new Date();
 // (antes pasaba en 0,38 s por una docena de valores intermedios que no eran de nadie). Con «Reducir movimiento», sin fundido.
 let cifraFx=null;function cifra(anim){const gd=aggD(who),bigs=[...document.querySelectorAll('#ppl .sl .big')];if(!bigs.length)return;
  const t=sg(gd,2),cambia=bigs.some(b=>b.textContent!==t);
- bigs.forEach(big=>{big.className='big '+cl(gd);big.textContent=t});
+ bigs.forEach(big=>{big.className='big '+cl(gd);const m=/^([−+])(.*)$/.exec(t);if(m){big.innerHTML='<span class="sg0">'+m[1]+'</span>';big.append(m[2])}else big.textContent=t});
  if(anim!==2||!cambia||MOV.matches)return;
  (cifraFx||[]).forEach(a=>a.cancel());cifraFx=bigs.map(b=>b.animate([{opacity:.3},{opacity:1}],{duration:260,easing:'cubic-bezier(.22,1,.36,1)'}))}
 // cuatro casillas: los tres y cada uno (el mismo selector en Hoy, Empresas y Reparto); la elegida (aria-pressed) se ensancha y lleva la cifra grande
@@ -848,13 +854,22 @@ const MOVIL=matchMedia('(max-width:760px)'),MOV=matchMedia('(prefers-reduced-mot
 let slA=0,slRun=0;
 // sitio de la casilla en la portada sin contar su desplazamiento animado (offset*, no getBoundingClientRect): la selección va a donde acabará, no la sigue mientras se desliza
 function slRect(b){return[b.offsetLeft,b.offsetTop,b.offsetWidth,b.offsetHeight]}
+// sitio final de la casilla elegida: una copia invisible de la portada, sin transiciones, ya con la elegida ensanchada
+function slFin(b){const P=$('#ppl'),i=[...P.querySelectorAll('.pc')].indexOf(b);if(i<0)return slRect(b);
+ const c=P.cloneNode(true);c.removeAttribute('id');c.id='ppl';c.setAttribute('aria-hidden','true');c.style.cssText+=`;position:absolute;visibility:hidden;pointer-events:none;left:${P.offsetLeft}px;top:${P.offsetTop}px;width:${P.offsetWidth}px;margin:0`;
+ c.querySelectorAll('*').forEach(e=>{e.style.transition='none';e.style.animation='none'});P.after(c);
+ const q=c.querySelectorAll('.pc')[i],r=q?slRect(q):slRect(b);c.parentNode.removeChild(c);return r}
 function slPinta(sl,q){sl._q=q;sl.style.transform=`translate(${q[0]}px,${q[1]}px)`;sl.style.width=q[2]+'px';sl.style.height=q[3]+'px'}
 function slPon(anim){const sl=$('#ppl .sl'),b=$('#ppl .pc[aria-pressed=true]');if(!sl||!b)return;cancelAnimationFrame(slA);slRun=0;
  sl.style.setProperty('--c',`var(--${b.dataset.who})`);sl.classList.toggle('g',b.dataset.who==='G');
  const big=sl.firstChild;big.style.opacity='';
  if(!anim||!sl._q||MOV.matches){slPinta(sl,slRect(b));return}
- const A=sl._q.slice(),t0=performance.now(),T=340;// v0.71: más rápido (antes 560 ms), al paso de las casillasslRun=1;
- const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/T)),e=1-Math.pow(1-k,3),B=slRect(b);slPinta(sl,A.map((x,i)=>x+(B[i]-x)*e));
+ const A=sl._q.slice(),t0=performance.now(),T=340;// v0.71: más rápido (antes 560 ms), al paso de las casillas
+ // v0.79: la selección va directa al sitio donde ACABARÁ la casilla (medido en una copia invisible ya colocada), sin dar la vuelta.
+ // Antes seguía a la casilla mientras esta aún cambiaba de ancho: se pasaba de largo y volvía (el «temblor» al elegir a alguien).
+ // Y slRun=1 había quedado dentro del comentario de arriba, así que el vigilante de tamaños cortaba el viaje a mitad y la hacía saltar.
+ slRun=1;const B=slFin(b);
+ const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/T)),e=1-Math.pow(1-k,3);slPinta(sl,A.map((x,i)=>x+(B[i]-x)*e));
   if(k<1)slA=requestAnimationFrame(f);else{slRun=0;big.style.opacity=''}};slA=requestAnimationFrame(f)}
 // si cambia el tamaño de la portada (letra, ventana), la selección se recoloca sin animar
 let slRO=null;function slMira(){if(slRO)slRO.disconnect();const P=$('#ppl');if(!P||!window.ResizeObserver)return;
