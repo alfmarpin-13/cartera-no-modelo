@@ -229,7 +229,7 @@ h2{text-wrap:balance}
 .top{margin-bottom:20px}
 /* UN SOLO SELECTOR (v0.49): el de la portada, con el mismo código en Hoy, Empresas y Reparto */
 .ppl{position:relative;display:flex;gap:2px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 1px 2px rgba(14,15,18,.06),0 10px 28px -12px rgba(14,15,18,.14)}
-.pc{flex:1 1 0;display:flex;align-items:center;gap:11px;min-height:86px;padding:12px 16px 12px 12px;border-radius:13px;overflow:hidden;text-align:left;transition:background-color .3s;-webkit-tap-highlight-color:transparent}
+.pc{flex:1 1 0;display:flex;align-items:center;gap:11px;min-height:86px;padding:12px 16px 12px 12px;border-radius:13px;overflow:hidden;text-align:left;transition:background-color .3s,flex-grow .55s cubic-bezier(.2,.8,.2,1);-webkit-tap-highlight-color:transparent}
 /* el gris al pasar el ratón, solo con ratón: en el iPhone se quedaba pegado en la casilla tocada */
 @media(hover:hover){.pc:hover{background:#F6F5F1}}
 .pc[aria-pressed=true]{flex-grow:2.7;background:color-mix(in oklab,var(--c) 10%,#fff)}
@@ -245,6 +245,16 @@ h2{text-wrap:balance}
 .pc .big{font:800 0/1 var(--d);letter-spacing:-.055em;white-space:nowrap;opacity:0;transition:opacity .3s}
 .pc[aria-pressed=true] .big{font-size:46px;opacity:1;margin-left:auto;padding-right:8px}
 @media(min-width:761px){.pc[aria-pressed=true] .big{transition:opacity .35s .22s}}
+/* HOY (v0.59): una sola selección. El tinte y la cifra grande van en .sl, una capa detrás de las casillas que se desliza hasta la elegida
+   (nunca hay dos casillas tintadas a la vez); las casillas de la portada no llevan fondo ni cifra propios */
+#ppl .pc{position:relative;z-index:1}
+#ppl .pc[aria-pressed=true],#ppl .pc[aria-pressed=true]:hover{background:transparent}
+#ppl .pc .big{display:none}
+#ppl .sl{position:absolute;left:0;top:0;z-index:0;border-radius:13px;pointer-events:none;display:flex;align-items:center;justify-content:flex-end;padding-right:24px;overflow:hidden;
+ background:color-mix(in oklab,var(--c,#888) 10%,#fff);transition:background-color .35s}
+#ppl .sl.g{background:#F1F0EB}
+#ppl .sl .big{font:800 46px/1 var(--d);letter-spacing:-.055em;white-space:nowrap}
+@media(max-width:760px){#ppl .sl{padding-right:22px}#ppl .sl .big{font-size:40px}}
 /* mosaico: casillas separadas y redondeadas; gris = no cotiza o entre −0,05 y +0,05 %; ±5 % o más, casilla oscura con logo y cifra en blanco */
 #tm{position:relative;height:clamp(440px,calc(100svh - 320px),620px)}
 /* primera carga: la portada no se enseña a trozos; espera a datos, letra, fotos y logos y entra entera de una vez */
@@ -742,14 +752,15 @@ function estado(){const u=$('#upd'),h=GEN?GEN.toLocaleTimeString('es-ES',{hour:'
 const now=new Date();
 // cifra grande del grupo; con anim arranca en 0 (una animación nueva corta la anterior)
 // anim 1: arranca en 0 (al abrir); anim 2: va de la cifra que se ve a la nueva (al cambiar de persona, a la vez que el mosaico)
-let cifraN=0,cifraV=null;function cifra(anim){const gd=aggD(who),bigs=[...document.querySelectorAll('.ppl .pc[aria-pressed=true]:not(.gh) .big')];if(!bigs.length)return;const n=++cifraN,v0=anim===2?cifraV:0;
+let cifraN=0,cifraV=null;function cifra(anim){const gd=aggD(who),bigs=[...document.querySelectorAll('#ppl .sl .big')];if(!bigs.length)return;const n=++cifraN,v0=anim===2?cifraV:0;
  if(!anim||gd==null||v0==null){bigs.forEach(big=>{big.className='big '+cl(gd);big.textContent=sg(gd,2)});cifraV=gd;return}
  const T=anim===2?700:1000,t0=performance.now(),step=t=>{if(n!==cifraN)return;const k=Math.max(0,Math.min(1,(t-t0)/T)),e=1-(1-k)**3,v=k<1?v0+(gd-v0)*e:gd;cifraV=v;bigs.forEach(big=>{big.className='big '+cl(v);big.textContent=sg(v,2)});if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 // cuatro casillas: los tres y cada uno (el mismo selector en Hoy, Empresas y Reparto); la elegida (aria-pressed) se ensancha y lleva la cifra grande
 const fotoP=p=>`<span class="av">${p.fn||p.foto?`<img src="${p.fn||p.foto}" alt="" draggable="false">`:p.n[0]}</span>`;
 function hero(){
  const casilla=(k,n,ft)=>{const d=aggD(k);return`<button class="pc" data-who="${k}" aria-pressed="${k===who}" style="--c:var(--${k})">${ft}<span class="t"><b>${n}</b><em class="v ${cl(d)}">${sg(d,2)}</em></span><span class="big ${cl(d)}">${sg(d,2)}</span></button>`};
- const h=casilla('G','Los tres',`<span class="tres">${PEOPLE.map(fotoP).join('')}</span>`)+PEOPLE.map(p=>casilla(p.k,p.n,fotoP(p))).join('');document.querySelectorAll('[data-ppl]').forEach(el=>el.innerHTML=h);
+ const h=casilla('G','Los tres',`<span class="tres">${PEOPLE.map(fotoP).join('')}</span>`)+PEOPLE.map(p=>casilla(p.k,p.n,fotoP(p))).join('');document.querySelectorAll('[data-ppl]').forEach(el=>el.innerHTML=h+(el.id==='ppl'?'<span class="sl" aria-hidden="true"><b class="big"></b></span>':''));
+ slPon();slMira();
  cifra(1);
  estado();
  mvs()}
@@ -762,7 +773,7 @@ function ind(){}
 const indAll=()=>document.querySelectorAll('.seg').forEach(ind);
 function setSeg(el,html,attr,val){if(!el.dataset.built){el.innerHTML=html;el.dataset.built=1}el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val));ind(el)}
 function segs(){
- document.querySelectorAll('.pc:not(.gh)').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who));document.querySelectorAll('.ppl').forEach(el=>el.classList.toggle('sel',who!=='G'));document.body.classList.toggle('who',who!=='G');if($('.ppl .pc'))cifra(2)
+ document.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who));slPon(1);document.querySelectorAll('.ppl').forEach(el=>el.classList.toggle('sel',who!=='G'));document.body.classList.toggle('who',who!=='G');if($('.ppl .pc'))cifra(2)
  document.querySelectorAll('[data-per]').forEach(el=>setSeg(el,PER.map(p=>`<button data-p="${p[0]}"${p[0]==='d'?' class="md"':''}>${p[1]}</button>`).join(''),'p',per));
 }
 // MAPA
@@ -783,40 +794,44 @@ const heat=o=>{const v=o.d,a=Math.abs(v);if(kind(o)==='z')return'#E8E7E2';if(a>=
 let mapT=0,selT=0;// selT: Reparto se repinta cuando acaba el movimiento del mosaico, para que no lo frene
 const MOVIL=matchMedia('(max-width:760px)'),MOV=matchMedia('(prefers-reduced-motion: reduce)'),EZ='cubic-bezier(.22,1,.36,1)',TMS=640;
 // casillas de personas en el iPhone: la elegida sube a la primera fila; las demás se deslizan a su hueco en vez de saltar
-// v0.55: nada aparece ni desaparece (antes la casilla que cambiaba de tamaño se borraba y entraba desde abajo: parpadeo)
+// HOY (v0.59): la selección (.sl) va de donde se ve a la casilla elegida. Se recalcula en cada fotograma porque en PC las casillas cambian de ancho
+// a la vez (flex-grow); en el iPhone la elegida siempre está en la fila de arriba, así que .sl no se mueve: solo cambia de tinte y la cifra cuenta.
+// En PC, mientras viaja por encima de otras casillas, la cifra se apaga y vuelve a salir al llegar (sigue contando).
+let slA=0,slRun=0;
+// sitio de la casilla en la portada sin contar su desplazamiento animado (offset*, no getBoundingClientRect): la selección va a donde acabará, no la sigue mientras se desliza
+function slRect(b){return[b.offsetLeft,b.offsetTop,b.offsetWidth,b.offsetHeight]}
+function slPinta(sl,q){sl._q=q;sl.style.transform=`translate(${q[0]}px,${q[1]}px)`;sl.style.width=q[2]+'px';sl.style.height=q[3]+'px'}
+function slPon(anim){const sl=$('#ppl .sl'),b=$('#ppl .pc[aria-pressed=true]');if(!sl||!b)return;cancelAnimationFrame(slA);slRun=0;
+ sl.style.setProperty('--c',`var(--${b.dataset.who})`);sl.classList.toggle('g',b.dataset.who==='G');
+ const big=sl.firstChild;big.style.opacity='';
+ if(!anim||!sl._q||MOV.matches){slPinta(sl,slRect(b));return}
+ const A=sl._q.slice(),t0=performance.now(),T=560,mueve=Math.abs(A[0]-slRect(b)[0])>2;slRun=1;
+ const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/T)),e=1-Math.pow(1-k,3),B=slRect(b);slPinta(sl,A.map((x,i)=>x+(B[i]-x)*e));
+  if(mueve)big.style.opacity=k<.12?1-k/.12:k>.75?(k-.75)/.25:0;
+  if(k<1)slA=requestAnimationFrame(f);else{slRun=0;big.style.opacity=''}};slA=requestAnimationFrame(f)}
+// si cambia el tamaño de la portada (letra, ventana), la selección se recoloca sin animar
+let slRO=null;function slMira(){if(slRO)slRO.disconnect();const P=$('#ppl');if(!P||!window.ResizeObserver)return;
+ slRO=new ResizeObserver(()=>{if(!slRun)slPon()});slRO.observe(P);P.querySelectorAll('.pc').forEach(b=>slRO.observe(b))}
+// casillas al cambiar de persona (v0.59): nada aparece ni desaparece (antes la casilla que cambiaba de tamaño se borraba y entraba desde abajo)
 // · selector pequeño (Empresas y Reparto): el hueco de cada cara se ensancha o se estrecha y las demás se apartan solas
-// · portada: la elegida crece desde su hueco hasta su sitio (en el iPhone, la fila de arriba); la que deja de serlo se estrecha, con su cifra, hasta el suyo; el resto se desliza
-// (todo con transform y recorte, que sigue suave aunque el mosaico y la tabla estén trabajando a la vez)
+// · portada en el iPhone: la nueva elegida sube a la fila de arriba y la anterior baja a su hueco, deslizándose (se sigue la foto, para que no dé saltos); el resto se desliza
+// · portada en PC: las casillas cambian de ancho con flex-grow y no hace falta nada más
 // si se cambia otra vez a mitad, parte de donde se ve cada casilla en ese momento (r0 se mide antes de cambiar nada)
-// antes de cambiar: dónde está cada casilla y una copia de la elegida grande (portada en el iPhone), que se usará al estrecharla
-const pcGh=[];
-function pcMide(){const r0=new Map([...document.querySelectorAll('.ppl .pc:not(.gh)')].map(b=>[b,b.getBoundingClientRect()]));
- r0.gh=new Map(MOV.matches?[]:[...document.querySelectorAll('.ppl:not(.mini) .pc[aria-pressed=true]:not(.gh)')].map(b=>[b,b.cloneNode(true)]));return r0}
-function pcFlip(r0){const bs=[...document.querySelectorAll('.ppl .pc:not(.gh)')];
- pcGh.splice(0).forEach(g=>g.remove());
- bs.forEach(b=>{(b._pa||[]).forEach(x=>x.cancel());b._pa=null;b.classList.remove('sale');b.style.zIndex='';b.style.visibility=''});
+function pcMide(){const bs=[...document.querySelectorAll('.ppl .pc')],r0=new Map(bs.map(b=>[b,b.getBoundingClientRect()]));
+ r0.av=new Map(bs.map(b=>[b,b.querySelector('.tres,.av').getBoundingClientRect()]));return r0}
+function pcFlip(r0){const bs=[...document.querySelectorAll('.ppl .pc')];
+ bs.forEach(b=>{(b._pa||[]).forEach(x=>x.cancel());b._pa=null;b.classList.remove('sale')});
  if(MOV.matches)return;
- const rs=new Map(bs.map(b=>[b,b.getBoundingClientRect()]));// primero se mide todo; luego se anima
- bs.forEach(b=>{const a=r0.get(b),r=rs.get(b);if(!a)return;const fin=(...x)=>{b._pa=x;return x[0]};
+ const rs=new Map(bs.map(b=>[b,[b.getBoundingClientRect(),b.querySelector('.tres,.av').getBoundingClientRect()]]));// primero se mide todo; luego se anima
+ bs.forEach(b=>{const a=r0.get(b),[r,rv]=rs.get(b);if(!a)return;
   if(b.closest('.mini')){if(Math.abs(a.width-r.width)<1)return;
    if(b.getAttribute('aria-pressed')!=='true')b.classList.add('sale');
-   const an=fin(b.animate([{width:a.width+'px'},{width:r.width+'px'}],{duration:440,easing:EZ}));an.onfinish=()=>b.classList.remove('sale');return}
-  const dx=a.left-r.left,dy=a.top-r.top,cambia=Math.abs(a.width-r.width)>=2||Math.abs(a.height-r.height)>=2;
-  // la que crece: desde su hueco hasta la fila de arriba, por encima de todo y con su tinte ya puesto (opaco)
-  if(cambia&&r.width>a.width){b.style.zIndex=2;b.style.transition='none';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.transition=''}));const an=fin(b.animate([
-    {transform:`translate(${dx}px,${dy}px)`,clipPath:`inset(0 ${r.width-a.width}px ${Math.max(0,r.height-a.height)}px 0 round 13px)`},
-    {transform:'none',clipPath:'inset(0 0 0 0 round 13px)'}],{duration:480,easing:EZ}));an.onfinish=()=>{b.style.zIndex=''};return}
-  // la que deja de estar elegida: una copia de como se veía (con su cifra) se estrecha hasta su hueco; al acabar se ve la de verdad
-  const g=cambia&&r0.gh.get(b);
-  if(g){const P=b.parentNode,pr=P.getBoundingClientRect();g.classList.add('gh');g.setAttribute('aria-hidden','true');g.tabIndex=-1;
-   g.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
-   Object.assign(g.style,{position:'absolute',left:(a.left-pr.left)+'px',top:(a.top-pr.top)+'px',width:a.width+'px',height:a.height+'px',margin:0,zIndex:1,pointerEvents:'none',transition:'none'});
-   P.appendChild(g);pcGh.push(g);b.style.visibility='hidden';
-   const an=fin(g.animate([{transform:'none',clipPath:'inset(0 0 0 0 round 13px)'},
-    {transform:`translate(${-dx}px,${-dy}px)`,clipPath:`inset(0 ${Math.max(0,a.width-r.width)}px ${Math.max(0,a.height-r.height)}px 0 round 13px)`}],{duration:480,easing:EZ}));
-   an.onfinish=()=>{g.remove();b.style.visibility='';const v=b.querySelector('.v');if(v)v.animate([{opacity:0},{opacity:1}],{duration:220})};return}
+   const an=b.animate([{width:a.width+'px'},{width:r.width+'px'}],{duration:440,easing:EZ});b._pa=[an];an.onfinish=()=>b.classList.remove('sale');return}
+  const cambia=Math.abs(a.width-r.width)>=2,av=r0.av.get(b),dx=cambia?av.left-rv.left:a.left-r.left,dy=cambia?av.top-rv.top:a.top-r.top;
   if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
-  fin(b.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:480,easing:EZ}))})}
+  b._pa=[b.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:480,easing:EZ})];
+  // las dos que se cruzan (la que sube y la que baja) viajan solo con la foto; su nombre sale al llegar, para que no se monten los textos
+  const t=cambia&&b.querySelector('.t');if(t)b._pa.push(t.animate([{opacity:0},{opacity:0,offset:.6},{opacity:1}],{duration:480}))})}
 function mapa(anim){pinta(anim!==false&&!MOV.matches)}
 function pinta(anim){
  const box=$('#tm'),G=MOVIL.matches?3:6,W=box.clientWidth+G,Hh=box.clientHeight+G;if(W<=G||Hh<=G)return;
@@ -1228,7 +1243,7 @@ segs();hero();tabla();reparto();
 let tF=0,pide=0;const carga0=()=>{const t0=tF=Date.now();return fetch(MKT).then(r=>r.json()).then(j=>{if(!j||!j.empresas)return'error';const txt=JSON.stringify(j);
  try{localStorage.setItem(MKT_K,txt)}catch(e){}if(txt===mkt)return'igual';const nuevo=!mkt;mkt=txt;
  return new Promise(ok=>setTimeout(()=>{mercado(j);if(!FRIO)cifra(nuevo);
-  document.querySelectorAll('.ppl .pc:not(.gh)').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
+  document.querySelectorAll('.ppl .pc').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
   estado();mvs();mapa(FRIO?false:1);tabla();reparto();ok('nuevo')},nuevo?0:Math.max(0,1200-(Date.now()-t0))))}).catch(()=>'error')};
 // la rueda gira junto a la hora mientras dura la petición (mínimo 1 s para que se vea una vuelta entera); al acabar se funde sin dejar de girar
 let rwT=0;const carga=()=>{const r=$('#ccb .rw'),t=Date.now();pide++;clearTimeout(rwT);r.classList.remove('sale');r.classList.add('on');$('#ccb').setAttribute('aria-busy','true');
