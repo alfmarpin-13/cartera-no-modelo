@@ -372,7 +372,7 @@ body.cco #cc{visibility:visible;transform:none;transition:transform .45s cubic-b
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.29</span></footer>
+<footer><span id="ver">Versión 0.30</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -474,9 +474,9 @@ function hojas(){
 // hora de los datos: en la barra (pequeña) y en el panel (grande)
 function estado(){const u=$('#upd'),h=GEN?GEN.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'';
  u.textContent=!GEN?'Sin datos':ABRE?h:'Cerrado';u.classList.toggle('off',!GEN||!ABRE);
- $('#ccb').title=GEN?`Datos de las ${h} del ${GEN.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} (Google Finance, hasta 20 min de retraso)`:'';
+ $('#ccb').title=GEN?`Datos de las ${h} del ${GEN.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})}`:'';
  const g=$('#cch');g.textContent=GEN?h:'—';g.classList.toggle('off',!GEN||!ABRE);
- $('#ccsub').textContent=!GEN?'Sin datos':ABRE?'Google Finance · hasta 20 min':'Cerrado · '+GEN.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'}).replace('.','');
+ $('#ccsub').textContent=!GEN?'Sin datos':ABRE?'':'Cerrado · '+GEN.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'}).replace('.','');
  hojas()
 }
 const now=new Date();
