@@ -122,13 +122,12 @@ section.alt .bar{background:#E2E1DB}
 #vn.nar .pp img{width:44px;height:44px;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--c),0 10px 20px -10px rgba(14,15,18,.4)}
 #vn.nar .pp>div{display:none}
 #vn.nar .lr{position:absolute;left:0;right:0;padding:0 var(--g)}
-#vn .lt{margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--mute)}
-#vn .pj{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:10px;row-gap:7px;padding:7px 0}
-#vn .pj .ds{display:flex;gap:3px}#vn .pj .dot{width:9px;height:9px}
-#vn .pj b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vn .pj b em{font-style:normal;font-weight:400;color:var(--mute)}
-#vn .pj small{font-size:12.5px;color:var(--mute);white-space:nowrap}
-#vn .pj strong{font:800 20px/1 var(--d);letter-spacing:-.04em;min-width:50px;text-align:right}#vn .pj strong i{font-style:normal;font-size:.6em;margin-left:2px}
-#vn .pj .br{grid-column:1/-1;height:4px;border-radius:2px;background:rgba(14,15,18,.07);overflow:hidden}#vn .pj .br i{display:block;height:100%;border-radius:2px}
+#vn .lt{margin:0 0 8px;font-size:12.5px;font-weight:600;color:var(--mute)}
+#vn .pjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#vn .pj{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:7px;row-gap:5px}
+#vn .pj .ds{display:flex;flex:none}#vn .pj .ds img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--c)}#vn .pj .ds img+img{margin-left:-6px}
+#vn .pj strong{display:block;font:800 22px/1 var(--d);letter-spacing:-.04em}#vn .pj strong i{font-style:normal;font-size:.6em;margin-left:2px}
+#vn .pj small{grid-column:1/-1;font-size:12px;color:var(--mute);white-space:nowrap}
 #vn.nar .ln{position:static;transform:none;white-space:normal}
 #vn.nar .ln .w{flex-wrap:wrap;font-size:12.5px;gap:4px}
 #vn.nar .ln .v{font-size:34px;margin:6px 0 4px}
@@ -652,7 +651,7 @@ function cruce(){
  const nar=W<900,s3=Math.sqrt(3),s=Math.min(1,W/1176);
  // iPhone: la rueda se ajusta al alto que queda en pantalla, con los parecidos justo debajo
  const fit=MOVIL.matches,AV=fit?vn.clientHeight:0;if(fit&&!AV)return;
- const r=nar?Math.min(W*.31,230,fit?Math.max(84,(AV-208)/(2+.84*s3/2)):1e9):252*s,d=nar?r*.84:212*s,cx=W/2,cy=(fit?8+Math.max(0,AV-208-r*(2+.84*s3/2))/2:nar?30:118*s+16)+d/(2*s3)+r,gap=nar?5:7,ph=nar?22:38;
+ const r=nar?Math.min(W*.31,230,fit?Math.max(84,(AV-124)/(2+.84*s3/2)):1e9):252*s,d=nar?r*.84:212*s,cx=W/2,cy=(fit?4+Math.max(0,AV-124-r*(2+.84*s3/2))/2:nar?30:118*s+16)+d/(2*s3)+r,gap=nar?5:7,ph=nar?22:38;
  const cs={A:[cx-d/2,cy-d/(2*s3)],E:[cx+d/2,cy-d/(2*s3)],P:[cx,cy+d/s3]};
  const un=p=>{const[x,y]=cs[p],l=Math.hypot(x-cx,y-cy);return[(x-cx)/l,(y-cy)/l]};
  const fo=['A','E','P'].map(p=>{const[ux,uy]=un(p);return[cs[p][0]+ux*r,cs[p][1]+uy*r]});
@@ -664,7 +663,7 @@ function cruce(){
  const res={};for(const k in g){for(let c=Math.round(42*(nar?W/700:s));c>=7;c--){const P=zona(c)[k]||[];if(P.length>=g[k].length||c===7){res[k]={c,P};break}}}
  const Hd=cy+d/s3+r;
  // tinta de cada círculo (más intensa hacia fuera) y hueco transparente entre zonas
- const H=fit?AV:nar?Hd+ph+40+170:Hd+ph+96;vn.style.height=fit?'':H+'px';
+ const H=fit?AV:nar?Hd+ph+40+90:Hd+ph+96;vn.style.height=fit?'':H+'px';
  let h=`<svg class="rd" aria-hidden="true"><defs><radialGradient id="luz"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`+
   `<mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${PEOPLE.map(p=>`<circle cx="${cs[p.k][0]}" cy="${cs[p.k][1]}" r="${r}" fill="none" stroke="#000" stroke-width="${gap*2}"/>`).join('')}</mask>`+
   PEOPLE.map(p=>{const[ux,uy]=un(p.k);return`<radialGradient id="rg${p.k}" gradientUnits="userSpaceOnUse" cx="${cs[p.k][0]+ux*r*.5}" cy="${cs[p.k][1]+uy*r*.5}" r="${r*1.5}"><stop offset="0" stop-color="var(--${p.k})" stop-opacity=".34"/><stop offset="1" stop-color="var(--${p.k})" stop-opacity=".16"/></radialGradient>`}).join('')+
@@ -678,9 +677,9 @@ function cruce(){
  const ov=(a,b)=>C.reduce((t,o)=>t+Math.min(o.w[a]||0,o.w[b]||0),0),sh=(a,b)=>C.filter(o=>o.w[a]&&o.w[b]).length,hh=Math.sqrt(r*r-d*d/4);
  const tip=(a,b)=>{const mx=(cs[a][0]+cs[b][0])/2,my=(cs[a][1]+cs[b][1])/2,l=Math.hypot(mx-cx,my-cy);return[mx+(mx-cx)/l*hh,my+(my-cy)/l*hh]};
  const lab=(a,b,st='')=>`<div class="ln" style="${st}"><span class="w"><i class="dot" style="--c:var(--${a})"></i><i class="dot" style="--c:var(--${b})"></i>&nbsp;${pf(a).n} <em>y</em> ${pf(b).n}</span><b class="v">${nf(ov(a,b),0)}<i>%</i></b><small>${sh(a,b)} en común</small></div>`;
- // en estrecho, debajo: cuánto se parecen, una fila por pareja de más a menos, con barra de sus dos colores
+ // en estrecho, debajo y en una sola fila: cuánto se parecen cada dos (sus dos caras, el % y cuántas comparten), de más a menos
  if(nar){const pj=[['A','E'],['E','P'],['A','P']].map(([a,b])=>({a,b,v:ov(a,b),n:sh(a,b)})).sort((x,y)=>y.v-x.v);
-  h+=`<div class="lr" style="top:${Hd+ph+(fit?16:40)}px"><p class="lt">Cuánto se parecen</p>${pj.map(({a,b,v,n})=>`<div class="pj"><span class="ds"><i class="dot" style="--c:var(--${a})"></i><i class="dot" style="--c:var(--${b})"></i></span><b>${pf(a).n} <em>y</em> ${pf(b).n}</b><small>${n} en común</small><strong>${nf(v,0)}<i>%</i></strong><span class="br"><i style="width:${Math.min(100,v)}%;background:linear-gradient(90deg,var(--${a}),var(--${b}))"></i></span></div>`).join('')}</div>`}
+  h+=`<div class="lr" style="top:${Hd+ph+(fit?12:40)}px"><p class="lt">Cuánto se parecen</p><div class="pjs">${pj.map(({a,b,v,n})=>`<div class="pj" aria-label="${pf(a).n} y ${pf(b).n}: ${nf(v,0)} %, ${n} en común"><span class="ds">${[a,b].map(k=>`<img src="${pf(k).foto.replace('.webp','-s.webp')}" alt="" style="--c:var(--${k})">`).join('')}</span><strong>${nf(v,0)}<i>%</i></strong><small>${n} en común</small></div>`).join('')}</div></div>`}
  else{let[x,y]=tip('A','E');h+=lab('A','E',`left:${x}px;top:${y-gap-70}px`);
   [x,y]=tip('E','P');h+=lab('E','P',`left:${x+120}px;top:${y+40}px`);
   [x,y]=tip('A','P');h+=lab('A','P',`left:${x-120}px;top:${y+40}px`)}
