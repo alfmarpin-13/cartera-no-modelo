@@ -2,6 +2,10 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.80**: Reparto en un solo bloque.
+  - Fuera el título «Países»: el mapa ya lo dice. Industrias va justo debajo, sin la franja de color de fondo, solo con su caja.
+  - El mapa ya no se corta por arriba: llega hasta el norte de Groenlandia y las islas del Ártico (84° N). Es algo más alto.
+  - Al elegir un país, sus empresas salen en una caja blanca sobre el mapa, en el océano abajo a la izquierda: bandera y nombre, y cada empresa con su logo pequeño (el símbolo) y su peso. Sin la cifra grande ni más adornos. Si en una pantalla estrecha la caja taparía algún país o su cartel, va debajo del mapa; en el iPhone, siempre debajo.
 - **v0.79**: el selector de arriba de Hoy, pulido.
   - El signo de la cifra grande (− o +) ya no choca con el primer número: lleva un pequeño hueco.
   - Con «Los tres» elegidos, la selección ya no es gris: lleva el degradado de la marca (naranja, azul y amarillo, como el fondo de Hoy). Al elegir a otro, su tinte entra con un fundido.
