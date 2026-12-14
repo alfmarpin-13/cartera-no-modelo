@@ -389,7 +389,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 #ms .src{fill:rgba(255,255,255,.35);stroke:var(--ink);stroke-width:1}
 #ms .tg{stroke:var(--ink);stroke-width:1;stroke-opacity:.35;fill:none}
 #ms .hc,#ms .bg,#ms .lz,#ms .tg,#ms .src{vector-effect:non-scaling-stroke}
-#ms .ld{stroke:var(--ink);stroke-width:1.2;fill:none;vector-effect:non-scaling-stroke;pointer-events:none}
+#ms .ld{stroke:var(--ink);stroke-width:1;fill:none;vector-effect:non-scaling-stroke;pointer-events:none}
 @media(max-width:760px){
  .ppx{margin:-16px 0 40px}.ppx button{flex-direction:column;justify-content:center;height:auto;min-height:72px;padding:8px 2px;gap:6px;font-size:11.5px}
  .ppx .tres .av{width:24px;height:24px}.ppx .tres .av+.av{margin-left:-8px}.ppx .av{width:30px;height:30px}
@@ -398,6 +398,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
  #gl{height:620px;border-radius:18px}
  .mpin{height:22px;gap:4px;padding:0 7px 0 4px;font-size:11px;letter-spacing:-.02em}.mpin .fl{width:14px;height:14px}
 }
+#ms .an{fill:var(--ink);pointer-events:none}
 </style>
 </head>
 <body class="frio">
@@ -801,7 +802,7 @@ document.getElementById('mp').addEventListener('click',e=>{const t=e.target.clos
 // MAPA 2 · LUPA
 // PC: el mundo y, encima de África, una lupa con Europa ampliada. iPhone: el mundo arriba y la lupa grande debajo.
 // Carteles (bandera + %): nunca se pisan. Si caben dentro de su país van en su centro (o en otro punto del país);
-// si el país es pequeño (Países Bajos, Suiza, Japón…) el cartel va al lado con una flecha que apunta al país.
+// si el país es pequeño (Países Bajos, Suiza, Japón…) el cartel va al lado, unido por una línea a un punto en el país.
 const LP={k:1};
 const lpW=(t,m)=>{const c=lpW.c||(lpW.c=document.createElement('canvas').getContext('2d'));c.font=`700 ${m?11:12}px Unbounded`;c.letterSpacing=m?'-0.22px':'-0.24px';return Math.ceil((m?4+14+4:5+16+5)+c.measureText(t).width+(m?7:9)+3+2)};
 function paises(){
@@ -812,7 +813,7 @@ function paises(){
  const T=p=>[CX+(p[0]-Z.cx)*k,CY+(p[1]-Z.cy)*k];
  const held={};for(const r of gs)held[rdN('c',r.g)]=r;
  const hp=(k0,h,lens)=>{const r=held[k0];return`<path ${r?`class="hc" data-g="${r.g}" data-n="${k0}"${lens?' data-l="1"':''} data-c="${h.c}" style="fill:${mTint(r.w,mx)}"`:'class="bg"'} d="${h.d}"/>`};
- let s=mDefs()+`<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${7*VW/cw}" markerHeight="${7*VW/cw}" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1L10,5L0,9Z" fill="#0E0F12"/></marker><clipPath id="lc"><circle cx="${Z.cx}" cy="${Z.cy}" r="${Z.r}"/></clipPath><path class="bg" d="${M.bg}"/>`;
+ let s=mDefs()+`<clipPath id="lc"><circle cx="${Z.cx}" cy="${Z.cy}" r="${Z.r}"/></clipPath><path class="bg" d="${M.bg}"/>`;
  for(const k0 in M.hold)s+=hp(k0,M.hold[k0]);
  s+='<g class="top"></g>';
  // tangentes exteriores entre el círculo de Europa y la lupa
@@ -846,17 +847,17 @@ function paises(){
    for(let i=1;i<n;i++)for(let j=1;j<n;j++){pt.x=bx+bw*i/n;pt.y=by+bh*j/n;if(x.p.isPointInFill(pt))cand.push(x.lens?T([pt.x,pt.y]):[pt.x,pt.y])}
    cand.sort((a,b)=>Math.hypot(a[0]-x.c[0],a[1]-x.c[1])-Math.hypot(b[0]-x.c[0],b[1]-x.c[1]));
    for(const q of cand)if(inFrame(q[0],q[1],w,h,x.lens)&&free(q[0],q[1],w,h,x.c)){got={x:q[0],y:q[1],w,h};break}}
-  // si no: al lado, con flecha; primero sin tapar otros países ni cruzarlos con la flecha
+  // si no: al lado, con una línea; primero sin tapar otros países ni cruzarlos con la flecha
   if(!got){const ang=[-35,-145,35,145,-90,90,0,180,-60,-120,60,120];
-   srch:for(const strict of [1,0])for(const dd of [24,34,48,64,84,108,134])for(const g of ang){const r=g*Math.PI/180,ux=Math.cos(r),uy=Math.sin(r),D=dd*u;
+   srch:for(const strict of [1,0])for(const dd of [34,46,60,78,100,126,150])for(const g of ang){const r=g*Math.PI/180,ux=Math.cos(r),uy=Math.sin(r),D=dd*u;
     const px=x.c[0]+ux*(D+w/2*Math.abs(ux)+3*u),py=x.c[1]+uy*(D+h/2*Math.abs(uy)+3*u);
     if(!inFrame(px,py,w,h,x.lens)||!free(px,py,w,h,x.c))continue;
     if(strict&&(covers(px,py,w,h,x)||crosses([px,py],x.c,x)))continue;
     got={x:px,y:py,w,h,ar:1};break srch}}
   if(!got)continue;box.push(got);
-  if(got.ar){// flecha del borde del cartel al país
+  if(got.ar){// línea del borde del cartel al punto del país
    const ex=Math.max(got.x-w/2,Math.min(x.c[0],got.x+w/2)),ey=Math.max(got.y-h/2,Math.min(x.c[1],got.y+h/2)),L0=Math.hypot(x.c[0]-ex,x.c[1]-ey),f=Math.max(0,(L0-3*u)/L0);
-   lds+=`<path class="ld" d="M${ex},${ey}L${ex+(x.c[0]-ex)*f},${ey+(x.c[1]-ey)*f}" marker-end="url(#ar)"/>`}
+   lds+=`<path class="ld" d="M${ex},${ey}L${x.c[0]},${x.c[1]}"/><circle class="an" cx="${x.c[0]}" cy="${x.c[1]}" r="${2.6*u}"/>`}
   pins.push(mPin(x.r,got.x-VX,got.y,VW,H))}
  svg.querySelector('.ldg').innerHTML=lds;L.innerHTML=pins.join('');LP.cw=cw;
  mPaint();
