@@ -377,11 +377,10 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 .t2 .b2h button:hover,.t2 .b2h button.on{color:var(--ink)}
 .t2 .b2h button.on::after{content:'↓';font-size:11px}.t2 .b2h button.on.asc::after{content:'↑'}
 .t2 .b2h .r button{margin-left:auto}.t2 .b2h .r button.on::after{content:none}.t2 .b2h .r button.on::before{content:'↓';font-size:11px}.t2 .b2h .r button.on.asc::before{content:'↑'}
-.t2 .lgd{display:flex;gap:14px;align-items:center}
-.t2 .lgd span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--mute)}
-.t2 .lgd i{width:10px;height:10px;border-radius:3px;background:var(--c)}
 .t2 .b2{border-radius:14px;margin:0 -12px;transition:background-color .2s}
-.t2 .b2:hover,.t2 .b2.op{background:#F6F5F1}
+.t2 .b2:nth-child(odd){background:#F6F5F1}
+.t2 .b2:hover,.t2 .b2.op{background:#EEEDE8}
+.t2 .b2:nth-child(odd) .hp.z{background:#EAE9E3}
 .t2 .b2r{min-height:66px;padding:0 12px}
 .t2 .rk{font-size:13px;font-weight:600;color:#A9ABB1;text-align:right;font-variant-numeric:tabular-nums}
 .t2 .b2m{display:flex;flex-direction:column;gap:9px;min-width:0}
@@ -448,8 +447,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 .t2 .co .x .fl{width:14px;height:14px}.t2 .co .x span{overflow:hidden;text-overflow:ellipsis}
 .t2 .pv{font-size:14px;font-weight:500;white-space:nowrap;text-align:right}
 .t2 .dd{font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;display:flex;justify-content:flex-end;align-items:center;gap:5px}
-.t2 .dd.top{color:#0A5C35}.t2 .dd svg{width:15px;height:15px}
-.t2 .b2h .lgd{justify-content:flex-start}
+.t2 .dd.enmax{color:#0A5C35}.t2 .dd svg{width:15px;height:15px}
 @media(max-width:760px){
  .t2 .b2r{grid-template-columns:44px minmax(0,1fr) 68px;grid-template-areas:"l n p" "l b p";row-gap:9px;padding:12px 8px}
  .t2 .co{display:contents}.t2 .co .lg{grid-area:l;width:44px!important;height:24px!important}.t2 .co .t{grid-area:n}
@@ -624,7 +622,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
-<p class="cv" id="ver">Versión 0.69 · 14 dic 2026</p>
+<p class="cv" id="ver">Versión 0.70 · 14 dic 2026</p>
 </aside>
 
 <main>
@@ -933,8 +931,8 @@ function tabla(){
  const seg=o=>who==='G'?PEOPLE.filter(p=>o.w[p.k]).map(p=>`<i style="--c:var(--${p.k})" data-w="${o.w[p.k]/3/mx*100}" title="${p.n} ${nf(o.w[p.k],1)}%"></i>`).join(''):`<i style="--c:var(--${who})" data-w="${o.w[who]/mx*100}"></i>`;
  const wg=o=>nf(who==='G'?o.w.G:o.w[who],1)+'%';
  const H=(k,l,c='')=>`<div class="${c}"><button data-s="${k}" class="${sOn(k)}">${l}</button></div>`;
- const head=`<div class="b2h">${H('n','Empresa')}<div class="lgd">${who==='G'?PEOPLE.map(p=>`<span><i style="--c:var(--${p.k})"></i>${p.n}</span>`).join(''):''}</div>${H(who,who==='G'?'Grupo':'Peso','r')}${H('p','Precio','r')}${P4.map(k=>H(k==='d'?'Zd':'R_'+k,plL(k),'c')).join('')}${H('dd','Desde máx.','r')}</div>`;
- $('#tb').innerHTML=head+V.map((o,i)=>`<div class="b2${op2===o.t?' op':''}" data-o="${o.t}"><button class="b2r" data-x="${o.t}" aria-expanded="${op2===o.t}"><span class="co">${logo(o,56,28,900,1)}<span class="t"><span class="n"><span>${M?o.s:o.n}</span><span class="gm">${wg(o)}</span></span><span class="x">${flag(o.c)}<span>${o.ind||'—'}</span></span></span></span><span class="b2b">${seg(o)}</span><span class="b2g">${wg(o)}</span><span class="pv">${pv(o)}</span>${P4.map(k=>`<span class="b2p${k==='d'?'':' pl'}">${hp(o,k)}</span>`).join('')}<span class="dd${o.dd!=null&&o.dd>-1?' top':''}">${o.dd!=null&&o.dd>-1?TOP+'En máx.':sg(o.dd,0)}</span></button><div class="b2d"><div><div class="b2i">${op2===o.t?F(o):''}</div></div></div></div>`).join('');
+ const head=`<div class="b2h">${H('n','Empresa')}<span></span>${H(who,who==='G'?'Grupo':'Peso','r')}${H('p','Precio','r')}${P4.map(k=>H(k==='d'?'Zd':'R_'+k,plL(k),'c')).join('')}${H('dd','Desde máx.','r')}</div>`;
+ $('#tb').innerHTML=head+V.map((o,i)=>`<div class="b2${op2===o.t?' op':''}" data-o="${o.t}"><button class="b2r" data-x="${o.t}" aria-expanded="${op2===o.t}"><span class="co">${logo(o,56,28,900,1)}<span class="t"><span class="n"><span>${M?o.s:o.n}</span><span class="gm">${wg(o)}</span></span><span class="x">${flag(o.c)}<span>${o.ind||'—'}</span></span></span></span><span class="b2b">${seg(o)}</span><span class="b2g">${wg(o)}</span><span class="pv">${pv(o)}</span>${P4.map(k=>`<span class="b2p${k==='d'?'':' pl'}">${hp(o,k)}</span>`).join('')}<span class="dd${o.dd!=null&&o.dd>-1?' enmax':''}">${o.dd!=null&&o.dd>-1?TOP+'En máx.':sg(o.dd,0)}</span></button><div class="b2d"><div><div class="b2i">${op2===o.t?F(o):''}</div></div></div></div>`).join('');
  $('#tcount').textContent=all||n<=12?`${n} empresas`:`12 de ${n} empresas`;
  $('#more').style.visibility=n>12?'':'hidden';$('#more').textContent=all?'Ver menos':'Ver todas';
  optico($('#tb'),M?520:900,M?24:28,M?44:56);const oi=op2&&document.querySelector('.t2 .b2.op .b2i');if(oi)FI(oi,by[op2]);
