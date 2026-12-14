@@ -445,7 +445,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 .t2 .co .x .fl{width:14px;height:14px}.t2 .co .x span{overflow:hidden;text-overflow:ellipsis}
 .t2 .pv{font-size:14px;font-weight:500;white-space:nowrap;text-align:right}
 .t2 .dd{font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;display:flex;justify-content:flex-end;align-items:center;gap:5px}
-.t2 .dd.top{color:#0A5C35}.t2 .dd svg{width:15px;height:15px}
+.t2 .dd.mx{color:#0A5C35}.t2 .dd svg{width:15px;height:15px}
 @media(max-width:760px){
  .t2 .b2r{grid-template-columns:44px minmax(0,1fr) 68px;grid-template-areas:"l n p" "l b p";row-gap:9px;padding:12px 8px}
  .t2 .co{display:contents}.t2 .co .lg{grid-area:l;width:44px!important;height:24px!important}.t2 .co .t{grid-area:n}
@@ -916,7 +916,7 @@ function tabla(){
  const wg=o=>nf(who==='G'?o.w.G:o.w[who],1)+'%';
  const H=(k,l,c='')=>`<div class="${c}"><button data-s="${k}" class="${sOn(k)}">${l}</button></div>`;
  const head=`<div class="b2h">${H('n','Empresa')}<span></span>${H(who,who==='G'?'Grupo':'Peso','r')}${H('p','Precio','r')}${P4.map(k=>H(k==='d'?'Zd':'R_'+k,plL(k),'c')).join('')}${H('dd','Desde máx.','r')}</div>`;
- $('#tb').innerHTML=head+V.map((o,i)=>`<div class="b2${op2===o.t?' op':''}" data-o="${o.t}"><button class="b2r" data-x="${o.t}" aria-expanded="${op2===o.t}"><span class="co">${logo(o,56,28,900,1)}<span class="t"><span class="n"><span>${M?o.s:o.n}</span><span class="gm">${wg(o)}</span></span><span class="x">${flag(o.c)}<span>${o.ind||'—'}</span></span></span></span><span class="b2b">${seg(o)}</span><span class="b2g">${wg(o)}</span><span class="pv">${pv(o)}</span>${P4.map(k=>`<span class="b2p${k==='d'?'':' pl'}">${hp(o,k)}</span>`).join('')}<span class="dd${o.dd!=null&&o.dd>-1?' top':''}">${o.dd!=null&&o.dd>-1?TOP+'En máx.':sg(o.dd,0)}</span></button><div class="b2d"><div><div class="b2i">${op2===o.t?F(o):''}</div></div></div></div>`).join('');
+ $('#tb').innerHTML=head+V.map((o,i)=>`<div class="b2${op2===o.t?' op':''}" data-o="${o.t}"><button class="b2r" data-x="${o.t}" aria-expanded="${op2===o.t}"><span class="co">${logo(o,56,28,900,1)}<span class="t"><span class="n"><span>${M?o.s:o.n}</span><span class="gm">${wg(o)}</span></span><span class="x">${flag(o.c)}<span>${o.ind||'—'}</span></span></span></span><span class="b2b">${seg(o)}</span><span class="b2g">${wg(o)}</span><span class="pv">${pv(o)}</span>${P4.map(k=>`<span class="b2p${k==='d'?'':' pl'}">${hp(o,k)}</span>`).join('')}<span class="dd${o.dd!=null&&o.dd>-1?' mx':''}">${o.dd!=null&&o.dd>-1?TOP+'En máx.':sg(o.dd,0)}</span></button><div class="b2d"><div><div class="b2i">${op2===o.t?F(o):''}</div></div></div></div>`).join('');
  $('#tcount').textContent=all||n<=12?`${n} empresas`:`12 de ${n} empresas`;
  $('#more').style.visibility=n>12?'':'hidden';$('#more').textContent=all?'Ver menos':'Ver todas';
  optico($('#tb'),M?520:900,M?24:28,M?44:56);const oi=op2&&document.querySelector('.t2 .b2.op .b2i');if(oi)FI(oi,by[op2]);
