@@ -55,9 +55,8 @@ nav a.on{background:transparent;color:var(--ink)}
 section{padding:96px 0}
 section.alt{background:radial-gradient(60% 70% at 8% 12%,rgba(255,91,46,.22),transparent 60%),radial-gradient(55% 65% at 92% 8%,rgba(47,91,255,.22),transparent 60%),radial-gradient(60% 70% at 55% 100%,rgba(242,182,0,.25),transparent 60%),#FBFBFD}
 section.alt .seg{background:rgba(255,255,255,.7);border-color:rgba(0,0,0,.06);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.kick{font-size:15px;font-weight:600;color:var(--mute);margin:0 0 12px}
-h2{font:800 clamp(32px,4vw,48px)/1.05 var(--d);letter-spacing:-.03em;margin:0}
-.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+h2{font:800 28px/1.1 var(--d);letter-spacing:-.025em;margin:0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}
 .bar2{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
 .lab{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute);font-weight:500}
 /* controles */
@@ -122,7 +121,18 @@ section.alt .bar{background:#E2E1DB}
 /* estrecho: fotos sin nombre en el borde y los tres parecidos en fila debajo */
 #vn.nar .pp img{width:44px;height:44px;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--c),0 10px 20px -10px rgba(14,15,18,.4)}
 #vn.nar .pp>div{display:none}
-#vn.nar .lr{position:absolute;left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 var(--g)}
+#vn.nar .lr{position:absolute;left:0;right:0;padding:0 var(--g)}
+#vn .lt{margin:0 0 8px;font-size:12.5px;font-weight:600;color:var(--mute)}
+#vn .pjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#vn .pj{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:7px;row-gap:5px}
+#vn .pk{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:10px;row-gap:7px;padding:6px 0}
+#vn .pk b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vn .pk b em{font-style:normal;font-weight:400;color:var(--mute)}
+#vn .pk small{font-size:12.5px;color:var(--mute);white-space:nowrap}
+#vn .pk strong{font:800 22px/1 var(--d);letter-spacing:-.04em;min-width:56px;text-align:right}#vn .pk strong i{font-style:normal;font-size:.6em;margin-left:2px}
+#vn .pk .br{grid-column:1/-1;height:4px;border-radius:2px;background:rgba(14,15,18,.07);overflow:hidden}#vn .pk .br i{display:block;height:100%;border-radius:2px}
+#vn .ds{display:flex;flex:none}#vn .ds img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--c)}#vn .ds img+img{margin-left:-6px}
+#vn .pj strong{display:block;font:800 22px/1 var(--d);letter-spacing:-.04em}#vn .pj strong i{font-style:normal;font-size:.6em;margin-left:2px}
+#vn .pj small{grid-column:1/-1;font-size:12px;color:var(--mute);white-space:nowrap}
 #vn.nar .ln{position:static;transform:none;white-space:normal}
 #vn.nar .ln .w{flex-wrap:wrap;font-size:12.5px;gap:4px}
 #vn.nar .ln .v{font-size:34px;margin:6px 0 4px}
@@ -172,7 +182,7 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  .tr .mob{display:flex!important;order:1}.th .mob{display:block!important}.tr .dy{order:2}
  .fn{display:none}.sn{display:inline}
  .cr,#cl.sec .cr{grid-template-columns:28px minmax(0,1fr) 64px;gap:8px 12px;padding:14px 0}#cl.sec .cr{grid-template-columns:minmax(0,1fr) 64px}#cl.sec .cr>span:first-child{display:none}#cl.sec .cr .bar{grid-column:1/3}.cr .bar{grid-column:2/4;grid-row:2}.cr .ls{grid-column:1/-1;grid-row:3}
- .head{margin-bottom:24px}#sheet{padding:24px 16px}.bar2 .lab{display:none}.seg button{padding:0 11px;font-size:13px}.seg.sm button{padding:0 9px}}
+ .head{margin-bottom:20px}h2{font-size:23px}#sheet{padding:24px 16px}.bar2 .lab{display:none}.seg button{padding:0 11px;font-size:13px}.seg.sm button{padding:0 9px}}
 /* móvil: barra inferior con 4 apartados */
 .tabs{display:none}
 @media(max-width:760px){
@@ -183,12 +193,10 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  /* la franja de arriba, siempre blanca y opaca: que no se vea el degradado de Hoy y Cruce debajo */
  header{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:25;padding:0 8px env(safe-area-inset-bottom);background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);isolation:isolate}
- .tabs button{position:relative;z-index:1;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.01em;color:var(--mute);-webkit-tap-highlight-color:transparent;transition:color .2s}
- .tabs svg{width:24px;height:24px;flex:none;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+ .tabs button{position:relative;z-index:1;height:60px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;letter-spacing:-.005em;color:var(--mute);-webkit-tap-highlight-color:transparent;transition:color .2s}
  .tabs button[aria-selected=true]{color:var(--ink)}
- .tabs button[aria-selected=true] svg{transform:translateY(-1px) scale(1.06)}
- /* la misma pastilla con filo de tres colores, detrás del icono */
- .tabs .ind{position:absolute;top:7.5px;left:0;width:56px;height:28px;margin-left:-14px;border-radius:99px;border:1.5px solid transparent;z-index:0;transition:transform .35s cubic-bezier(.2,.8,.2,1);
+ /* la misma pastilla con filo de tres colores que en PC, alrededor de la palabra */
+ .tabs .ind{position:absolute;top:12px;left:0;width:0;height:36px;border-radius:99px;border:1.5px solid transparent;z-index:0;transition:transform .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1);
   background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from 210deg,var(--A),var(--E) 120deg,var(--P) 240deg,var(--A)) border-box;
   box-shadow:-5px 5px 12px -7px rgba(255,91,46,.45),5px 5px 12px -7px rgba(47,91,255,.4),0 8px 12px -8px rgba(242,182,0,.6)}
  #sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -196,6 +204,10 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  .co{gap:12px}.co .lg{width:44px!important;height:24px!important}
  .tr .fn{display:inline}.tr .sn{display:none}
 }
+/* iPhone: Hoy y Cruce caben en una pantalla (sin scroll): la sección mide lo que se ve entre la franja de arriba y la barra de abajo, y el mosaico y la rueda ocupan el hueco que queda */
+@media(max-width:760px){#hoy,#cruce{height:100svh;min-height:0;padding-bottom:calc(76px + env(safe-area-inset-bottom));flex-direction:column}#hoy.cur,#cruce.cur{display:flex}
+ #hoy>.wrap,#cruce>.wrap{flex:1;min-height:0;width:100%;display:flex;flex-direction:column}
+ #tm{flex:1;min-height:0;height:auto}#vn{flex:1;min-height:0;height:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
 @media(max-width:760px){#vn{margin:0 calc(-1*var(--g));width:calc(100% + 2*var(--g))}}
 section.alt{position:relative;isolation:isolate}section.alt>.wrap{position:relative;z-index:1}
@@ -226,7 +238,7 @@ h2{text-wrap:balance}
 .tr .sp{display:block;max-width:100%;height:28px;overflow:visible}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 /* PORTADA (v0.28): arriba, una barra blanca con cuatro casillas (los tres y cada uno); la elegida se ensancha y enseña la cifra grande. Debajo, un solo mosaico al ancho de la web */
-@media(min-width:761px){main{padding-top:0}#hoy{padding:96px 0 56px}}
+@media(min-width:761px){main{padding-top:0}#hoy{padding:124px 0 56px}}
 .top{margin-bottom:20px}
 .ppl{display:flex;gap:2px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 1px 2px rgba(14,15,18,.06),0 10px 28px -12px rgba(14,15,18,.14)}
 .pc{flex:1 1 0;display:flex;align-items:center;gap:11px;min-height:86px;padding:12px 16px 12px 12px;border-radius:13px;overflow:hidden;text-align:left;transition:background-color .3s,flex-grow .55s cubic-bezier(.2,.8,.2,1)}
@@ -377,29 +389,29 @@ body.cco #cc{visibility:visible;transform:none;transition:transform .45s cubic-b
 </div></section>
 
 <section id="empresas"><div class="wrap">
- <div class="head rv"><div><p class="kick">Empresas</p><h2>Quién tiene qué, y cuánto</h2></div></div>
+ <div class="head rv"><div><h2>Empresas</h2></div></div>
  <div class="bar2 rv"><div class="who3" data-who3></div><div class="lab"><span>Rentabilidad</span><div class="seg sm" data-per></div></div></div>
  <div class="tb rv" id="tb"></div>
  <div class="tfoot rv"><span id="tcount"></span><button class="more" id="more">Ver todas</button></div>
 </div></section>
 
 <section id="cruce" class="alt"><div class="wrap">
- <div class="head rv"><div><p class="kick">Cruce</p><h2>Lo que compartís</h2></div></div>
+ <div class="head rv"><div><h2>Cruce</h2></div></div>
  <div id="vn" class="rv"></div>
 </div></section>
 
 <section id="reparto"><div class="wrap">
- <div class="head rv"><div><p class="kick">Reparto</p><h2>Dónde está el peso</h2></div></div>
+ <div class="head rv"><div><h2>Reparto</h2></div></div>
  <div class="bar2 rv"><div class="seg" id="dim"><button data-dim="c" aria-pressed="true">Países</button><button data-dim="s" aria-pressed="false">Industrias</button><button data-dim="m" aria-pressed="false">Divisas</button></div><div class="who3" data-who3></div></div>
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
- <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
- <button role="tab" data-tab="empresas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Empresas</button>
- <button role="tab" data-tab="cruce" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>Cruce</button>
- <button role="tab" data-tab="reparto" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l6 6"/></svg>Reparto</button>
+ <button role="tab" data-tab="hoy" aria-selected="true"><span>Hoy</span></button>
+ <button role="tab" data-tab="empresas" aria-selected="false"><span>Empresas</span></button>
+ <button role="tab" data-tab="cruce" aria-selected="false"><span>Cruce</span></button>
+ <button role="tab" data-tab="reparto" aria-selected="false"><span>Reparto</span></button>
  <i class="ind"></i>
 </nav>
 <div id="scrim"></div>
@@ -546,14 +558,14 @@ const heat=o=>{const v=o.d,a=Math.abs(v);if(kind(o)==='z')return'#E8E7E2';if(a>=
 // el fondo se estira con escala y el logo se mueve sin deformarse; las que se van se desvanecen y las nuevas entran detrás
 // si se cambia otra vez a mitad, parte de donde se ve cada casilla en ese momento (sin saltos)
 let mapT=0,selT=0;// selT: Reparto y la tabla se repintan cuando acaba el movimiento del mosaico, para que no lo frenen
-const MOV=matchMedia('(prefers-reduced-motion: reduce)'),EZ='cubic-bezier(.22,1,.36,1)',TMS=640;
+const MOVIL=matchMedia('(max-width:760px)'),MOV=matchMedia('(prefers-reduced-motion: reduce)'),EZ='cubic-bezier(.22,1,.36,1)',TMS=640;
 // casillas de personas en el iPhone: la elegida sube a la primera fila; las demás se deslizan a su hueco en vez de saltar
 function pcFlip(r0){if(MOV.matches)return;document.querySelectorAll('#ppl .pc').forEach(b=>{const a=r0.get(b);if(!a)return;const r=b.getBoundingClientRect(),dx=a.left-r.left,dy=a.top-r.top;if(Math.abs(dx)<1&&Math.abs(dy)<1)return;
  if(Math.abs(a.width-r.width)<2)b.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:480,easing:EZ});
  else b.animate([{opacity:0,transform:`translateY(${dy>0?-10:10}px)`},{opacity:1,transform:'none'}],{duration:420,easing:EZ})})}
 function mapa(anim){pinta(anim!==false&&!MOV.matches)}
 function pinta(anim){
- const box=$('#tm'),G=6,W=box.clientWidth+G,Hh=box.clientHeight+G;if(W<=G||Hh<=G)return;
+ const box=$('#tm'),G=MOVIL.matches?3:6,W=box.clientWidth+G,Hh=box.clientHeight+G;if(W<=G||Hh<=G)return;
  const gen=++mapT,intro=!Object.keys(tiles).length,bb=box.getBoundingClientRect(),prev={};
  // 1 · dónde se ve ahora cada casilla (con la animación que lleve en curso)
  if(anim)for(const t in tiles){const el=tiles[t];if(el.hidden||el.classList.contains('out'))continue;
@@ -642,7 +654,11 @@ function cruce(){
  const vn=$('#vn'),W=vn.clientWidth;if(!W)return;
  const g={};for(const o of C)(g[o.k]=g[o.k]||[]).push(o);for(const k in g)g[k].sort((a,b)=>b.w.G-a.w.G);
  const nar=W<900,s3=Math.sqrt(3),s=Math.min(1,W/1176);
- const r=nar?Math.min(W*.31,230):252*s,d=nar?r*.84:212*s,cx=W/2,cy=(nar?30:118*s+16)+d/(2*s3)+r,gap=nar?5:7,ph=nar?22:38;
+ // iPhone: la rueda se ajusta al alto que queda en pantalla, con los parecidos justo debajo
+ const fit=MOVIL.matches,AV=fit?vn.clientHeight:0;if(fit&&!AV)return;
+ // iPhone (pensado como app): la rueda tan grande como deja el ancho; debajo, los parecidos en lista si caben y si no en una fila; todo centrado en el alto
+ const K=2+.84*s3/2,rM=Math.min((W/2-30)/1.286,(W/2-8)/1.42),lista=fit&&AV-(K*rM+38)>=176,LH=lista?168:74;
+ const r=nar?(fit?Math.max(84,Math.min(rM,(AV-LH-38)/K)):Math.min(W*.31,230)):252*s,d=nar?r*.84:212*s,cx=W/2,cy=(fit?Math.max(4,(AV-r*K-38-LH)/2):nar?30:118*s+16)+d/(2*s3)+r,gap=nar?5:7,ph=nar?22:38;
  const cs={A:[cx-d/2,cy-d/(2*s3)],E:[cx+d/2,cy-d/(2*s3)],P:[cx,cy+d/s3]};
  const un=p=>{const[x,y]=cs[p],l=Math.hypot(x-cx,y-cy);return[(x-cx)/l,(y-cy)/l]};
  const fo=['A','E','P'].map(p=>{const[ux,uy]=un(p);return[cs[p][0]+ux*r,cs[p][1]+uy*r]});
@@ -654,7 +670,7 @@ function cruce(){
  const res={};for(const k in g){for(let c=Math.round(42*(nar?W/700:s));c>=7;c--){const P=zona(c)[k]||[];if(P.length>=g[k].length||c===7){res[k]={c,P};break}}}
  const Hd=cy+d/s3+r;
  // tinta de cada círculo (más intensa hacia fuera) y hueco transparente entre zonas
- const H=nar?Hd+ph+40+150:Hd+ph+96;vn.style.height=H+'px';
+ const H=fit?AV:nar?Hd+ph+40+90:Hd+ph+96;vn.style.height=fit?'':H+'px';
  let h=`<svg class="rd" aria-hidden="true"><defs><radialGradient id="luz"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`+
   `<mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${PEOPLE.map(p=>`<circle cx="${cs[p.k][0]}" cy="${cs[p.k][1]}" r="${r}" fill="none" stroke="#000" stroke-width="${gap*2}"/>`).join('')}</mask>`+
   PEOPLE.map(p=>{const[ux,uy]=un(p.k);return`<radialGradient id="rg${p.k}" gradientUnits="userSpaceOnUse" cx="${cs[p.k][0]+ux*r*.5}" cy="${cs[p.k][1]+uy*r*.5}" r="${r*1.5}"><stop offset="0" stop-color="var(--${p.k})" stop-opacity=".34"/><stop offset="1" stop-color="var(--${p.k})" stop-opacity=".16"/></radialGradient>`}).join('')+
@@ -668,7 +684,10 @@ function cruce(){
  const ov=(a,b)=>C.reduce((t,o)=>t+Math.min(o.w[a]||0,o.w[b]||0),0),sh=(a,b)=>C.filter(o=>o.w[a]&&o.w[b]).length,hh=Math.sqrt(r*r-d*d/4);
  const tip=(a,b)=>{const mx=(cs[a][0]+cs[b][0])/2,my=(cs[a][1]+cs[b][1])/2,l=Math.hypot(mx-cx,my-cy);return[mx+(mx-cx)/l*hh,my+(my-cy)/l*hh]};
  const lab=(a,b,st='')=>`<div class="ln" style="${st}"><span class="w"><i class="dot" style="--c:var(--${a})"></i><i class="dot" style="--c:var(--${b})"></i>&nbsp;${pf(a).n} <em>y</em> ${pf(b).n}</span><b class="v">${nf(ov(a,b),0)}<i>%</i></b><small>${sh(a,b)} en común</small></div>`;
- if(nar)h+=`<div class="lr" style="top:${Hd+ph+40}px">${lab('A','E')}${lab('E','P')}${lab('A','P')}</div>`;
+ // en estrecho, debajo y en una sola fila: cuánto se parecen cada dos (sus dos caras, el % y cuántas comparten), de más a menos
+ if(nar){const pj=[['A','E'],['E','P'],['A','P']].map(([a,b])=>({a,b,v:ov(a,b),n:sh(a,b)})).sort((x,y)=>y.v-x.v);
+  const cara=k=>`<img src="${pf(k).foto.replace('.webp','-s.webp')}" alt="" style="--c:var(--${k})">`;
+  h+=`<div class="lr" style="top:${Hd+ph+(fit?16:40)}px"><p class="lt">Cuánto se parecen</p>${lista?`<div class="pks">${pj.map(({a,b,v,n})=>`<div class="pk"><span class="ds">${cara(a)}${cara(b)}</span><b>${pf(a).n} <em>y</em> ${pf(b).n}</b><small>${n} en común</small><strong>${nf(v,0)}<i>%</i></strong><span class="br"><i style="width:${Math.min(100,v)}%;background:linear-gradient(90deg,var(--${a}),var(--${b}))"></i></span></div>`).join('')}</div>`:`<div class="pjs">${pj.map(({a,b,v,n})=>`<div class="pj" aria-label="${pf(a).n} y ${pf(b).n}: ${nf(v,0)} %, ${n} en común"><span class="ds">${[a,b].map(k=>`<img src="${pf(k).foto.replace('.webp','-s.webp')}" alt="" style="--c:var(--${k})">`).join('')}</span><strong>${nf(v,0)}<i>%</i></strong><small>${n} en común</small></div>`).join('')}</div>`}</div>`}
  else{let[x,y]=tip('A','E');h+=lab('A','E',`left:${x}px;top:${y-gap-70}px`);
   [x,y]=tip('E','P');h+=lab('E','P',`left:${x+120}px;top:${y+40}px`);
   [x,y]=tip('A','P');h+=lab('A','P',`left:${x-120}px;top:${y+40}px`)}
@@ -818,7 +837,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
  $('#ccs').addEventListener('touchmove',e=>e.preventDefault(),{passive:false})}
 // MÓVIL: pestañas inferiores
 {const tabs=$('#tabs'),bt=[...tabs.querySelectorAll('[data-tab]')],mq=matchMedia('(max-width:760px)'),pos={},seen={};let tab='hoy';
- const bar=()=>{const b=bt.find(x=>x.dataset.tab===tab);tabs.querySelector('.ind').style.transform=`translateX(${b.offsetLeft+(b.offsetWidth-28)/2}px)`};
+ const bar=()=>{const b=bt.find(x=>x.dataset.tab===tab),w=b.firstChild.offsetWidth+28,ia=tabs.querySelector('.ind');ia.style.width=w+'px';ia.style.transform=`translateX(${b.offsetLeft+(b.offsetWidth-w)/2}px)`};
  const show=(id,first)=>{if(!first){if(id===tab){scrollTo({top:0,behavior:'smooth'});return}pos[tab]=scrollY}tab=id;
   document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('cur',x.id===id));bt.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));bar();
   // gota: la pastilla se ensancha un momento mientras viaja
