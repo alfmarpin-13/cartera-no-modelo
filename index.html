@@ -36,7 +36,7 @@ header .wrap{height:64px;display:flex;align-items:center;gap:32px}
 .brand{font:800 17px/1 var(--d);letter-spacing:-.02em;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .brand img{display:block;height:26px;width:auto}
 nav{display:flex;gap:4px;margin-right:auto}
-nav a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:500;padding:8px 12px;border-radius:99px;transition:color .2s,background .2s}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:600;letter-spacing:-.005em;padding:10px 16px;border-radius:99px;transition:color .2s,background .2s}
 nav a:hover{color:var(--ink)}nav a.on{color:var(--ink);background:var(--alt)}
 /* barra plana a lo ancho: fondo blanco translúcido, sin línea, sin pastilla ni sombra */
 header{background:rgba(255,255,255,.9);border:0;margin-bottom:-64px}
@@ -46,9 +46,11 @@ main{padding-top:78px}
 nav{margin:0}
 nav a.on{background:transparent;color:var(--ink)}
 #nav{position:relative}#nav a{position:relative;z-index:1}
-/* la sección activa se marca con un subrayado al pie de la barra */
-#nav .pl{position:absolute;left:0;bottom:-13px;height:2px;width:0;background:var(--ink);z-index:0;pointer-events:none}
-#nav .pl.go{transition:transform .5s cubic-bezier(.3,1,.35,1),width .5s cubic-bezier(.3,1,.35,1)}
+/* la sección activa va en una pastilla blanca con un filo en los tres colores, como los círculos del logo */
+#nav .pl{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;width:0;border-radius:99px;border:1.5px solid transparent;z-index:0;pointer-events:none;
+ background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from 210deg,var(--A),var(--E) 120deg,var(--P) 240deg,var(--A)) border-box;
+ box-shadow:-6px 6px 16px -8px rgba(255,91,46,.45),6px 6px 16px -8px rgba(47,91,255,.4),0 10px 16px -10px rgba(242,182,0,.6)}
+#nav .pl.go{transition:transform .32s cubic-bezier(.3,1,.35,1),width .32s cubic-bezier(.3,1,.35,1)}
 /* secciones */
 section{padding:96px 0}
 section.alt{background:radial-gradient(60% 70% at 8% 12%,rgba(255,91,46,.22),transparent 60%),radial-gradient(55% 65% at 92% 8%,rgba(47,91,255,.22),transparent 60%),radial-gradient(60% 70% at 55% 100%,rgba(242,182,0,.25),transparent 60%),#FBFBFD}
@@ -178,12 +180,15 @@ body.open #scrim{opacity:1;pointer-events:auto}body.open #sheet{transform:none;b
  main>section:not(.cur){display:none}
  main{padding-top:0}main>section,#hoy{padding-top:80px;min-height:100svh}
  header{margin-bottom:-52px}header .wrap{height:52px}.brand img{height:20px}
- .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:25;padding:0 8px env(safe-area-inset-bottom);background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--line)}
- .tabs button{height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.01em;color:var(--mute);-webkit-tap-highlight-color:transparent;transition:color .2s}
+ .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:25;padding:0 8px env(safe-area-inset-bottom);background:rgba(255,255,255,.9);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);isolation:isolate}
+ .tabs button{position:relative;z-index:1;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:600;letter-spacing:.01em;color:var(--mute);-webkit-tap-highlight-color:transparent;transition:color .2s}
  .tabs svg{width:24px;height:24px;flex:none;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
  .tabs button[aria-selected=true]{color:var(--ink)}
  .tabs button[aria-selected=true] svg{transform:translateY(-1px) scale(1.06)}
- .tabs .ind{position:absolute;top:-1px;left:0;width:28px;height:2px;border-radius:2px;background:var(--ink);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+ /* la misma pastilla con filo de tres colores, detrás del icono */
+ .tabs .ind{position:absolute;top:7.5px;left:0;width:56px;height:28px;margin-left:-14px;border-radius:99px;border:1.5px solid transparent;z-index:0;transition:transform .35s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from 210deg,var(--A),var(--E) 120deg,var(--P) 240deg,var(--A)) border-box;
+  box-shadow:-5px 5px 12px -7px rgba(255,91,46,.45),5px 5px 12px -7px rgba(47,91,255,.4),0 8px 12px -8px rgba(242,182,0,.6)}
  #sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
  .tr{grid-template-columns:minmax(0,1fr) 72px 64px}
  .co{gap:12px}.co .lg{width:44px!important;height:24px!important}
@@ -694,10 +699,13 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 const links=[...document.querySelectorAll('#nav a')];
 const secs=[...document.querySelectorAll('main section')];let spyQ=0;
 // una sola pastilla que se desliza; al pinchar va directa al destino y el scroll no la mueve hasta que para
-const pl=document.createElement('i');pl.className='pl';$('#nav').prepend(pl);let navLock=0,navT=0;
-function marca(id,anim){const a=links.find(a=>a.getAttribute('href')==='#'+id);if(!a)return;
- links.forEach(x=>x.classList.toggle('on',x===a));pl.classList.toggle('go',!!anim);
- pl.style.width=a.offsetWidth+'px';pl.style.transform=`translateX(${a.offsetLeft}px)`}
+// al cambiar hace de gota: se estira hasta abarcar las dos secciones y luego se recoge en la nueva
+const pl=document.createElement('i');pl.className='pl';$('#nav').prepend(pl);let navLock=0,navT=0,gT=0;
+function marca(id,anim){const a=links.find(a=>a.getAttribute('href')==='#'+id);if(!a)return;const c=links.find(x=>x.classList.contains('on'));
+ links.forEach(x=>x.classList.toggle('on',x===a));pl.classList.toggle('go',!!anim);clearTimeout(gT);
+ const fin=()=>{pl.style.width=a.offsetWidth+'px';pl.style.transform=`translateX(${a.offsetLeft}px)`};
+ if(anim&&c&&c!==a&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const L=Math.min(c.offsetLeft,a.offsetLeft),R=Math.max(c.offsetLeft+c.offsetWidth,a.offsetLeft+a.offsetWidth);
+  pl.style.width=(R-L)+'px';pl.style.transform=`translateX(${L}px)`;gT=setTimeout(fin,190)}else fin()}
 function spy(){spyQ=0;if(navLock)return;const de=document.documentElement,y=innerHeight*.35;let id=secs[0].id;
  if(scrollY+innerHeight>=de.scrollHeight-4)id=secs[secs.length-1].id;
  else for(const x of secs)if(x.getBoundingClientRect().top<=y)id=x.id;
@@ -754,6 +762,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
  const bar=()=>{const b=bt.find(x=>x.dataset.tab===tab);tabs.querySelector('.ind').style.transform=`translateX(${b.offsetLeft+(b.offsetWidth-28)/2}px)`};
  const show=(id,first)=>{if(!first){if(id===tab){scrollTo({top:0,behavior:'smooth'});return}pos[tab]=scrollY}tab=id;
   document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('cur',x.id===id));bt.forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));bar();
+  // gota: la pastilla se ensancha un momento mientras viaja
+  const ia=tabs.querySelector('.ind');if(!first&&ia.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)ia.animate([{scale:'1 1'},{scale:'1.45 1'},{scale:'1 1'}],{duration:380,easing:'cubic-bezier(.3,1,.35,1)'});
   if(!mq.matches)return;if(!seen[id]){seen[id]=1;if(id==='empresas')tabla();if(id==='reparto')reparto()}indAll();
   scrollTo({top:pos[id]||0,behavior:'instant'});history.replaceState(null,'','#'+id)};
  tabs.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)show(b.dataset.tab)});
