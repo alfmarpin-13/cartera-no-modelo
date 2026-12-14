@@ -299,18 +299,19 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 .hg{font:700 40px/1 var(--d);letter-spacing:-.045em;margin:2px 0 6px;transition:opacity .25s}
 .hg.off{color:var(--mute)}
 .cs{margin:0;font-size:13px;color:var(--mute);line-height:1.3}
-.ub{position:relative;overflow:hidden;width:100%;height:46px;margin-top:16px;border-radius:12px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;transition:background-color .2s}
+.cb.mk{display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}.cb.mk .hg{margin:0}.cb.mk .cs{grid-column:1/3;margin-top:6px}.cb.mk .cs:empty{display:none}
+.ub{position:relative;overflow:hidden;height:36px;padding:0 14px 0 11px;border-radius:99px;background:var(--ink);color:#fff;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;transition:background-color .2s}
 .ub:hover{background:#26282E}
 .ub>*{position:relative}
 .ub .pg{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.12);opacity:1}
 .ub[data-st=act] .pg{width:88%;transition:width 1.2s cubic-bezier(.2,.7,.3,1)}
 .ub[data-st=ok] .pg{width:100%;opacity:0;transition:width .2s,opacity .5s .2s}
-.ub .ic{width:20px;height:20px;display:grid;place-items:center;flex:none}
-.ub .ic svg{width:18px;height:18px;display:block}
+.ub .ic{width:16px;height:16px;display:grid;place-items:center;flex:none}
+.ub .ic svg{width:16px;height:16px;display:block}
 .ub .ic .ok{display:none}
 .ub[data-st=act] .rf{animation:gira .8s linear infinite}
 .ub[data-st=ok] .ic .rf{display:none}.ub[data-st=ok] .ic .ok{display:block}
-.ub .ok{width:20px;height:20px;border-radius:50%;background:#14B866;padding:4px;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+.ub .ok{width:16px;height:16px;border-radius:50%;background:#14B866;padding:3px;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
 @keyframes gira{to{transform:rotate(360deg)}}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
 .hj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -346,8 +347,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 </div></header>
 <div id="ccs"></div>
 <aside id="cc" role="dialog" aria-modal="true" aria-label="Menú" inert>
- <div class="cb">
-  <p class="cl">Mercado</p>
+ <div class="cb mk">
   <div class="hg" id="cch"></div>
   <p class="cs" id="ccsub"></p>
   <button class="ub" id="ccu"><span class="pg"></span><span class="ic"><svg class="rf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></svg><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="ut" aria-live="polite">Actualizar</span></button>
