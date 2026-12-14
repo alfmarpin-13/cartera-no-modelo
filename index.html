@@ -800,16 +800,16 @@ function mInit(gs){if(!mS||!gs.some(r=>String(r.g)===String(mS)))mS=String(gs[0]
 function mPaint(){const el=$('#mp');el.querySelectorAll('[data-g]').forEach(e=>e.classList.toggle('on',e.dataset.g===mS));const sv=el.querySelector('svg');if(sv&&!sv.dataset.globe)mBrand(sv);const r=rdG('c').find(x=>String(x.g)===mS);rdDet($('#md'),'c',r,56)}
 document.getElementById('mp').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(!t||t.dataset.g===mS)return;mS=t.dataset.g;mPaint();if(window.mOnSel)mOnSel(mS)});
 // MAPA 2 · LUPA
-// PC: el mundo y, encima de África, una lupa con Europa ampliada. iPhone: el mundo arriba y la lupa grande debajo.
+// PC: el mundo plano (Mercator) y, sobre el sur de África, una lupa con Europa ampliada; el círculo pequeño marca justo lo que se amplía. iPhone: el mundo arriba y la lupa grande debajo.
 // Carteles (bandera + %): nunca se pisan. Si caben dentro de su país van en su centro (o en otro punto del país);
 // si el país es pequeño (Países Bajos, Suiza, Japón…) el cartel va al lado, unido por una línea a un punto en el país.
 const LP={k:1};
 const lpW=(t,m)=>{const c=lpW.c||(lpW.c=document.createElement('canvas').getContext('2d'));c.font=`700 ${m?11:12}px Unbounded`;c.letterSpacing=m?'-0.22px':'-0.24px';return Math.ceil((m?4+14+4:5+16+5)+c.measureText(t).width+(m?7:9)+3+2)};
 function paises(){
  const el=$('#mp'),svg=$('#ms'),L=$('#ml'),M=MAPAL,Z=M.lens,gs=rdG('c');if(!gs.length)return;mInit(gs);const mx=gs[0].w;
- const cw=el.clientWidth;if(!cw)return;const mob=cw<700,W=M.W,VX=mob?120:0,VW=mob?1000:W;
+ const cw=el.clientWidth;if(!cw)return;const mob=cw<700,W=M.W,VX=0,VW=W;
  // lupa: en el iPhone se saca debajo del mundo y se hace grande
- const R=mob?VW*.46:Z.r,CX=mob?VX+VW/2:Z.cx,CY=mob?M.H+56+R:Z.cy,H=mob?CY+R+8:M.H,k=R/Z.r;
+ const R=mob?VW*.46:Z.r,CX=mob?VX+VW/2:Z.cx,CY=mob?M.WH+56+R:Z.cy,H=mob?CY+R+8:M.H,k=R/Z.r;
  const T=p=>[CX+(p[0]-Z.cx)*k,CY+(p[1]-Z.cy)*k];
  const held={};for(const r of gs)held[rdN('c',r.g)]=r;
  const hp=(k0,h,lens)=>{const r=held[k0];return`<path ${r?`class="hc" data-g="${r.g}" data-n="${k0}"${lens?' data-l="1"':''} data-c="${h.c}" style="fill:${mTint(r.w,mx)}"`:'class="bg"'} d="${h.d}"/>`};
@@ -830,7 +830,7 @@ function paises(){
   its.push({p,r:held[n],lens,c:lens?T(c):c,bw:bb.width*(lens?k:1),bh:bb.height*(lens?k:1),bb})});
  const dots=its.map(x=>x.c);
  const inFrame=(x,y,w,h,lens)=>{if(lens){const hx=Math.max(Math.abs(x-CX)+w/2,0),hy=Math.abs(y-CY)+h/2;return Math.hypot(Math.abs(x-CX)+w/2,Math.abs(y-CY)+h/2)<R-6*u}
-  if(x-w/2<VX+2||x+w/2>VX+VW-2||y-h/2<2||y+h/2>M.H-2)return false;
+  if(x-w/2<VX+2||x+w/2>VX+VW-2||y-h/2<2||y+h/2>(mob?M.WH:M.H)-2)return false;
   // un cartel del mundo no tapa la lupa
   const nx=Math.max(x-w/2,Math.min(CX,x+w/2)),ny=Math.max(y-h/2,Math.min(CY,y+h/2));return mob||Math.hypot(nx-CX,ny-CY)>R+6*u};
  const free=(x,y,w,h,me)=>{for(const q of box)if(Math.abs(x-q.x)<(w+q.w)/2+pad&&Math.abs(y-q.y)<(h+q.h)/2+pad)return false;
