@@ -1,5 +1,5 @@
 {
-  "name": "No Modelo",
+  "name": "Cartera No Modelo",
   "short_name": "No Modelo",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,7 @@
   "lang": "es",
   "icons": [
     {
-      "src": "apple-touch-icon.png?v=13",
+      "src": "apple-touch-icon.png?v=31",
       "sizes": "180x180",
       "type": "image/png"
     }
