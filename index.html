@@ -337,6 +337,68 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
  #cc{left:10px;right:10px;width:auto;top:var(--cct,52px);max-height:calc(100svh - var(--cct,52px) - 12px);border-radius:22px;padding:10px;gap:8px;transform:translateY(-10px) scale(.97);transform-origin:top center}
  .hg{font-size:36px}
 }
+/* REPARTO: Países en un mapa con lupa + Industrias en cristal */
+/* REPARTO desde cero: comunes */
+#reparto{--rc:var(--ink)}
+.rbk{margin-top:64px}.rbk:first-of-type{margin-top:0}
+.rh{font:800 22px/1 var(--d);letter-spacing:-.03em;margin:0 0 24px}
+.det{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center;min-height:96px}
+.det .dh{display:flex;flex-direction:column;gap:8px}
+.det .dh .t{display:flex;align-items:center;gap:10px;font:700 15px/1.2 var(--d);letter-spacing:-.02em}
+.det .dh b{font:800 44px/1 var(--d);letter-spacing:-.04em}
+.det .dl{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:flex-end}
+.det .dl button{display:flex;flex-direction:column;align-items:center;gap:7px}
+.det .dl .lg{width:auto;height:30px;align-items:center}
+.det .dl span.w{font-size:12px;color:var(--mute);font-weight:500}
+/* VERSIÓN 1 · Rueda: selector como la portada, anillo de países con los tres colores, mosaico de cristal */
+.ppx{display:flex;gap:2px;background:#fff;border-radius:16px;padding:5px;box-shadow:0 1px 2px rgba(14,15,18,.06),0 10px 28px -12px rgba(14,15,18,.14);margin:-8px 0 56px;max-width:720px}
+.ppx button{flex:1 1 0;display:flex;align-items:center;gap:10px;height:56px;padding:0 14px 0 8px;border-radius:12px;font-size:14px;font-weight:600;color:var(--mute);transition:background-color .3s,color .3s}
+.ppx button:hover{background:#F6F5F1}
+.ppx button[aria-pressed=true]{background:color-mix(in oklab,var(--c) 10%,#fff);color:var(--ink)}
+.ppx button[data-rw=G][aria-pressed=true]{background:#F1F0EB}
+.ppx .av{width:36px;height:36px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px #fff}
+.ppx .av img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
+.ppx button[aria-pressed=true] .av img{filter:none}
+.ppx .tres{display:flex}.ppx .tres .av{width:28px;height:28px}.ppx .tres .av+.av{margin-left:-9px}
+/* industrias: vidriera de cristal sobre los tres colores */
+#gl{position:relative;height:540px;border-radius:22px;overflow:hidden;background:radial-gradient(55% 75% at 6% 10%,rgba(255,91,46,.55),transparent 62%),radial-gradient(55% 70% at 96% 6%,rgba(47,91,255,.5),transparent 62%),radial-gradient(60% 75% at 55% 108%,rgba(242,182,0,.6),transparent 62%),#F4F2EE}
+#gl .gt{position:absolute;border-radius:12px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:14px 16px;display:flex;flex-direction:column;gap:6px;overflow:hidden;text-align:left;transition:background .2s}
+#gl .gt b{font:800 22px/1 var(--d);letter-spacing:-.03em}
+#gl .gt .n{font-size:13px;font-weight:600;color:#3A3D44;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gl .gt .ls{margin:auto 0;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+#gl .gt .ls .lg{width:auto;height:auto}
+#gl .gt.sm{padding:9px 10px;gap:3px}#gl .gt.sm b{font-size:14px}#gl .gt.sm .n{font-size:11.5px}
+#gl .gt.xs{padding:6px 7px}#gl .gt.xs b{font-size:11px}#gl .gt.xs .n,#gl .gt.xs .ls{display:none}
+/* mapas: comunes */
+#mp{position:relative}
+#mp svg{display:block;width:100%;height:auto}
+#mp .bg{fill:#ECEAE5;stroke:#fff;stroke-width:.5}
+#mp .hc{stroke:#fff;stroke-width:.7;cursor:pointer;transition:fill .35s}
+#mp .sel{pointer-events:none}
+#ml{position:absolute;inset:0;pointer-events:none}
+.mpin{position:absolute;display:flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 5px;border-radius:99px;background:#fff;border:1.5px solid transparent;box-shadow:0 1px 2px rgba(14,15,18,.1),0 4px 12px -4px rgba(14,15,18,.16);font:700 12px/1 var(--d);letter-spacing:-.02em;white-space:nowrap;pointer-events:auto;cursor:pointer;transform:translate(-50%,-50%);transition:box-shadow .3s,border-color .3s}
+.mpin .fl{width:16px;height:16px}
+/* la etiqueta del país elegido lleva el filo de tres colores, como la pastilla del menú */
+.mpin.on{z-index:2;background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from 210deg,var(--A),var(--E) 120deg,var(--P) 240deg,var(--A)) border-box;
+ box-shadow:-5px 5px 14px -7px rgba(255,91,46,.5),5px 5px 14px -7px rgba(47,91,255,.45),0 9px 14px -9px rgba(242,182,0,.7)}
+#md{margin-top:28px}
+#md .dh b{font-size:56px}
+/* MAPA 2 · Lupa: un solo mundo y Europa ampliada en un círculo */
+#ms .lz{fill:#F7F6F2}
+#ms .lr{fill:none;stroke:url(#ring3);stroke-width:3}
+#ms .src{fill:rgba(255,255,255,.35);stroke:var(--ink);stroke-width:1}
+#ms .tg{stroke:var(--ink);stroke-width:1;stroke-opacity:.35;fill:none}
+#ms .hc,#ms .bg,#ms .lz,#ms .tg,#ms .src{vector-effect:non-scaling-stroke}
+#ms .ld{stroke:var(--ink);stroke-width:1;fill:none;vector-effect:non-scaling-stroke;pointer-events:none}
+@media(max-width:760px){
+ .ppx{margin:-16px 0 40px}.ppx button{flex-direction:column;justify-content:center;height:auto;min-height:72px;padding:8px 2px;gap:6px;font-size:11.5px}
+ .ppx .tres .av{width:24px;height:24px}.ppx .tres .av+.av{margin-left:-8px}.ppx .av{width:30px;height:30px}
+ .rbk{margin-top:48px}.rh{font-size:19px;margin-bottom:16px}
+ #md{margin-top:20px}#md.det{grid-template-columns:minmax(0,1fr);gap:16px}#md .dh b{font-size:44px}#md .dl{gap:16px 22px}#md .dl .lg{height:28px}
+ #gl{height:620px;border-radius:18px}
+ .mpin{height:22px;gap:4px;padding:0 7px 0 4px;font-size:11px;letter-spacing:-.02em}.mpin .fl{width:14px;height:14px}
+}
+#ms .an{fill:var(--ink);pointer-events:none}
 </style>
 </head>
 <body class="frio">
@@ -361,7 +423,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
- <p class="cv" id="ver">Versión 0.42 · 14 dic 2026</p>
+ <p class="cv" id="ver">Versión 0.43 · 14 dic 2026</p>
 </aside>
 
 <main>
@@ -393,8 +455,9 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 
 <section id="reparto"><div class="wrap">
  <div class="head rv"><div><h2>Reparto</h2></div></div>
- <div class="bar2 rv"><div class="seg" id="dim"><button data-dim="c" aria-pressed="true">Países</button><button data-dim="s" aria-pressed="false">Industrias</button><button data-dim="m" aria-pressed="false">Divisas</button></div><div class="who3" data-who3></div></div>
- <div id="cl" class="rv"></div>
+ <div class="ppx rv" id="ppx"></div>
+ <div class="rbk rv"><h3 class="rh">Países</h3><div id="mp"><svg id="ms" aria-hidden="true"></svg><div id="ml"></div></div><div id="md" class="det"></div></div>
+ <div class="rbk rv"><h3 class="rh">Industrias</h3><div id="gl"></div></div>
 </div></section>
 </main>
 
@@ -407,6 +470,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 </nav>
 <div id="scrim"></div>
 <aside id="sheet" role="dialog" aria-modal="true" aria-label="Ficha de empresa"><button class="xb sh" id="share" aria-label="Compartir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg></button><button class="xb" id="x" aria-label="Cerrar">×</button><div id="sbody"></div></aside>
+<script src="mundo.js"></script>
 <script>
 {
 const AS={"L":{"BN":"logos/nyse-bn.webp","BAM":"logos/nyse-bn.webp","BBVA":"logos/bme-bbva.webp","VID":"logos/bme-vid.webp","VIS":"logos/bme-vis.webp","RMS":"logos/epa-rms.webp","OR":"logos/epa-or.webp","MC":"logos/epa-mc.webp","ASML":"logos/ams-asml.webp","DGE":"logos/lon-dge.webp","LSEG":"logos/lon-lseg.webp","NESN":"logos/swx-nesn.webp","MELI":"logos/nasdaq-meli.webp","GOOGL":"logos/nasdaq-googl.webp","AMZN":"logos/nasdaq-amzn.webp","ASTS":"logos/nasdaq-asts.webp","KO":"logos/nyse-ko.webp","META":"logos/nasdaq-meta.webp","SPGI":"logos/nyse-spgi.webp","TXN":"logos/nasdaq-txn.webp","UBER":"logos/nyse-uber.webp","BATS":"logos/lon-bats.webp","ADBE":"logos/nasdaq-adbe.webp","DHR":"logos/nyse-dhr.webp","JNJ":"logos/nyse-jnj.webp","MCD":"logos/nyse-mcd.webp","MSFT":"logos/nasdaq-msft.webp","MSCI":"logos/nyse-msci.webp","UNP":"logos/nyse-unp.webp","V":"logos/nyse-v.webp","ZTS":"logos/nyse-zts.webp","CNR":"logos/tse-cnr.webp","CP":"logos/tse-cp.webp","0144":"logos/hkg-0144.webp","IBE":"logos/bme-ibe.webp","MMM":"logos/nyse-mmm.webp","BMY":"logos/nyse-bmy.webp","IIPR":"logos/nyse-iipr.webp","7974":"logos/vie-nto.webp","0001":"logos/hkg-0001.webp","ANA":"logos/bme-ana.webp","FICO":"logos/nyse-fico.webp","UNH":"logos/nyse-unh.webp"},"F":{"ca":"logos/bandera-canada.webp","es":"logos/bandera-espana.webp","fr":"logos/bandera-francia.webp","jp":"logos/bandera-japon.webp","nl":"logos/bandera-paises-bajos.webp","gb":"logos/bandera-reino-unido.webp","ch":"logos/bandera-suiza.webp","ar":"logos/bandera-argentina.webp","us":"logos/bandera-usa.webp","cn":"logos/bandera-china.webp"}};
@@ -695,15 +759,111 @@ function cruce(){
 // divisa tal como la da la hoja (Nintendo se lee en Viena: euro)
 const CY={USD:['$','Dólar'],EUR:['€','Euro'],GBP:['£','Libra'],CHF:['Fr','Franco suizo'],JPY:['¥','Yen'],CAD:['C$','Dólar canadiense'],HKD:['HK$','Dólar de Hong Kong']};
 const cyl=g=>CY[g]||[g,g];
-function reparto(){
- const key=dim==='c'?'c':dim==='m'?'cm':'ind',m={};for(const {o,w} of port(who)){const g=o[key]??null;(m[g]=m[g]||{g,w:0,os:[]}).w+=w;m[g].os.push(o)}
- const rows=Object.values(m).sort((a,b)=>(a.g==null)-(b.g==null)||b.w-a.w),mx=rows[0].w,col=who==='G'?'var(--ink)':`var(--${who})`;
- $('#cl').className=dim==='s'?'sec in':'in';
- $('#cl').innerHTML=rows.map(r=>`<div class="cr">${dim==='c'?flag(r.g)||'<span></span>':dim==='m'?(r.g==null?'<span></span>':`<span class="cy" style="--f:${[0,18,14,11][Math.min(3,cyl(r.g)[0].length)]}px">${cyl(r.g)[0]}</span>`):'<span></span>'}<span class="nm">${dim==='c'?cnm(r.g):dim==='m'?(r.g==null?'Sin dato':cyl(r.g)[1]):r.g??'Sin dato'}</span><div class="bar"><i data-w="${r.w/mx*100}" data-k="${dim}:${r.g}" style="--c:${col};width:${(reparto.pw||{})[dim+':'+r.g]||0}%"></i></div><span class="p">${nf(r.w,1)}%</span><div class="ls">${r.os.sort((a,b)=>b.w[who]-a.w[who]).map(o=>`<button data-t="${o.t}" title="${o.n}">${logo(o,72,26,1000)}</button>`).join('')}</div></div>`).join('');
- optico($('#cl'),1000,26,72);fitLs();Promise.all([...$('#cl').querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{optico($('#cl'),1000,26,72);fitLs()});
- const N=Math.max(...['G','A','E','P'].flatMap(k=>['c','ind','cm'].map(f=>new Set(port(k).map(x=>x.o[f])).size))),r1=$('#cl .cr');if(r1)$('#cl').style.minHeight=(N*r1.offsetHeight+2)+'px';
- requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#cl .bar i').forEach(i=>{i.style.width=i.dataset.w+'%';(reparto.pw=reparto.pw||{})[i.dataset.k]=i.dataset.w})));
+// REPARTO (maqueta, desde cero): ayudas comunes
+const rdN=(f,g)=>g==null?'Sin dato':f==='c'?cnm(g):f==='cm'?cyl(g)[1]:g;
+const rdI=(f,g,s=22)=>g==null?'':f==='c'?(AS.F[g]?`<img class="fl" style="width:${s}px;height:${s}px" src="${AS.F[g]}" alt="">`:''):'';
+const rdG=(f,k=who)=>{const m={};for(const {o,w} of port(k)){const g=o[f]??null;(m[g]=m[g]||{g,w:0,os:[]}).w+=w;m[g].os.push({o,w})}return Object.values(m).sort((a,b)=>(a.g==null)-(b.g==null)||b.w-a.w).map(r=>(r.os.sort((a,b)=>b.w-a.w),r))};
+const rdC=()=>who==='G'?'var(--ink)':`var(--${who})`;
+// elegir persona desde Reparto: pulsar la elegida vuelve a los tres
+function rdPick(k){if(k===who)k='G';who=k;sk=k;asc=false;segs();mapa();reparto();clearTimeout(selT);selT=setTimeout(()=>tabla(),750)}
+function rdDet(el,f,r,big=44){if(!r){el.innerHTML='';return}const k=f+':'+r.g+who;if(el.dataset.k===k)return;el.dataset.k=k;
+ el.innerHTML=`<div class="dh"><span class="t">${rdI(f,r.g,22)}${rdN(f,r.g)}</span><b style="font-size:${big}px">${nf(r.w,1)}%</b></div><div class="dl">${r.os.map(x=>`<button data-t="${x.o.t}" title="${x.o.n}">${logo(x.o,96,30,950)}<span class="w">${nf(x.w,1)}%</span></button>`).join('')}</div>`;optico(el,950,30,96)}
+// BASE «RUEDA»: selector como la portada + industrias en cristal; Países lo pone cada mapa
+function reparto(){const sec=$('#reparto');if(!sec)return;sec.style.setProperty('--rc',rdC());selPortada();paises();cristal()}
+const avP=p=>`<span class="av"><img src="${p.foto}" alt="" draggable="false"></span>`;
+function selPortada(){const el=$('#ppx');if(!el.dataset.b){el.dataset.b=1;el.innerHTML=`<button data-rw="G" style="--c:var(--ink)"><span class="tres">${PEOPLE.map(avP).join('')}</span>Los tres</button>`+PEOPLE.map(p=>`<button data-rw="${p.k}" style="--c:var(--${p.k})">${avP(p)}${p.n}</button>`).join('')}
+ el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rw===who))}
+document.getElementById('ppx').addEventListener('click',e=>{const b=e.target.closest('[data-rw]');if(!b)return;e.stopPropagation();if(b.dataset.rw!==who)rdPick(b.dataset.rw)});
+// INDUSTRIAS: vidriera; cada casilla de cristal deja ver los tres colores por las juntas
+function cristal(){
+ const el=$('#gl'),gs=rdG('ind');if(!gs.length)return;const P=10,W=el.clientWidth-2*P,H=el.clientHeight-2*P,tot=gs.reduce((a,r)=>a+r.w,0),G=3;
+ const rs=squarify(gs.map(q=>({q,a:q.w/tot*W*H})),P,P,W,H);
+ el.innerHTML=rs.map(R=>{const r=R.q,w=R.w-2*G,h=R.h-2*G,big=w>=120&&h>=96,sm=!big&&w>=62&&h>=62,lh=Math.max(14,Math.min(40,Math.sqrt(w*h)/8));
+  return`<div class="gt ${big?'':sm?'sm':'xs'}" style="left:${R.x+G}px;top:${R.y+G}px;width:${w}px;height:${h}px" title="${rdN('ind',r.g)} · ${nf(r.w,1)}%" data-lh="${lh}"><b>${nf(r.w,1)}%</b><span class="n">${rdN('ind',r.g)}</span><span class="ls">${r.os.map(x=>`<button data-t="${x.o.t}" title="${x.o.n} · ${nf(x.w,1)}%">${logo(x.o,90,lh,lh*lh*2.4)}</button>`).join('')}</span></div>`}).join('');
+ el.querySelectorAll('.gt').forEach(t=>{const lh=+t.dataset.lh;optico(t,lh*lh*2.4,lh,90)});
 }
+// MAPAS: piezas comunes. Nada cambia al pasar el ratón: solo al pinchar un país o su etiqueta.
+let mS=null;
+// el país elegido se rellena con el degradado de la marca (naranja arriba-izq., azul arriba-dcha., amarillo abajo)
+const mDefs=()=>`<defs><linearGradient id="ring3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5B2E"/><stop offset=".5" stop-color="#2F5BFF"/><stop offset="1" stop-color="#F2B600"/></linearGradient></defs>`;
+// el elegido se pinta encima con las tres manchas de la marca, centradas en su país (data-c = centro, en coordenadas del mapa)
+function mBrand(svg){svg.querySelectorAll('.sel,.selg').forEach(e=>e.remove());let i=0,d='';
+ svg.querySelectorAll('.hc.on').forEach(p=>{if(!p.dataset.c)return;const [cx,cy]=p.dataset.c.split(',').map(Number),bb=p.getBBox(),s=Math.max(26,Math.min(bb.width,bb.height,+(p.dataset.s||1e9))*1.15),x=cx-s/2,y=cy-s/2,k='br'+(i++);
+  const rg=(id,ox,oy,c,r)=>`<radialGradient id="${k+id}" gradientUnits="userSpaceOnUse" cx="${x+ox*s}" cy="${y+oy*s}" r="${r*s}"><stop offset="0" stop-color="${c}"/><stop offset=".55" stop-color="${c}" stop-opacity=".7"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+  d+=rg('A',.05,.1,'#FF5B2E',.8)+rg('E',.98,.05,'#2F5BFF',.8)+rg('P',.55,1.08,'#F2B600',.8);
+  const dd=p.getAttribute('d'),par=p.parentNode,tp=par.querySelector(':scope>.top');
+  const g=`<g class="sel"><path d="${dd}" fill="#FBFBFD"/><path d="${dd}" fill="url(#${k}P)"/><path d="${dd}" fill="url(#${k}A)"/><path d="${dd}" fill="url(#${k}E)"/><path d="${dd}" fill="none" stroke="#fff" stroke-width="1.2"/></g>`;if(tp)tp.insertAdjacentHTML('beforebegin',g);else par.insertAdjacentHTML('beforeend',g)});
+ svg.insertAdjacentHTML('afterbegin',`<defs class="selg">${d}</defs>`)}
+const mTint=(w,mx)=>`color-mix(in oklab,var(--rc) ${Math.round(12+46*Math.sqrt(w/mx))}%,#E4E2DC)`;
+const mPin=(r,x,y,W,H)=>`<button class="mpin" data-g="${r.g}" style="left:${x/W*100}%;top:${y/H*100}%" title="${rdN('c',r.g)} · ${nf(r.w,1)}%">${rdI('c',r.g,16)}<span>${nf(r.w,1)}%</span></button>`;
+function mInit(gs){if(!mS||!gs.some(r=>String(r.g)===String(mS)))mS=String(gs[0].g)}
+function mPaint(){const el=$('#mp');el.querySelectorAll('[data-g]').forEach(e=>e.classList.toggle('on',e.dataset.g===mS));const sv=el.querySelector('svg');if(sv&&!sv.dataset.globe)mBrand(sv);const r=rdG('c').find(x=>String(x.g)===mS);rdDet($('#md'),'c',r,56)}
+document.getElementById('mp').addEventListener('click',e=>{const t=e.target.closest('[data-g]');if(!t||t.dataset.g===mS)return;mS=t.dataset.g;mPaint();if(window.mOnSel)mOnSel(mS)});
+// MAPA 2 · LUPA
+// PC: el mundo plano (Mercator) y, sobre el sur de África, una lupa con Europa ampliada; el círculo pequeño marca justo lo que se amplía. iPhone: el mundo arriba y la lupa grande debajo.
+// Carteles (bandera + %): nunca se pisan. Si caben dentro de su país van en su centro (o en otro punto del país);
+// si el país es pequeño (Países Bajos, Suiza, Japón…) el cartel va al lado, unido por una línea a un punto en el país.
+const LP={k:1};
+const lpW=(t,m)=>{const c=lpW.c||(lpW.c=document.createElement('canvas').getContext('2d'));c.font=`700 ${m?11:12}px Unbounded`;c.letterSpacing=m?'-0.22px':'-0.24px';return Math.ceil((m?4+14+4:5+16+5)+c.measureText(t).width+(m?7:9)+3+2)};
+function paises(){
+ const el=$('#mp'),svg=$('#ms'),L=$('#ml'),M=MAPAL,Z=M.lens,gs=rdG('c');if(!gs.length)return;mInit(gs);const mx=gs[0].w;
+ const cw=el.clientWidth;if(!cw)return;const mob=cw<700,W=M.W,VX=0,VW=W;
+ // lupa: en el iPhone se saca debajo del mundo y se hace grande
+ const R=mob?VW*.46:Z.r,CX=mob?VX+VW/2:Z.cx,CY=mob?M.WH+56+R:Z.cy,H=mob?CY+R+8:M.H,k=R/Z.r;
+ const T=p=>[CX+(p[0]-Z.cx)*k,CY+(p[1]-Z.cy)*k];
+ const held={};for(const r of gs)held[rdN('c',r.g)]=r;
+ const hp=(k0,h,lens)=>{const r=held[k0];return`<path ${r?`class="hc" data-g="${r.g}" data-n="${k0}"${lens?' data-l="1"':''} data-c="${h.c}" style="fill:${mTint(r.w,mx)}"`:'class="bg"'} d="${h.d}"/>`};
+ let s=mDefs()+`<clipPath id="lc"><circle cx="${Z.cx}" cy="${Z.cy}" r="${Z.r}"/></clipPath><path class="bg" d="${M.bg}"/>`;
+ for(const k0 in M.hold)s+=hp(k0,M.hold[k0]);
+ s+='<g class="top"></g>';
+ // tangentes exteriores entre el círculo de Europa y la lupa
+ const S=M.src,dx=CX-S.cx,dy=CY-S.cy,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx),b=Math.acos((S.r-R)/d);
+ for(const sg of [1,-1]){const t=a+sg*b;s+=`<path class="tg" d="M${S.cx+S.r*Math.cos(t)},${S.cy+S.r*Math.sin(t)}L${CX+R*Math.cos(t)},${CY+R*Math.sin(t)}"/>`}
+ s+=`<circle class="src" cx="${S.cx}" cy="${S.cy}" r="${S.r}"/><circle class="lz" cx="${CX}" cy="${CY}" r="${R}"/>`;
+ s+=`<g transform="translate(${CX},${CY}) scale(${k}) translate(${-Z.cx},${-Z.cy})"><g clip-path="url(#lc)"><path class="bg" d="${Z.bg}"/>`;
+ for(const k0 in Z.hold)s+=hp(k0,Z.hold[k0],1);
+ s+=`<g class="top"></g></g></g><circle class="lr" cx="${CX}" cy="${CY}" r="${R}"/><g class="ldg"></g>`;
+ svg.setAttribute('viewBox',`${VX} 0 ${VW} ${H}`);svg.innerHTML=s;
+ // carteles
+ const u=VW/cw,pad=4*u,box=[],pins=[];let lds='';
+ const its=[];svg.querySelectorAll('.hc').forEach(p=>{const n=p.dataset.n,lens=!!p.dataset.l;if(lens!==!!Z.hold[n])return;const bb=p.getBBox(),c=p.dataset.c.split(',').map(Number);
+  its.push({p,r:held[n],lens,c:lens?T(c):c,bw:bb.width*(lens?k:1),bh:bb.height*(lens?k:1),bb})});
+ const dots=its.map(x=>x.c);
+ const inFrame=(x,y,w,h,lens)=>{if(lens){const hx=Math.max(Math.abs(x-CX)+w/2,0),hy=Math.abs(y-CY)+h/2;return Math.hypot(Math.abs(x-CX)+w/2,Math.abs(y-CY)+h/2)<R-6*u}
+  if(x-w/2<VX+2||x+w/2>VX+VW-2||y-h/2<2||y+h/2>(mob?M.WH:M.H)-2)return false;
+  // un cartel del mundo no tapa la lupa
+  const nx=Math.max(x-w/2,Math.min(CX,x+w/2)),ny=Math.max(y-h/2,Math.min(CY,y+h/2));return mob||Math.hypot(nx-CX,ny-CY)>R+6*u};
+ const free=(x,y,w,h,me)=>{for(const q of box)if(Math.abs(x-q.x)<(w+q.w)/2+pad&&Math.abs(y-q.y)<(h+q.h)/2+pad)return false;
+  for(const dt of dots)if(dt!==me&&Math.abs(x-dt[0])<w/2+5*u&&Math.abs(y-dt[1])<h/2+5*u)return false;return true};
+ its.sort((a,b)=>b.r.w-a.r.w);
+ // ¿el punto cae en otro país con peso de la misma capa (mundo o lupa)?
+ const Ti=p=>[Z.cx+(p[0]-CX)/k,Z.cy+(p[1]-CY)/k],sp=svg.createSVGPoint();
+ const onOther=(q,me)=>{for(const o of its){if(o===me||o.lens!==me.lens)continue;const v=me.lens?Ti(q):q;sp.x=v[0];sp.y=v[1];if(o.p.isPointInFill(sp))return true}return false};
+ const covers=(x,y,w,h,me)=>{for(const fx of [-.5,-.25,0,.25,.5])for(const fy of [-.5,0,.5])if(onOther([x+fx*w,y+fy*h],me))return true;return false};
+ const crosses=(a,b,me)=>{for(let i=1;i<10;i++){const t=i/10;if(onOther([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],me))return true}return false};
+ for(const x of its){const t=nf(x.r.w,1)+'%',w=lpW(t,mob)*u,h=(mob?22:26)*u;let got=null;
+  // ¿cabe dentro de su país?
+  if(x.bw>=w*.75&&x.bh>=h*1.2){const cand=[x.c];const n=12,{x:bx,y:by,width:bw,height:bh}=x.bb,pt=svg.createSVGPoint();
+   for(let i=1;i<n;i++)for(let j=1;j<n;j++){pt.x=bx+bw*i/n;pt.y=by+bh*j/n;if(x.p.isPointInFill(pt))cand.push(x.lens?T([pt.x,pt.y]):[pt.x,pt.y])}
+   cand.sort((a,b)=>Math.hypot(a[0]-x.c[0],a[1]-x.c[1])-Math.hypot(b[0]-x.c[0],b[1]-x.c[1]));
+   for(const q of cand)if(inFrame(q[0],q[1],w,h,x.lens)&&free(q[0],q[1],w,h,x.c)){got={x:q[0],y:q[1],w,h};break}}
+  // si no: al lado, con una línea; primero sin tapar otros países ni cruzarlos con la flecha
+  if(!got){const ang=[-35,-145,35,145,-90,90,0,180,-60,-120,60,120];
+   srch:for(const strict of [1,0])for(const dd of [34,46,60,78,100,126,150])for(const g of ang){const r=g*Math.PI/180,ux=Math.cos(r),uy=Math.sin(r),D=dd*u;
+    const px=x.c[0]+ux*(D+w/2*Math.abs(ux)+3*u),py=x.c[1]+uy*(D+h/2*Math.abs(uy)+3*u);
+    if(!inFrame(px,py,w,h,x.lens)||!free(px,py,w,h,x.c))continue;
+    if(strict&&(covers(px,py,w,h,x)||crosses([px,py],x.c,x)))continue;
+    got={x:px,y:py,w,h,ar:1};break srch}}
+  if(!got)continue;box.push(got);
+  if(got.ar){// línea del borde del cartel al punto del país
+   const ex=Math.max(got.x-w/2,Math.min(x.c[0],got.x+w/2)),ey=Math.max(got.y-h/2,Math.min(x.c[1],got.y+h/2)),L0=Math.hypot(x.c[0]-ex,x.c[1]-ey),f=Math.max(0,(L0-3*u)/L0);
+   lds+=`<path class="ld" d="M${ex},${ey}L${x.c[0]},${x.c[1]}"/><circle class="an" cx="${x.c[0]}" cy="${x.c[1]}" r="${2.6*u}"/>`}
+  pins.push(mPin(x.r,got.x-VX,got.y,VW,H))}
+ svg.querySelector('.ldg').innerHTML=lds;L.innerHTML=pins.join('');LP.cw=cw;
+ mPaint();
+}
+addEventListener('resize',()=>{clearTimeout(LP.rz);LP.rz=setTimeout(()=>{const cw=$('#mp').clientWidth;if(cw&&cw!==LP.cw){paises();cristal()}},150)});
+
 // todos los logos a la vista: si no caben en una línea se encogen (hasta ~0,55) y pasan a la siguiente
 function fitLs(){const SM=innerWidth<=760?.6:.55;document.querySelectorAll('#cl .ls').forEach(ls=>{const bs=[...ls.querySelectorAll('button')],W=ls.clientWidth;if(!W||!bs.length)return;
  ls.style.columnGap='';bs.forEach(b=>b.style.zoom='');const G=parseFloat(getComputedStyle(ls).columnGap)||20,tot=bs.reduce((a,b)=>a+b.getBoundingClientRect().width,0)+G*(bs.length-1);if(tot<=W)return;
