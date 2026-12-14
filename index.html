@@ -125,7 +125,12 @@ section.alt .bar{background:#E2E1DB}
 #vn .lt{margin:0 0 8px;font-size:12.5px;font-weight:600;color:var(--mute)}
 #vn .pjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #vn .pj{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:7px;row-gap:5px}
-#vn .pj .ds{display:flex;flex:none}#vn .pj .ds img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--c)}#vn .pj .ds img+img{margin-left:-6px}
+#vn .pk{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:10px;row-gap:7px;padding:6px 0}
+#vn .pk b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vn .pk b em{font-style:normal;font-weight:400;color:var(--mute)}
+#vn .pk small{font-size:12.5px;color:var(--mute);white-space:nowrap}
+#vn .pk strong{font:800 22px/1 var(--d);letter-spacing:-.04em;min-width:56px;text-align:right}#vn .pk strong i{font-style:normal;font-size:.6em;margin-left:2px}
+#vn .pk .br{grid-column:1/-1;height:4px;border-radius:2px;background:rgba(14,15,18,.07);overflow:hidden}#vn .pk .br i{display:block;height:100%;border-radius:2px}
+#vn .ds{display:flex;flex:none}#vn .ds img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--c)}#vn .ds img+img{margin-left:-6px}
 #vn .pj strong{display:block;font:800 22px/1 var(--d);letter-spacing:-.04em}#vn .pj strong i{font-style:normal;font-size:.6em;margin-left:2px}
 #vn .pj small{grid-column:1/-1;font-size:12px;color:var(--mute);white-space:nowrap}
 #vn.nar .ln{position:static;transform:none;white-space:normal}
@@ -651,7 +656,9 @@ function cruce(){
  const nar=W<900,s3=Math.sqrt(3),s=Math.min(1,W/1176);
  // iPhone: la rueda se ajusta al alto que queda en pantalla, con los parecidos justo debajo
  const fit=MOVIL.matches,AV=fit?vn.clientHeight:0;if(fit&&!AV)return;
- const r=nar?Math.min(W*.31,230,fit?Math.max(84,(AV-124)/(2+.84*s3/2)):1e9):252*s,d=nar?r*.84:212*s,cx=W/2,cy=(fit?4+Math.max(0,AV-124-r*(2+.84*s3/2))/2:nar?30:118*s+16)+d/(2*s3)+r,gap=nar?5:7,ph=nar?22:38;
+ // iPhone (pensado como app): la rueda tan grande como deja el ancho; debajo, los parecidos en lista si caben y si no en una fila; todo centrado en el alto
+ const K=2+.84*s3/2,rM=Math.min((W/2-30)/1.286,(W/2-8)/1.42),lista=fit&&AV-(K*rM+38)>=176,LH=lista?168:74;
+ const r=nar?(fit?Math.max(84,Math.min(rM,(AV-LH-38)/K)):Math.min(W*.31,230)):252*s,d=nar?r*.84:212*s,cx=W/2,cy=(fit?Math.max(4,(AV-r*K-38-LH)/2):nar?30:118*s+16)+d/(2*s3)+r,gap=nar?5:7,ph=nar?22:38;
  const cs={A:[cx-d/2,cy-d/(2*s3)],E:[cx+d/2,cy-d/(2*s3)],P:[cx,cy+d/s3]};
  const un=p=>{const[x,y]=cs[p],l=Math.hypot(x-cx,y-cy);return[(x-cx)/l,(y-cy)/l]};
  const fo=['A','E','P'].map(p=>{const[ux,uy]=un(p);return[cs[p][0]+ux*r,cs[p][1]+uy*r]});
@@ -679,7 +686,8 @@ function cruce(){
  const lab=(a,b,st='')=>`<div class="ln" style="${st}"><span class="w"><i class="dot" style="--c:var(--${a})"></i><i class="dot" style="--c:var(--${b})"></i>&nbsp;${pf(a).n} <em>y</em> ${pf(b).n}</span><b class="v">${nf(ov(a,b),0)}<i>%</i></b><small>${sh(a,b)} en común</small></div>`;
  // en estrecho, debajo y en una sola fila: cuánto se parecen cada dos (sus dos caras, el % y cuántas comparten), de más a menos
  if(nar){const pj=[['A','E'],['E','P'],['A','P']].map(([a,b])=>({a,b,v:ov(a,b),n:sh(a,b)})).sort((x,y)=>y.v-x.v);
-  h+=`<div class="lr" style="top:${Hd+ph+(fit?12:40)}px"><p class="lt">Cuánto se parecen</p><div class="pjs">${pj.map(({a,b,v,n})=>`<div class="pj" aria-label="${pf(a).n} y ${pf(b).n}: ${nf(v,0)} %, ${n} en común"><span class="ds">${[a,b].map(k=>`<img src="${pf(k).foto.replace('.webp','-s.webp')}" alt="" style="--c:var(--${k})">`).join('')}</span><strong>${nf(v,0)}<i>%</i></strong><small>${n} en común</small></div>`).join('')}</div></div>`}
+  const cara=k=>`<img src="${pf(k).foto.replace('.webp','-s.webp')}" alt="" style="--c:var(--${k})">`;
+  h+=`<div class="lr" style="top:${Hd+ph+(fit?16:40)}px"><p class="lt">Cuánto se parecen</p>${lista?`<div class="pks">${pj.map(({a,b,v,n})=>`<div class="pk"><span class="ds">${cara(a)}${cara(b)}</span><b>${pf(a).n} <em>y</em> ${pf(b).n}</b><small>${n} en común</small><strong>${nf(v,0)}<i>%</i></strong><span class="br"><i style="width:${Math.min(100,v)}%;background:linear-gradient(90deg,var(--${a}),var(--${b}))"></i></span></div>`).join('')}</div>`:`<div class="pjs">${pj.map(({a,b,v,n})=>`<div class="pj" aria-label="${pf(a).n} y ${pf(b).n}: ${nf(v,0)} %, ${n} en común"><span class="ds">${[a,b].map(k=>`<img src="${pf(k).foto.replace('.webp','-s.webp')}" alt="" style="--c:var(--${k})">`).join('')}</span><strong>${nf(v,0)}<i>%</i></strong><small>${n} en común</small></div>`).join('')}</div>`}</div>`}
  else{let[x,y]=tip('A','E');h+=lab('A','E',`left:${x}px;top:${y-gap-70}px`);
   [x,y]=tip('E','P');h+=lab('E','P',`left:${x+120}px;top:${y+40}px`);
   [x,y]=tip('A','P');h+=lab('A','P',`left:${x-120}px;top:${y+40}px`)}
