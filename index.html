@@ -218,24 +218,25 @@ h2{text-wrap:balance}
 #sheet:not([data-t]) .sh{display:none}
 .cy{width:28px;height:28px;display:grid;place-items:center;font:700 var(--f,18px)/1 var(--d);letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
 .tr .sp{display:block;max-width:100%;height:28px;overflow:visible}
-/* PORTADA (v0.26): la cifra a la izquierda, las tres personas a la derecha y un solo mosaico al ancho de la web */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+/* PORTADA (v0.28): arriba, una barra blanca con cuatro casillas (los tres y cada uno); la elegida se ensancha y enseña la cifra grande. Debajo, un solo mosaico al ancho de la web */
 @media(min-width:761px){main{padding-top:0}#hoy{padding:96px 0 56px}}
-.top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:24px}
-.iz{text-align:left}body.who .iz{cursor:pointer}
-.iz .kick{margin:0;font-weight:500}.iz .kick u{text-underline-offset:3px}
-.hl{font:800 80px/1 var(--d);letter-spacing:-.06em;margin:4px 0 0}
-/* selector: una barra blanca por encima del degradado; la persona elegida, teñida de su color */
-.ppl{display:flex;flex:none;background:#fff;border-radius:16px;padding:6px;box-shadow:0 1px 2px rgba(14,15,18,.06),0 10px 28px -12px rgba(14,15,18,.14)}
-.pc{display:flex;align-items:center;gap:11px;padding:8px 18px 8px 8px;border-radius:11px;transition:background-color .25s}
-.pc+.pc{margin-left:2px}
+.top{margin-bottom:20px}
+.ppl{display:flex;gap:2px;background:#fff;border-radius:18px;padding:6px;box-shadow:0 1px 2px rgba(14,15,18,.06),0 10px 28px -12px rgba(14,15,18,.14)}
+.pc{flex:1 1 0;display:flex;align-items:center;gap:11px;min-height:86px;padding:12px 16px 12px 12px;border-radius:13px;overflow:hidden;text-align:left;transition:background-color .3s,flex-grow .55s cubic-bezier(.2,.8,.2,1)}
 .pc:hover{background:#F6F5F1}
-.pc[aria-pressed=true]{background:color-mix(in oklab,var(--c) 10%,#fff)}
+.pc[aria-pressed=true]{flex-grow:2.7;background:color-mix(in oklab,var(--c) 10%,#fff)}
+.pc[data-who=G][aria-pressed=true]{background:#F1F0EB}
 .pc .av{width:40px;height:40px;border-radius:50%;overflow:hidden;flex:none;background:#E4E3DE;display:grid;place-items:center;font:800 17px/1 var(--d);color:var(--mute)}
 .pc .av img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05)}
-.pc .t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}
+.pc .tres{display:flex;flex:none}.pc .tres .av{width:30px;height:30px;box-shadow:0 0 0 2px #fff}.pc .tres .av+.av{margin-left:-9px}
+.pc .t{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
 .pc b{font:500 12.5px/1 Inter,system-ui,sans-serif;color:var(--mute);white-space:nowrap}
 .pc[aria-pressed=true] b{color:var(--ink)}
 .pc .v{font:600 15px/1 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:-.01em;white-space:nowrap}
+.pc[aria-pressed=true] .v{display:none}
+.pc .big{font:800 0/1 var(--d);letter-spacing:-.055em;white-space:nowrap;opacity:0;transition:opacity .3s}
+.pc[aria-pressed=true] .big{font-size:46px;opacity:1;margin-left:auto;padding-right:8px}
 /* mosaico: casillas separadas y redondeadas; gris = no cotiza o entre −0,05 y +0,05 %; ±5 % o más, casilla oscura con logo y cifra en blanco */
 #tm{position:relative;height:clamp(440px,calc(100svh - 320px),620px)}
 .tl{position:absolute;left:0;top:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 4px;border-radius:8px;
@@ -244,8 +245,9 @@ h2{text-wrap:balance}
 .tl .w{font:500 13px/1 Inter,system-ui,sans-serif}
 .tl.u img{filter:url(#fu)}.tl.d img{filter:url(#fd)}.tl.z img{filter:url(#fz)}.tl.x img{filter:url(#fw)}
 .tl.u .w,.tl.u .lg b{color:#012A16}.tl.d .w,.tl.d .lg b{color:#560803}.tl.z .w,.tl.z .lg b{color:#33353A}.tl.x .w,.tl.x .lg b{color:#fff}
-@media(max-width:760px){.top{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:16px}.hl{font-size:54px}
- .ppl{justify-content:space-between}.pc{flex:1;gap:7px;justify-content:center;padding:7px 6px}.pc .av{width:30px;height:30px}.pc b{font-size:11.5px}.pc .v{font-size:12.5px}
+@media(max-width:760px){.ppl{flex-wrap:wrap}.pc{min-height:54px;padding:7px 6px;gap:7px;justify-content:center}
+ .pc[aria-pressed=true]{order:-1;flex:1 1 100%;padding:10px 14px 10px 10px;justify-content:flex-start}.pc[aria-pressed=true] .big{font-size:40px}
+ .pc .av{width:30px;height:30px}.pc .tres .av{width:22px;height:22px}.pc .tres .av+.av{margin-left:-8px}.pc b{font-size:11.5px}.pc .v{font-size:12.5px}
  #tm{height:470px}}
 </style>
 </head>
@@ -265,7 +267,7 @@ h2{text-wrap:balance}
   <filter id="fw"><feFlood flood-color="#FFFFFF"/><feComposite in2="SourceAlpha" operator="in"/></filter>
  </svg>
  <div class="top">
-  <div class="iz" data-who="G"><p class="kick" id="gk"></p><h1 class="hl" id="gday">0,00%</h1></div>
+  <h1 class="sr">Hoy</h1>
   <div class="ppl" id="ppl"></div>
  </div>
  <div id="tm"></div>
@@ -289,7 +291,7 @@ h2{text-wrap:balance}
  <div id="cl" class="rv"></div>
 </div></section>
 </main>
-<footer><span id="ver">Versión 0.27</span></footer>
+<footer><span id="ver">Versión 0.28</span></footer>
 
 <nav class="tabs" id="tabs" role="tablist" aria-label="Secciones">
  <button role="tab" data-tab="hoy" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 5 12L17 12h4"/></svg>Hoy</button>
@@ -380,17 +382,20 @@ const DIA=()=>ABRE?'hoy':'el '+ses(),DIAc=()=>ABRE?'hoy':ses().slice(0,3);
 function estado(){const u=$('#upd'),h=GEN?GEN.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'';
  u.textContent=!GEN?'Sin datos':ABRE?h:'Cerrado';u.classList.toggle('off',!GEN||!ABRE);
  u.title=GEN?`Datos de las ${h} del ${GEN.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} (Google Finance, hasta 20 min de retraso)`:'';
- $('#gk').innerHTML=who==='G'?'Los tres juntos, '+DIA():PEOPLE.find(p=>p.k===who).n+', '+DIA()+' · <u>ver los tres</u>'}
+}
 const now=new Date();
 // cifra grande del grupo; con anim arranca en 0 (una animación nueva corta la anterior)
 // anim 1: arranca en 0 (al abrir); anim 2: va de la cifra que se ve a la nueva (al cambiar de persona, a la vez que el mosaico)
-let cifraN=0,cifraV=null;function cifra(anim){const gd=aggD(who),big=$('#gday'),n=++cifraN,v0=anim===2?cifraV:0;
- if(!anim||gd==null||v0==null){big.className='hl '+cl(gd);big.textContent=sg(gd,2);cifraV=gd;return}
- const T=anim===2?700:1000,t0=performance.now(),step=t=>{if(n!==cifraN)return;const k=Math.max(0,Math.min(1,(t-t0)/T)),e=1-(1-k)**3,v=k<1?v0+(gd-v0)*e:gd;cifraV=v;big.className='hl '+cl(v);big.textContent=sg(v,2);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+let cifraN=0,cifraV=null;function cifra(anim){const gd=aggD(who),big=$('#ppl .pc[aria-pressed=true] .big');if(!big)return;const n=++cifraN,v0=anim===2?cifraV:0;
+ if(!anim||gd==null||v0==null){big.className='big '+cl(gd);big.textContent=sg(gd,2);cifraV=gd;return}
+ const T=anim===2?700:1000,t0=performance.now(),step=t=>{if(n!==cifraN)return;const k=Math.max(0,Math.min(1,(t-t0)/T)),e=1-(1-k)**3,v=k<1?v0+(gd-v0)*e:gd;cifraV=v;big.className='big '+cl(v);big.textContent=sg(v,2);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+// cuatro casillas: los tres y cada uno; la elegida (aria-pressed) se ensancha y lleva la cifra grande
+const fotoP=p=>`<span class="av">${p.fn||p.foto?`<img src="${p.fn||p.foto}" alt="" draggable="false">`:p.n[0]}</span>`;
 function hero(){
+ const casilla=(k,n,ft)=>{const d=aggD(k);return`<button class="pc" data-who="${k}" aria-pressed="${k===who}" style="--c:var(--${k})">${ft}<span class="t"><b>${n}</b><em class="v ${cl(d)}">${sg(d,2)}</em></span><span class="big ${cl(d)}">${sg(d,2)}</span></button>`};
+ $('#ppl').innerHTML=casilla('G','Los tres',`<span class="tres">${PEOPLE.map(fotoP).join('')}</span>`)+PEOPLE.map(p=>casilla(p.k,p.n,fotoP(p))).join('');
  cifra(1);
  estado();
- $('#ppl').innerHTML=PEOPLE.map(p=>{const d=aggD(p.k);return`<button class="pc" data-who="${p.k}" style="--c:var(--${p.k})"><span class="av">${p.fn||p.foto?`<img src="${p.fn||p.foto}" alt="" draggable="false">`:p.n[0]}</span><span class="t"><b>${p.n}</b><em class="v ${cl(d)}">${sg(d,2)}</em></span></button>`}).join('');
  mvs()}
 // tamaño óptico: misma superficie para todos los logos (los alargados salen más bajos), con tope de alto y ancho
 const INK={};function ink(im){const k=im.src;if(INK[k])return INK[k];try{const r=im.naturalWidth/im.naturalHeight,w=64,h=Math.max(1,Math.round(64/r)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let s=0;for(let i=3;i<d.length;i+=4)s+=d[i];return INK[k]=Math.max(.05,s/(255*w*h))}catch(e){return .38}}
@@ -401,7 +406,7 @@ function ind(){}
 const indAll=()=>document.querySelectorAll('.seg').forEach(ind);
 function setSeg(el,html,attr,val){if(!el.dataset.built){el.innerHTML=html;el.dataset.built=1}el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===val));ind(el)}
 function segs(){
- document.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who));$('#ppl').classList.toggle('sel',who!=='G');document.body.classList.toggle('who',who!=='G');if($('#gk').textContent){cifra(2);estado()}
+ document.querySelectorAll('.pc').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who));$('#ppl').classList.toggle('sel',who!=='G');document.body.classList.toggle('who',who!=='G');if($('#ppl .pc'))cifra(2)
  document.querySelectorAll('[data-who3]').forEach(el=>{if(!el.dataset.built){el.dataset.built=1;el.innerHTML=PEOPLE.map(p=>`<button class="pf" data-who="${p.k}" title="${p.n}" style="--c:var(--${p.k})"><img src="${p.foto}" alt="${p.n}" draggable="false"><span class="x"><svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l6 6M8 2L2 8"/></svg></span></button>`).join('')}
   el.classList.toggle('sel',who!=='G');el.querySelectorAll('.pf').forEach(b=>b.setAttribute('aria-pressed',b.dataset.who===who))});
  document.querySelectorAll('[data-per]').forEach(el=>setSeg(el,PER.map(p=>`<button data-p="${p[0]}"${p[0]==='d'?' class="md"':''}>${p[1]}</button>`).join(''),'p',per));
