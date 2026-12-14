@@ -254,7 +254,9 @@ h2{text-wrap:balance}
  background:color-mix(in oklab,var(--c,#888) 10%,#fff);transition:background-color .35s}
 #ppl .sl.g{background:#F1F0EB}
 #ppl .sl .big{font:800 46px/1 var(--d);letter-spacing:-.055em;white-space:nowrap}
-@media(max-width:760px){#ppl .sl{padding-right:22px}#ppl .sl .big{font-size:40px}}
+@media(max-width:760px){#ppl .sl{padding-right:22px}#ppl .sl .big{font-size:40px}
+ /* la elegida mide lo mismo que cuando llevaba la cifra dentro (40 px + 10 px arriba y abajo) */
+ #ppl .pc[aria-pressed=true]{min-height:60px}}
 /* mosaico: casillas separadas y redondeadas; gris = no cotiza o entre −0,05 y +0,05 %; ±5 % o más, casilla oscura con logo y cifra en blanco */
 #tm{position:relative;height:clamp(440px,calc(100svh - 320px),620px)}
 /* primera carga: la portada no se enseña a trozos; espera a datos, letra, fotos y logos y entra entera de una vez */
@@ -807,7 +809,7 @@ function slPon(anim){const sl=$('#ppl .sl'),b=$('#ppl .pc[aria-pressed=true]');i
  if(!anim||!sl._q||MOV.matches){slPinta(sl,slRect(b));return}
  const A=sl._q.slice(),t0=performance.now(),T=560,mueve=Math.abs(A[0]-slRect(b)[0])>2;slRun=1;
  const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/T)),e=1-Math.pow(1-k,3),B=slRect(b);slPinta(sl,A.map((x,i)=>x+(B[i]-x)*e));
-  if(mueve)big.style.opacity=k<.12?1-k/.12:k>.75?(k-.75)/.25:0;
+  if(mueve)big.style.opacity=k<.07?1-k/.07:k>.75?(k-.75)/.25:0;
   if(k<1)slA=requestAnimationFrame(f);else{slRun=0;big.style.opacity=''}};slA=requestAnimationFrame(f)}
 // si cambia el tamaño de la portada (letra, ventana), la selección se recoloca sin animar
 let slRO=null;function slMira(){if(slRO)slRO.disconnect();const P=$('#ppl');if(!P||!window.ResizeObserver)return;
