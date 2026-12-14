@@ -2,6 +2,14 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.81**: más arreglos de la revisión completa (números de la revisión).
+  - **39** Un enlace con un «%» mal escrito (por ejemplo `…/#%`) ya no deja la web en blanco: si el final del enlace no se puede leer, se ignora.
+  - **40** El mapa de Reparto (`mundo.js`, 237 KB) se carga después de la portada, no antes: Hoy ya no lo espera. El mapa se pinta en cuanto llega.
+  - **47** En PC, el menú de la barra acaba justo en el borde de la rejilla (antes, 5 px dentro; con la barra de desplazamiento clásica de Windows, 15 px). «Actualizar» y Día/Noche acaban a la misma altura (antes 6 px de diferencia).
+  - **50** Sin fracciones de píxel: las casillas del mosaico van a píxel entero y Cruce mide un número entero de píxeles, así que Reparto ya no cae en «…,39 px» (bordes más nítidos en pantallas normales). El título de sección mide 31 px de alto (antes 30,8).
+  - **54** Espacio fino antes del % en todas las cifras («−0,31 %», «6,5 %»), como pide el manual. Es un espacio estrecho que no se parte en dos líneas. Cruce ya lo llevaba.
+  - **55** Las cifras sueltas usan solo el verde y el rojo del manual (#0E9F5B y #D92D20): la rentabilidad de la ficha (antes verde y rojo oscuros), «En máx.» de Empresas (antes otro verde) y el punto de «Actualizado» del menú. Los tonos oscuros quedan solo dentro de casillas (mosaico y calor) y la Pantalla oscura de la ficha no cambia.
+  - **56** En PC, las barras de colores de Empresas pasan de 14 a 8 px de alto, para que pesen menos que el nombre (en el iPhone siguen en 10 px).
 - **v0.79**: el selector de arriba de Hoy, pulido.
   - El signo de la cifra grande (− o +) ya no choca con el primer número: lleva un pequeño hueco.
   - Con «Los tres» elegidos, la selección ya no es gris: lleva el degradado de la marca (naranja, azul y amarillo, como el fondo de Hoy). Al elegir a otro, su tinte entra con un fundido.
