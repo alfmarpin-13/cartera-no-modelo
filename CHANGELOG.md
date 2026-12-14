@@ -2,6 +2,7 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.78**: en la ficha de empresa, al pasar por una casilla semanal pone «semana del 12 dic» en lugar de «semana al 12 dic». Nada más cambia.
 - **v0.77**: dos arreglos más de la revisión completa.
   - **9** La cifra grande de Hoy ya no «cuenta» al cambiar de persona: antes pasaba en 0,38 s por una docena de valores intermedios que no eran de nadie; ahora sale la cifra nueva tal cual, con un fundido corto. Con «Reducir movimiento» activado en el iPhone, sin fundido. (La portada en blanco de la primera visita va en otro arreglo.)
   - **29** Lo que llega de la hoja auxiliar se limpia antes de usarlo: el nombre, la industria, el país y la moneda no pueden llevar < > ni comillas dobles (así una celda no puede meter código en la web), y precios, rentabilidades y serie tienen que ser números (si no, «—»). Además, la web lleva una política de seguridad (CSP): solo carga cosas de la propia web, la letra de Google y los datos del Apps Script. Probado metiendo código en celdas de prueba: antes se ejecutaba al abrir la portada; ahora no se ejecuta nada y la web se ve igual.
