@@ -10,6 +10,10 @@ La versión y su fecha salen al final del panel de la barra (`#ver` en `index.ht
   - **54** Espacio fino antes del % en todas las cifras («−0,31 %», «6,5 %»), como pide el manual. Es un espacio estrecho que no se parte en dos líneas. Cruce ya lo llevaba.
   - **55** Las cifras sueltas usan solo el verde y el rojo del manual (#0E9F5B y #D92D20): la rentabilidad de la ficha (antes verde y rojo oscuros), «En máx.» de Empresas (antes otro verde) y el punto de «Actualizado» del menú. Los tonos oscuros quedan solo dentro de casillas (mosaico y calor) y la Pantalla oscura de la ficha no cambia.
   - **56** En PC, las barras de colores de Empresas pasan de 14 a 8 px de alto, para que pesen menos que el nombre (en el iPhone siguen en 10 px).
+- **v0.80**: Reparto en un solo bloque.
+  - Fuera el título «Países»: el mapa ya lo dice. Industrias va justo debajo, sin la franja de color de fondo, solo con su caja.
+  - El mapa ya no se corta por arriba: llega hasta el norte de Groenlandia y las islas del Ártico (84° N). Es algo más alto.
+  - Al elegir un país, sus empresas salen en una caja blanca sobre el mapa, en el océano abajo a la izquierda: bandera y nombre, y cada empresa con su logo pequeño (el símbolo) y su peso. Sin la cifra grande ni más adornos. Si en una pantalla estrecha la caja taparía algún país o su cartel, va debajo del mapa; en el iPhone, siempre debajo.
 - **v0.79**: el selector de arriba de Hoy, pulido.
   - El signo de la cifra grande (− o +) ya no choca con el primer número: lleva un pequeño hueco.
   - Con «Los tres» elegidos, la selección ya no es gris: lleva el degradado de la marca (naranja, azul y amarillo, como el fondo de Hoy). Al elegir a otro, su tinte entra con un fundido.

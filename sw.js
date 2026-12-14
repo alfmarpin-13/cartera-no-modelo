@@ -4,8 +4,8 @@
 // guardados al momento y pide los nuevos al script.
 // La página (index.html) es la excepción: se pide primero a internet para que una versión nueva se vea en cuanto
 // se publica; si internet tarda más de 1,5 s o no hay conexión, sale la guardada.
-const CACHE = 'nm-web-1';
-const BASICO = ['./', 'mundo.js', 'favicon.svg', 'logo.svg', 'rueda-carga.svg', 'manifest.webmanifest'];
+const CACHE = 'nm-web-2'; // v0.80: mapa nuevo (mundo.js?v=80)
+const BASICO = ['./', 'mundo.js?v=80', 'favicon.svg', 'logo.svg', 'rueda-carga.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(BASICO.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
