@@ -267,10 +267,16 @@ body.frio #ppl,body.frio #tm,body.frio #upd{opacity:0;pointer-events:none}
 @media(hover:hover){.ccb:hover{background:rgba(14,15,18,.05)}}
 .ccb .hr{font:600 13px/1 var(--d);letter-spacing:-.01em;color:var(--ink)}
 .ccb .hr.off{color:var(--mute)}
-/* mientras la web pide datos (al abrir, al volver o con Actualizar) la hora late */
-.ccb .hr.act{animation:late .9s ease-in-out infinite alternate}
-@keyframes late{to{opacity:.25}}
-@media(prefers-reduced-motion:reduce){.ccb .hr.act{animation:none;opacity:.4}}
+/* mientras la web pide datos (al abrir, al volver o con Actualizar) la rueda del logo gira a la izquierda de la hora.
+   rueda-carga.svg es el símbolo con la caja cuadrada centrada en el eje de la rueda, para que gire sobre sí misma.
+   Va en posición absoluta (no mueve la hora); entra y sale fundiéndose y creciendo, sin dejar de girar mientras se va */
+.ccb{position:relative}
+.ccb .rw{position:absolute;left:-12px;top:50%;width:20px;height:20px;margin-top:-10px;opacity:0;transform:scale(.5);pointer-events:none;
+ transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.2,1)}
+.ccb .rw img{display:block;width:100%;height:100%;animation:gira 1.4s linear infinite;animation-play-state:paused}
+.ccb .rw.on{opacity:1;transform:none}
+.ccb .rw.on img,.ccb .rw.sale img{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.ccb .rw img{animation:none}}
 .ccb .mn{flex:none;width:32px;height:32px;border-radius:50%;color:var(--ink);display:grid;place-items:center}
 .ccb .mn svg{width:18px;height:18px}
 .ccb .mn .m2,.ccb[aria-expanded=true] .mn .m1{display:none}.ccb[aria-expanded=true] .mn .m2{display:block}
@@ -321,7 +327,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 @media(max-width:760px){
  header .wrap{justify-content:space-between}
  header .wrap{gap:10px}
- .ccb{flex:none;height:38px;margin-right:-10px;padding:0 3px 0 10px;gap:2px}
+ .ccb{flex:none;height:38px;margin-right:-10px;padding:0 3px 0 10px;gap:2px}.ccb .rw{left:-16px;width:18px;height:18px;margin-top:-9px}
  .ccb .hr{font-size:14px}
  #cc{left:10px;right:10px;width:auto;top:var(--cct,52px);max-height:calc(100svh - var(--cct,52px) - 12px);border-radius:22px;padding:10px;gap:8px;transform:translateY(-10px) scale(.97);transform-origin:top center}
  .hg{font-size:36px}
@@ -555,7 +561,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 <header><div class="wrap">
  <div class="brand"><img src="logo.svg?v=31" alt="Cartera No Modelo" width="293" height="26"></div>
  <nav id="nav"><a href="#hoy">Hoy</a><a href="#empresas">Empresas</a><a href="#cruce">Cruce</a><a href="#reparto">Reparto</a></nav>
- <button class="ccb" id="ccb" aria-haspopup="dialog" aria-expanded="false" aria-controls="cc"><span class="hr" id="upd"></span><span class="mn"><svg class="m1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg><svg class="m2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></button>
+ <button class="ccb" id="ccb" aria-haspopup="dialog" aria-expanded="false" aria-controls="cc"><span class="rw" aria-hidden="true"><img src="rueda-carga.svg" alt="" width="20" height="20"></span><span class="hr" id="upd"></span><span class="mn"><svg class="m1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg><svg class="m2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></button>
 </div></header>
 <div id="ccs"></div>
 <aside id="cc" role="dialog" aria-modal="true" aria-label="Menú" inert>
@@ -1178,8 +1184,9 @@ let tF=0,pide=0;const carga0=()=>{const t0=tF=Date.now();return fetch(MKT).then(
   document.querySelectorAll('.ppl .pc').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
   estado();mvs();mapa(FRIO?false:1);tabla();reparto();ok('nuevo')},nuevo?0:Math.max(0,1200-(Date.now()-t0))))}).catch(()=>'error')};
 // la hora de la barra late mientras dura la petición (mínimo 0,8 s para que se vea)
-const carga=()=>{const u=$('#upd'),t=Date.now();pide++;u.classList.add('act');$('#ccb').setAttribute('aria-busy','true');
- return carga0().finally(()=>setTimeout(()=>{if(--pide)return;u.classList.remove('act');$('#ccb').removeAttribute('aria-busy')},Math.max(0,800-(Date.now()-t))))};const primera=carga();
+// la rueda gira junto a la hora mientras dura la petición (mínimo 1 s para que se vea una vuelta entera); al acabar se funde sin dejar de girar
+let rwT=0;const carga=()=>{const r=$('#ccb .rw'),t=Date.now();pide++;clearTimeout(rwT);r.classList.remove('sale');r.classList.add('on');$('#ccb').setAttribute('aria-busy','true');
+ return carga0().finally(()=>setTimeout(()=>{if(--pide)return;r.classList.replace('on','sale');$('#ccb').removeAttribute('aria-busy');rwT=setTimeout(()=>r.classList.remove('sale'),500)},Math.max(0,1000-(Date.now()-t))))};const primera=carga();
 // PRIMERA CARGA SIN SALTOS: casillas de personas y mosaico se pintan ocultos (así se piden ya las fotos y los logos)
 // y se enseñan de una vez cuando hay datos (en la primera visita, los del script; si no, los guardados), letra y todas las imágenes listas.
 // Entonces el mosaico entra con su ola. Si algo tarda demasiado (9 s datos, 3 s imágenes), se enseña igual.
