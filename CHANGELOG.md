@@ -2,6 +2,9 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.75**: dos arreglos más de la revisión completa.
+  - **9** La cifra grande de Hoy ya no «cuenta» al cambiar de persona: antes pasaba en 0,38 s por una docena de valores intermedios que no eran de nadie; ahora sale la cifra nueva tal cual, con un fundido corto. Con «Reducir movimiento» activado en el iPhone, sin fundido. (La portada en blanco de la primera visita va en otro arreglo.)
+  - **29** Lo que llega de la hoja auxiliar se limpia antes de usarlo: el nombre, la industria, el país y la moneda no pueden llevar < > ni comillas dobles (así una celda no puede meter código en la web), y precios, rentabilidades y serie tienen que ser números (si no, «—»). Además, la web lleva una política de seguridad (CSP): solo carga cosas de la propia web, la letra de Google y los datos del Apps Script. Probado metiendo código en celdas de prueba: antes se ejecutaba al abrir la portada; ahora no se ejecuta nada y la web se ve igual.
 - **v0.74**: arreglos elegidos de la revisión completa (números de la revisión). El diseño no cambia salvo donde se dice.
   - **1** «Los tres» es siempre la media de Alfonso, Ernesto y Pablo; si alguno aún no tiene cifra (por la mañana, antes de abrir Europa), sale «—» en lugar de la cifra de las pocas empresas que ya cotizan.
   - **2** En PC, pasar el ratón por el mosaico mientras viaja la selección ya no tapa ni bloquea el selector.
