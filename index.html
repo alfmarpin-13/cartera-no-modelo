@@ -248,7 +248,8 @@ h2{text-wrap:balance}
 /* mosaico: casillas separadas y redondeadas; gris = no cotiza o entre −0,05 y +0,05 %; ±5 % o más, casilla oscura con logo y cifra en blanco */
 #tm{position:relative;height:clamp(440px,calc(100svh - 320px),620px)}
 /* primera carga: la portada no se enseña a trozos; espera a datos, letra, fotos y logos y entra entera de una vez */
-body.frio #ppl,body.frio #tm,body.frio #upd{opacity:0;pointer-events:none}
+body.frio #ppl,body.frio #tm,body.frio.nada #upd{opacity:0;pointer-events:none}
+/* la hora solo se esconde si no hay ninguna lectura guardada (primera visita); si la hay, se ve desde el principio */
 #ppl,#upd{transition:opacity .3s ease-out}
 .tl{position:absolute;left:0;top:0;z-index:1;border-radius:8px;-webkit-tap-highlight-color:transparent}
 .tl[hidden]{display:none}.tl.out{z-index:0;pointer-events:none}
@@ -280,15 +281,22 @@ body.frio #ppl,body.frio #tm,body.frio #upd{opacity:0;pointer-events:none}
  .mini .pc .av{width:30px;height:30px}.mini .pc .tres .av{width:21px;height:21px}
  #empresas .head{margin-bottom:10px}#reparto .head{margin-bottom:26px}}
 /* BARRA v0.39 · a la derecha tres puntos + hora + botón de menú (círculo negro con dos rayas); abre un menú emergente que cae bajo el botón */
-.ccb{justify-self:end;display:flex;align-items:center;gap:10px;height:40px;padding:0 3px 0 12px;margin-right:-3px;border-radius:99px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
+.ccb{justify-self:end;display:flex;align-items:center;gap:4px;height:40px;padding:0 3px 0 14px;margin-right:-10px;border-radius:99px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
 @media(hover:hover){.ccb:hover{background:rgba(14,15,18,.05)}}
-.d3{display:flex;gap:4px}
-.d3 i{width:8px;height:8px;border-radius:50%;background:var(--c);transition:background-color .3s,box-shadow .3s}
-.d3 i.old{background:transparent;box-shadow:inset 0 0 0 1.6px var(--c)}
 .ccb .hr{font:600 13px/1 var(--d);letter-spacing:-.01em;color:var(--ink)}
 .ccb .hr.off{color:var(--mute)}
-.ccb .mn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin-left:2px}
-.ccb .mn svg{width:16px;height:16px}
+/* mientras la web pide datos (al abrir, al volver o con Actualizar) la rueda del logo gira a la izquierda de la hora.
+   rueda-carga.svg es el símbolo con la caja cuadrada centrada en el eje de la rueda, para que gire sobre sí misma.
+   Va en posición absoluta (no mueve la hora); entra y sale fundiéndose y creciendo, sin dejar de girar mientras se va */
+.ccb{position:relative}
+.ccb .rw{position:absolute;left:-12px;top:50%;width:20px;height:20px;margin-top:-10px;opacity:0;transform:scale(.5);pointer-events:none;
+ transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.2,1)}
+.ccb .rw img{display:block;width:100%;height:100%;animation:gira 1.4s linear infinite;animation-play-state:paused}
+.ccb .rw.on{opacity:1;transform:none}
+.ccb .rw.on img,.ccb .rw.sale img{animation-play-state:running}
+@media(prefers-reduced-motion:reduce){.ccb .rw img{animation:none}}
+.ccb .mn{flex:none;width:32px;height:32px;border-radius:50%;color:var(--ink);display:grid;place-items:center}
+.ccb .mn svg{width:18px;height:18px}
 .ccb .mn .m2,.ccb[aria-expanded=true] .mn .m1{display:none}.ccb[aria-expanded=true] .mn .m2{display:block}
 #ccs{position:fixed;inset:0;z-index:40;background:rgba(14,15,18,.1);opacity:0;pointer-events:none;transition:opacity .35s}
 #cc{position:fixed;top:var(--cct,60px);right:var(--ccr,24px);width:376px;max-height:calc(100svh - var(--cct,60px) - 16px);z-index:41;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:24px;overflow:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-10px) scale(.96);transform-origin:top right;
@@ -337,9 +345,8 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 @media(max-width:760px){
  header .wrap{justify-content:space-between}
  header .wrap{gap:10px}
- .ccb{flex:none;height:38px;margin-right:-3px;padding:0 3px 0 6px;gap:6px}.ccb .d3{gap:3px}
+ .ccb{flex:none;height:38px;margin-right:-10px;padding:0 3px 0 10px;gap:2px}.ccb .rw{left:-16px;width:18px;height:18px;margin-top:-9px}
  .ccb .hr{font-size:14px}
- .ccb .mn{width:32px;height:32px;margin-left:1px}
  #cc{left:10px;right:10px;width:auto;top:var(--cct,52px);max-height:calc(100svh - var(--cct,52px) - 12px);border-radius:22px;padding:10px;gap:8px;transform:translateY(-10px) scale(.97);transform-origin:top center}
  .hg{font-size:36px}
 }
@@ -572,7 +579,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 <header><div class="wrap">
  <div class="brand"><img src="logo.svg?v=31" alt="Cartera No Modelo" width="293" height="26"></div>
  <nav id="nav"><a href="#hoy">Hoy</a><a href="#empresas">Empresas</a><a href="#cruce">Cruce</a><a href="#reparto">Reparto</a></nav>
- <button class="ccb" id="ccb" aria-haspopup="dialog" aria-expanded="false" aria-controls="cc"><span class="d3" id="d3" aria-hidden="true"><i style="--c:var(--A)"></i><i style="--c:var(--E)"></i><i style="--c:var(--P)"></i></span><span class="hr" id="upd"></span><span class="mn"><svg class="m1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg><svg class="m2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></button>
+ <button class="ccb" id="ccb" aria-haspopup="dialog" aria-expanded="false" aria-controls="cc"><span class="rw" aria-hidden="true"><img src="rueda-carga.svg" alt="" width="20" height="20"></span><span class="hr" id="upd"></span><span class="mn"><svg class="m1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg><svg class="m2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg></span></button>
 </div></header>
 <div id="ccs"></div>
 <aside id="cc" role="dialog" aria-modal="true" aria-label="Menú" inert>
@@ -689,7 +696,7 @@ function mercado(j){
 let genT=null;
 let mkt=null;try{mkt=localStorage.getItem(MKT_K);if(mkt)mercado(JSON.parse(mkt))}catch(e){mkt=null}
 // FRIO: la portada aún está oculta (ver abrePortada, más abajo)
-let FRIO=true;document.body.classList.add('frio');// (ya viene puesta en <body> para que no se vea ni un instante)
+let FRIO=true;document.body.classList.add('frio');if(!mkt)document.body.classList.add('nada');// (ya viene puesta en <body> para que no se vea ni un instante)
 let who='G',per=innerWidth<=760?'d':'YTD',flt='all',sk='G',asc=false,all=false,dim='c';
 const nf=(v,dg=1)=>{const t=v.toLocaleString('es-ES',{minimumFractionDigits:dg,maximumFractionDigits:dg});return/^-?\d{4},?/.test(t)?t.replace(/^(-?\d)(\d{3})/,'$1.$2'):t};
 const sg=(v,dg=1)=>{if(v==null)return'—';v=Math.round(v*10**dg)/10**dg;return(v>0?'+':v<0?'−':'')+nf(Math.abs(v),dg)+'%'};
@@ -704,7 +711,8 @@ const pick=(t,w,h,A)=>{const x=WD[t];return x&&Math.min(h,w/x[1],A?Math.sqrt(A/x
 const logo=(o,w,h,A,sq)=>`<span class="lg" style="--lw:${w}px;--lh:${h}px">${AS.L[o.t]?`<img src="${sq?AS.L[o.t]:pick(o.t,w,h,A)}" alt="${o.n}">`:`<b style="color:${o.col}">${o.n[0]}</b>`}</span>`;
 const flag=c=>AS.F[c]?`<img class="fl" src="${AS.F[c]}" alt="${CN[c]}" title="${CN[c]}">`:'';
 const $=q=>document.querySelector(q);
-const H0=decodeURIComponent(location.hash.slice(1)).toUpperCase();
+// al recargar no se vuelve a la empresa abierta: la dirección no guarda el ticker (si viene uno de antes, se quita) y la página empieza arriba
+const H0=decodeURIComponent(location.hash.slice(1)).toUpperCase();try{history.scrollRestoration='manual'}catch(e){}
 const TOP='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13l4-4 3 2 5-7"/><path d="M10 4h4v4"/></svg>';
 const CS={USD:'$',EUR:'€',GBX:'p',CHF:'CHF',JPY:'¥',CAD:'C$',HKD:'HK$'};
 const pv=(o,v=o.p)=>{if(v==null)return'—';let c=CS[o.cur];if(o.cur==='GBX'){v/=100;c='£'}return(v>=1000?nf(v,0):nf(v,2))+' '+c};
@@ -721,7 +729,6 @@ const hace=d=>{if(!d)return'—';const n=new Date(),m=Math.round((n-d)/6e4);if(m
  const y=new Date(n);y.setDate(y.getDate()-1);return mismoDia(d,y)?'ayer':d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','')};
 function hojas(){
  // en la barra: punto lleno = hoja de hoy, hueco = antigua
- [...$('#d3').children].forEach((i,n)=>i.classList.toggle('old',!esHoy(HOJA[PEOPLE[n].k])));
  $('#hj').innerHTML=PEOPLE.map(p=>{const d=HOJA[p.k],h=esHoy(d);return`<div class="${h?'hoy':''}" style="--c:var(--${p.k})"><span class="ft"><img src="${h?p.foto:p.fn}" alt="" draggable="false"></span><b>${p.n}</b><small>${hace(d)}</small></div>`}).join('');
  const u=$('#upd').textContent;$('#ccb').setAttribute('aria-label',`Mercado: ${u}. Hojas: ${PEOPLE.map(p=>p.n+' '+hace(HOJA[p.k])).join(', ')}`)}
 // hora de los datos: en la barra (pequeña) y en el panel (grande)
@@ -903,12 +910,11 @@ document.addEventListener('click',e=>{const x=e.target.closest('[data-x]');if(!x
  const prev=document.querySelector('.t2 .b2.op');if(prev&&prev!==b){prev.classList.remove('op');prev.querySelector('.b2r').setAttribute('aria-expanded','false')}
  if(op2===t){op2=null;b.classList.remove('op');x.setAttribute('aria-expanded','false');return}
  op2=t;const bi=b.querySelector('.b2i');bi.innerHTML=F(by[t]);FI(bi,by[t]);b.offsetWidth;b.classList.add('op');x.setAttribute('aria-expanded','true')});
-// no hay ficha lateral: pulsar una empresa en el mosaico, el cruce o el reparto (o entrar con #TICKER) abre su fila aquí
+// no hay ficha lateral: pulsar una empresa en el mosaico, el cruce o el reparto abre su fila aquí
 function abre5(t){const o=by[t];if(!o)return;if(who!=='G'&&!o.w[who]){who='G';sk='G';asc=false;segs();mapa();reparto()}
  const L=listaE();if(L.indexOf(o)>=12)all=true;op2=t;
  const go=()=>{tabla();const r=document.querySelector(`.b2[data-o="${t}"]`);if(r)r.scrollIntoView({block:'start',behavior:'smooth'})};
- if(innerWidth<=760){document.querySelector('[data-tab=empresas]').click();requestAnimationFrame(go)}else go();
- if(location.hash!=='#'+t)history.replaceState(null,'','#'+t)}
+ if(innerWidth<=760){document.querySelector('[data-tab=empresas]').click();requestAnimationFrame(go)}else go()}
 
 // FICHA · utilidades comunes. Solo datos reales: la serie semanal de la hoja (cierres de cada viernes) + el precio de hoy
 const D1=864e5;
@@ -1219,17 +1225,20 @@ segs();hero();tabla();reparto();
 // refresco con los datos del momento (sin repetir la animación de la cifra grande)
 // pide datos al abrir y otra vez al volver a la app (iOS la restaura sin recargar) si tienen más de 5 min
 // devuelve una promesa: 'nuevo' (llegaron datos distintos y ya están pintados), 'igual' o 'error'
-let tF=0;const carga=()=>{const t0=tF=Date.now();return fetch(MKT).then(r=>r.json()).then(j=>{if(!j||!j.empresas)return'error';const txt=JSON.stringify(j);
+let tF=0,pide=0;const carga0=()=>{const t0=tF=Date.now();return fetch(MKT).then(r=>r.json()).then(j=>{if(!j||!j.empresas)return'error';const txt=JSON.stringify(j);
  try{localStorage.setItem(MKT_K,txt)}catch(e){}if(txt===mkt)return'igual';const nuevo=!mkt;mkt=txt;
  return new Promise(ok=>setTimeout(()=>{mercado(j);if(!FRIO)cifra(nuevo);
   document.querySelectorAll('.ppl .pc:not(.gh)').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
-  estado();mvs();mapa(FRIO?false:1);tabla();reparto();ok('nuevo')},nuevo?0:Math.max(0,1200-(Date.now()-t0))))}).catch(()=>'error')};const primera=carga();
+  estado();mvs();mapa(FRIO?false:1);tabla();reparto();ok('nuevo')},nuevo?0:Math.max(0,1200-(Date.now()-t0))))}).catch(()=>'error')};
+// la rueda gira junto a la hora mientras dura la petición (mínimo 1 s para que se vea una vuelta entera); al acabar se funde sin dejar de girar
+let rwT=0;const carga=()=>{const r=$('#ccb .rw'),t=Date.now();pide++;clearTimeout(rwT);r.classList.remove('sale');r.classList.add('on');$('#ccb').setAttribute('aria-busy','true');
+ return carga0().finally(()=>setTimeout(()=>{if(--pide)return;r.classList.replace('on','sale');$('#ccb').removeAttribute('aria-busy');rwT=setTimeout(()=>r.classList.remove('sale'),500)},Math.max(0,1000-(Date.now()-t))))};const primera=carga();
 // PRIMERA CARGA SIN SALTOS: casillas de personas y mosaico se pintan ocultos (así se piden ya las fotos y los logos)
 // y se enseñan de una vez cuando hay datos (en la primera visita, los del script; si no, los guardados), letra y todas las imágenes listas.
 // Entonces el mosaico entra con su ola. Si algo tarda demasiado (9 s datos, 3 s imágenes), se enseña igual.
 {const tope=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
  const abrePortada=()=>{if(!FRIO)return;FRIO=false;const box=$('#tm');box.getAnimations({subtree:true}).forEach(a=>a.cancel());
-  for(const t in tiles){tiles[t].remove();delete tiles[t]}document.body.classList.remove('frio');mapa(1);cifra(1)};
+  for(const t in tiles){tiles[t].remove();delete tiles[t]}document.body.classList.remove('frio','nada');mapa(1);cifra(1)};
  tope(Promise.all([mkt?0:primera,document.fonts?document.fonts.ready:0]),9000)
   .then(()=>{const tm=$('#tm');tmW=tm.clientWidth;tmH=tm.clientHeight;mapa(false);// el mosaico ya pintado (oculto) con su tamaño de verdad
    return tope(Promise.all([...document.querySelectorAll('#ppl img,#tm img')].map(i=>i.decode().catch(()=>{}))),3000)})
@@ -1279,7 +1288,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 let rw=0,tmW=0,tmH=0;const ro=new ResizeObserver(()=>{const tm=$('#tm'),w0=tm.clientWidth,h0=tm.clientHeight;if(Math.abs(w0-tmW)>2||Math.abs(h0-tmH)>2){const ya=tmW>0;tmW=w0;tmH=h0;mapa(ya||FRIO?false:undefined)}cruce();const w=innerWidth;if(w!==rw){rw=w;tabla();reparto();indAll()}});
 try{document.fonts.ready.then(indAll)}catch(e){}ro.observe($('#tm'));ro.observe($('#vn'));
-if(by[H0]){document.body.classList.add('ptr');ficha(H0)}
+if(by[H0])history.replaceState(null,'',location.pathname+location.search)
 }
 </script>
 </body>
