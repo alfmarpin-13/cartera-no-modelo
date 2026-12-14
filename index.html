@@ -8,6 +8,19 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Cartera No Modelo</title>
+<!-- v0.82: que no salga en buscadores (la tarjeta al compartir sigue funcionando) -->
+<meta name="robots" content="noindex, nofollow">
+<!-- v0.82: tarjeta al compartir el enlace (WhatsApp, Mensajes…), la del manual de identidad -->
+<meta name="description" content="Las carteras de Alfonso, Ernesto y Pablo, al día.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cartera No Modelo">
+<meta property="og:description" content="Las carteras de Alfonso, Ernesto y Pablo, al día.">
+<meta property="og:url" content="https://alfmarpin-13.github.io/cartera-no-modelo/">
+<meta property="og:image" content="https://alfmarpin-13.github.io/cartera-no-modelo/tarjeta-compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cartera No Modelo">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg?v=31" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=31">
 <link rel="manifest" href="manifest.webmanifest">
@@ -231,7 +244,7 @@ h2{text-wrap:balance}
 .tr .sp{display:block;max-width:100%;height:28px;overflow:visible}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
 /* PORTADA (v0.28): arriba, una barra blanca con cuatro casillas (los tres y cada uno); la elegida se ensancha y enseña la cifra grande. Debajo, un solo mosaico al ancho de la web */
-@media(min-width:761px){main{padding-top:0}#hoy{padding:124px 0 69px}}
+@media(min-width:761px){main{padding-top:0}#hoy{padding:124px 0 72px}}/* v0.82: 72 px al final de todas las secciones */
 .top{margin-bottom:20px}
 /* v0.74: el selector de Hoy siempre por encima del mosaico (mientras viaja, las casillas no le quitan el toque) */
 #hoy .top{position:relative;z-index:2}
@@ -279,7 +292,7 @@ body.frio #ppl,body.frio #tm,body.frio.nada #upd{opacity:0;pointer-events:none}
 .tl{position:absolute;left:0;top:0;z-index:1;border-radius:8px;-webkit-tap-highlight-color:transparent}
 .tl[hidden]{display:none}.tl.out{z-index:0;pointer-events:none}
 .tl .bg{position:absolute;inset:0;border-radius:8px;transform-origin:0 0;transition:background-color .6s}
-.tl .ct{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:0 4px}
+.tl .ct{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 4px}
 .tl:hover .bg{filter:brightness(.97)}
 .tl .w{font:500 13px/1 Inter,system-ui,sans-serif}
 .tl.u img{filter:url(#fu)}.tl.d img{filter:url(#fd)}.tl.z img{filter:url(#fz)}.tl.x img{filter:url(#fw)}
@@ -306,7 +319,7 @@ body.frio #ppl,body.frio #tm,body.frio.nada #upd{opacity:0;pointer-events:none}
  .mini .pc .av{width:30px;height:30px}.mini .pc .tres .av{width:21px;height:21px}
  #empresas .head{margin-bottom:10px}#reparto .head{margin-bottom:26px}}
 /* BARRA v0.39 · a la derecha tres puntos + hora + botón de menú (círculo negro con dos rayas); abre un menú emergente que cae bajo el botón */
-.ccb{justify-self:end;display:flex;align-items:center;gap:4px;height:40px;padding:0 3px 0 14px;margin-right:-10px;border-radius:99px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
+.ccb{justify-self:end;display:flex;align-items:center;gap:4px;height:40px;padding:0 3px 0 14px;margin-right:-12.5px;border-radius:99px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
 @media(hover:hover){.ccb:hover{background:rgba(14,15,18,.05)}}
 .ccb .hr{font:600 13px/1 var(--d);letter-spacing:-.01em;color:var(--ink)}
 .ccb .hr.off{color:var(--mute)}
@@ -370,7 +383,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 @media(max-width:760px){
  header .wrap{justify-content:space-between}
  header .wrap{gap:10px}
- .ccb{flex:none;height:38px;margin-right:-10px;padding:0 3px 0 10px;gap:2px}.ccb .rw{left:-16px;width:18px;height:18px;margin-top:-9px}
+ .ccb{flex:none;height:38px;margin-right:-13px;padding:0 3px 0 10px;gap:2px}.ccb .rw{left:-16px;width:18px;height:18px;margin-top:-9px}
  .ccb .hr{font-size:14px}
  #cc{left:10px;right:10px;width:auto;top:var(--cct,52px);max-height:calc(100svh - var(--cct,52px) - 12px);border-radius:22px;padding:10px;gap:8px;transform:translateY(-10px) scale(.97);transform-origin:top center}
  .hg{font-size:36px}
@@ -384,7 +397,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 /* PROPUESTA 5 · Tabla de la 1 con las tres barras sumadas en una columna; la fila se abre debajo como en la 2 */
 .t2 .b2h,.t2 .b2r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 60px 86px repeat(4,66px) 78px;align-items:center;column-gap:16px;width:100%;text-align:left}
 .t2 .b2h{height:36px;margin-bottom:4px}
-.t2 .b2h button{font-size:12.5px;font-weight:600;color:var(--mute);height:36px;display:flex;align-items:center;gap:3px;white-space:nowrap}
+.t2 .b2h button{font-size:12.5px;font-weight:600;color:#4A4D55;height:36px;display:flex;align-items:center;gap:3px;white-space:nowrap}
 .t2 .b2h button:hover,.t2 .b2h button.on{color:var(--ink)}
 .t2 .b2h button.on::after{content:'↓';font-size:11px}.t2 .b2h button.on.asc::after{content:'↑'}
 .t2 .b2h .r button{margin-left:auto}.t2 .b2h .r button.on::after{content:none}.t2 .b2h .r button.on::before{content:'↓';font-size:11px}.t2 .b2h .r button.on.asc::before{content:'↑'}
@@ -455,7 +468,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 .t2 .co .n{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;line-height:1.1;white-space:nowrap}
 .t2 .co .n span{overflow:hidden;text-overflow:ellipsis}
 .t2 .co .n .gm{display:none;font:700 14px/1 var(--d);letter-spacing:-.02em;overflow:visible}
-.t2 .co .x{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1;color:var(--mute);white-space:nowrap;overflow:hidden}
+.t2 .co .x{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1;color:#4A4D55;white-space:nowrap;overflow:hidden}
 .t2 .co .x .fl{width:14px;height:14px}.t2 .co .x span{overflow:hidden;text-overflow:ellipsis}
 .t2 .pv{font-size:14px;font-weight:500;white-space:nowrap;text-align:right}
 .t2 .dd{font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;display:flex;justify-content:flex-end;align-items:center;gap:5px}
@@ -518,7 +531,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 .vjC .kd1{background:color-mix(in oklab,#D9786D 30%,#111215)}.vjC .kd2{background:color-mix(in oklab,#D9786D 52%,#111215)}.vjC .kd3{background:color-mix(in oklab,#D9786D 76%,#111215)}.vjC .kd4{background:#F0938A}
 .vjC i.mx::after,.vjC i.mn::after{content:'';position:absolute;left:50%;bottom:-11px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff}
 .vjC .tip{background:#fff;color:var(--ink)}
-.vjD .sdM span{color:#6C7079}
+.vjD .sdM span{color:#8E929B}
 .vjS{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:8px 0}
 .vjS div{display:flex;flex-direction:column;gap:6px}
 .vjS b{font:700 34px/1 var(--d);letter-spacing:-.05em}.vjS b small{font-size:.55em;color:#A5A7AD;letter-spacing:-.02em}
@@ -541,7 +554,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 /* REPARTO: Países en un mapa con lupa + Industrias en cristal */
 /* REPARTO desde cero: comunes */
 #reparto{--rc:var(--ink)}
-.rbk{margin-top:64px}.head+.rbk{margin-top:40px}
+.rbk{margin-top:64px}.head+.rbk{margin-top:28px}/* v0.82: del título al contenido, 28 px como en Empresas y Cruce */
 .rh{font:800 22px/1 var(--d);letter-spacing:-.03em;margin:0 0 24px}
 .det{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start;min-height:96px}
 #md.det{min-height:126px}
@@ -616,7 +629,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 .t2 .b2g,.t2 .b2n .gm,.t2 .co .n .gm,#ppl .sl .big{font-variant-numeric:tabular-nums}
 
 /* Reparto en un solo bloque: sin «Países» (el mapa ya lo dice) e Industrias sin franja de color, solo con su caja */
-#reparto .rb2,#reparto .rb2[data-v=a]{background:none;margin-top:0;padding:72px 0 96px}
+#reparto .rb2,#reparto .rb2[data-v=a]{background:none;margin-top:0;padding:72px 0 72px}
 @media(max-width:760px){#reparto .rb2,#reparto .rb2[data-v=a]{margin-top:0;padding:56px 0 calc(109px + env(safe-area-inset-bottom))}}
 
 /* v0.80: las empresas del país elegido, en una caja blanca sobre el mapa (en el océano, abajo a la izquierda), con sus logos pequeños (el símbolo) y su peso.
@@ -830,15 +843,17 @@ let cifraFx=null;function cifra(anim){const gd=aggD(who),bigs=[...document.query
 // cuatro casillas: los tres y cada uno (el mismo selector en Hoy, Empresas y Reparto); la elegida (aria-pressed) se ensancha y lleva la cifra grande
 const fotoP=p=>`<span class="av">${p.fn||p.foto?`<img src="${p.fn||p.foto}" alt="" draggable="false">`:p.n[0]}</span>`;
 function hero(){
- const casilla=(k,n,ft)=>{const d=aggD(k);return`<button class="pc" data-who="${k}" aria-pressed="${k===who}" style="--c:var(--${k})">${ft}<span class="t"><b>${n}</b><em class="v ${cl(d)}">${sg(d,2)}</em></span><span class="big ${cl(d)}">${sg(d,2)}</span></button>`};
+ const casilla=(k,n,ft)=>{const d=aggD(k);return`<button class="pc" data-who="${k}" aria-label="${n}" aria-pressed="${k===who}" style="--c:var(--${k})">${ft}<span class="t"><b>${n}</b><em class="v ${cl(d)}">${sg(d,2)}</em></span><span class="big ${cl(d)}">${sg(d,2)}</span></button>`};
  const h=casilla('G','Los tres',`<span class="tres">${PEOPLE.map(fotoP).join('')}</span>`)+PEOPLE.map(p=>casilla(p.k,p.n,fotoP(p))).join('');document.querySelectorAll('[data-ppl]').forEach(el=>el.innerHTML=h+(el.id==='ppl'?'<span class="sl" aria-hidden="true"><b class="big"></b></span>':''));
  slPon();slMira();
  cifra();
  estado();
  mvs()}
+// v0.82: cada logo guarda una sola orden de «al cargar» (antes se sumaba una por cada cambio de persona)
+// v0.82: en el mosaico la caja del logo mide lo que la imagen, así el hueco logo–cifra es siempre 8 px y el conjunto queda centrado
 // tamaño óptico: misma superficie para todos los logos (los alargados salen más bajos), con tope de alto y ancho
 const INK={};function ink(im){const k=im.src;if(INK[k])return INK[k];try{const r=im.naturalWidth/im.naturalHeight,w=64,h=Math.max(1,Math.round(64/r)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let s=0;for(let i=3;i<d.length;i+=4)s+=d[i];return INK[k]=Math.max(.05,s/(255*w*h))}catch(e){return .38}}
-function optico(root,A,hm,wm){root.querySelectorAll('.lg img').forEach(im=>{const f=()=>{const r=im.naturalWidth/im.naturalHeight;if(!r)return;const a=A*Math.min(1.5,Math.max(.7,Math.pow(.38/ink(im),.75))),hx=r<2?hm*1.25:hm;let h=Math.min(hx,Math.sqrt(a/r)),w=Math.min(wm,h*r);h=w/r;const t=im.closest('[data-t]')?.dataset.t;if(h<14&&/-ancho/.test(im.src)&&t&&AS.L[t]&&!im.dataset.keep){im.src=AS.L[t];return}im.style.width=w+'px';im.style.height=h+'px';im.style.maxWidth='none';im.style.maxHeight='none'};im.addEventListener('load',f);if(im.complete)f()})}
+function optico(root,A,hm,wm){root.querySelectorAll('.lg img').forEach(im=>{const f=()=>{const r=im.naturalWidth/im.naturalHeight;if(!r)return;const a=A*Math.min(1.5,Math.max(.7,Math.pow(.38/ink(im),.75))),hx=r<2?hm*1.25:hm;let h=Math.min(hx,Math.sqrt(a/r)),w=Math.min(wm,h*r);h=w/r;const t=im.closest('[data-t]')?.dataset.t;if(h<14&&/-ancho/.test(im.src)&&t&&AS.L[t]&&!im.dataset.keep){im.src=AS.L[t];return}im.style.width=w+'px';im.style.height=h+'px';im.style.maxWidth='none';im.style.maxHeight='none';const lg=im.parentElement;if(lg.closest('.tl'))lg.style.height=h+'px'};if(im._of)im.removeEventListener('load',im._of);im._of=f;im.addEventListener('load',f);if(im.complete)f()})}
 // (Suben y Bajan ya no están en la portada)
 function mvs(){}
 function ind(){}
@@ -1344,7 +1359,8 @@ function spy(){spyQ=0;if(navLock)return;const de=document.documentElement,y=inne
 // al saltar con el menú, lo que aún no había aparecido se pone ya en su sitio, sin fundido: así nada se anima ni se repinta mientras la página baja
 function yaEsta(){const ls=[];document.querySelectorAll('.rv:not(.in)').forEach(el=>{io.unobserve(el);ls.push(el);if(el.id==='vn')ls.push(...el.querySelectorAll('.vc'))});
  if(!ls.length)return;ls.forEach(e=>{e.style.transition='none';e.classList.add('in')});requestAnimationFrame(()=>requestAnimationFrame(()=>ls.forEach(e=>e.style.transition='')))}
-links.forEach(a=>a.addEventListener('click',()=>{yaEsta();navLock=1;marca(a.getAttribute('href').slice(1),1);clearTimeout(navT);navT=setTimeout(()=>{navLock=0},1500)}));
+// v0.82: el menú ya no apunta cada apartado en el historial: «Atrás» sale de la web a la primera
+links.forEach(a=>a.addEventListener('click',e=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(t){e.preventDefault();t.scrollIntoView()}yaEsta();navLock=1;marca(a.getAttribute('href').slice(1),1);clearTimeout(navT);navT=setTimeout(()=>{navLock=0},1500)}));
 addEventListener('scroll',()=>{if(navLock){clearTimeout(navT);navT=setTimeout(()=>{navLock=0;spy()},140)}},{passive:true});
 addEventListener('resize',()=>{const a=links.find(a=>a.classList.contains('on'));if(a)marca(a.getAttribute('href').slice(1),0)});
 try{document.fonts.ready.then(()=>{const a=links.find(a=>a.classList.contains('on'));if(a)marca(a.getAttribute('href').slice(1),0)})}catch(e){}
@@ -1358,7 +1374,7 @@ let tF=0,pide=0;const carga0=()=>{const t0=tF=Date.now(),ac=new AbortController(
  try{localStorage.setItem(MKT_K,txt)}catch(e){}if(txt===mkt)return'igual';const nuevo=!mkt;mkt=txt;
  return new Promise(ok=>setTimeout(()=>{mercado(j);if(!FRIO)cifra();
   document.querySelectorAll('.ppl .pc').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
-  estado();mvs();mapa(FRIO?false:1);tabla();reparto();ok('nuevo')},nuevo?0:Math.max(0,1200-(Date.now()-t0))))}).catch(()=>'error').finally(()=>clearTimeout(corta))};
+  estado();mvs();mapa(FRIO?false:1);tabla();reparto();cruce();ok('nuevo')},nuevo?0:Math.max(0,1200-(Date.now()-t0))))}).catch(()=>'error').finally(()=>clearTimeout(corta))};
 // la rueda gira junto a la hora mientras dura la petición (mínimo 1 s para que se vea una vuelta entera); al acabar se funde sin dejar de girar
 let rwT=0;const carga=()=>{const r=$('#ccb .rw'),t=Date.now();pide++;clearTimeout(rwT);r.classList.remove('sale');r.classList.add('on');$('#ccb').setAttribute('aria-busy','true');
  return carga0().finally(()=>setTimeout(()=>{if(--pide)return;r.classList.replace('on','sale');$('#ccb').removeAttribute('aria-busy');rwT=setTimeout(()=>r.classList.remove('sale'),500)},Math.max(0,1000-(Date.now()-t))))};const primera=carga();
@@ -1390,7 +1406,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
  // Esc cierra el panel (antes que la ficha); Tab no se sale del panel
  addEventListener('keydown',e=>{if(!B.classList.contains('cco'))return;
   if(e.key==='Escape'){e.stopPropagation();cierraCC();return}
-  if(e.key==='Tab'){const f=[...cc.querySelectorAll('button')].filter(b=>b.offsetParent),a=f[0],z=f[f.length-1];
+  if(e.key==='Tab'){const f=[...cc.querySelectorAll('button,a[href]')].filter(b=>b.offsetParent),a=f[0],z=f[f.length-1];
    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}},true);
  // Actualizar: girando con progreso (mín. 1,2 s) → «Actualizado» con check; si no hay respuesta, «Sin conexión»
  ub.addEventListener('click',()=>{if(ub.dataset.st==='act')return;clearTimeout(okT);ub.dataset.st='';void ub.offsetWidth;
