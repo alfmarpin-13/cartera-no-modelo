@@ -2,6 +2,17 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.82**: otra tanda de la revisión completa (números de la revisión).
+  - **24** Mosaico de Hoy: el hueco entre el logo y la cifra es siempre de 8 px y el conjunto queda centrado en la casilla (antes iba de 4 a 20 px y quedaba hasta 7 px bajo el centro). La caja del logo mide ahora lo que la imagen.
+  - **35** Al pegar el enlace en WhatsApp o Mensajes sale la tarjeta de la marca del manual (1200×630, `tarjeta-compartir.jpg`) con «Cartera No Modelo» y «Las carteras de Alfonso, Ernesto y Pablo, al día.».
+  - **41** Cada logo guarda una sola orden de «al cargar»; antes se sumaba una más por cada cambio de persona (61 tras 60 cambios). No se ve.
+  - **42** Accesibilidad: las caras del selector tienen nombre para los lectores de pantalla; la cabecera de Empresas y la industria de cada fila van en un gris más oscuro (#4A4D55, se leen mejor); los meses de la ficha oscura, un gris más claro; con el teclado, Tab dentro del menú llega también a «Manual de identidad y logos».
+  - **45** En PC, el menú de arriba ya no apunta cada apartado en el historial: «Atrás» sale de la web a la primera, en vez de cambiar la dirección sin mover la página.
+  - **46** Cruce se vuelve a pintar al llegar los datos: en la primera visita los logos ya no llevan el ticker («ASTS») como nombre.
+  - **48** Las dos rayas del botón del menú acaban justo en el borde del contenido (antes 2,5 px antes).
+  - **52** En PC, 72 px al final de todas las secciones (Hoy tenía 69 e Industrias 96) y 28 px del título al contenido también en Reparto (tenía 40).
+  - **60** Limpieza: fuera 119 reglas de estilo y 2 funciones que ya no usaba nada (restos de la tabla y la lista anteriores). Comprobado con capturas píxel a píxel en PC e iPhone (Hoy, Empresas con ficha, Cruce, Reparto con país, menú): iguales.
+  - **64** La web y el manual no salen en buscadores (`noindex`). La tarjeta al compartir sigue funcionando.
 - **v0.81**: más arreglos de la revisión completa (números de la revisión).
   - **39** Un enlace con un «%» mal escrito (por ejemplo `…/#%`) ya no deja la web en blanco: si el final del enlace no se puede leer, se ignora.
   - **40** El mapa de Reparto (`mundo.js`, 237 KB) se carga después de la portada, no antes: Hoy ya no lo espera. El mapa se pinta en cuanto llega.
