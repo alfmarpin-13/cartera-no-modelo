@@ -2,6 +2,7 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.92**: los pesos de Ernesto son los de verdad, leídos de su hoja con su propio script (solo «Ticker» y «Peso»). En «Hojas» del menú, Ernesto deja de salir «Sin hoja». Pablo sigue con pesos iguales.
 - **v0.91**: la rueda de colores que gira mientras se actualiza va dentro del botón de la hora. Antes se salía por la izquierda de la píldora gris (se veía al pasar el ratón en PC). Ahora, mientras carga, el botón se alarga hacia la izquierda lo justo para meterla y al acabar vuelve a su ancho. La hora y las rayas no se mueven.
 - **v0.90**: «Hojas» del menú dice si la hoja de cada uno está al día.
   - Al día (leída como mucho 10 min antes que lo más reciente, sea el mercado u otra hoja): sin hora, foto en color con su aro.
