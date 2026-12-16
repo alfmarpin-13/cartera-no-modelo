@@ -282,12 +282,14 @@ body.frio #ppl,body.frio #tm,body.frio.nada #upd{opacity:0;pointer-events:none}
 .ccb .hr.off{color:var(--mute)}
 /* mientras la web pide datos (al abrir, al volver o con Actualizar) la rueda del logo gira a la izquierda de la hora.
    rueda-carga.svg es el símbolo con la caja cuadrada centrada en el eje de la rueda, para que gire sobre sí misma.
-   Va en posición absoluta (no mueve la hora); entra y sale fundiéndose y creciendo, sin dejar de girar mientras se va */
+   Entra y sale fundiéndose y creciendo, sin dejar de girar mientras se va.
+   v0.91: la rueda va DENTRO del botón. Mientras carga, el botón se alarga hacia la izquierda lo justo para meterla
+   (está pegado a la derecha, así que la hora y las rayas no se mueven) y al acabar vuelve a su ancho */
 .ccb{position:relative}
-.ccb .rw{position:absolute;left:-12px;top:50%;width:20px;height:20px;margin-top:-10px;opacity:0;transform:scale(.5);pointer-events:none;
- transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.2,1)}
-.ccb .rw img{display:block;width:100%;height:100%;animation:gira 1.4s linear infinite;animation-play-state:paused}
-.ccb .rw.on{opacity:1;transform:none}
+.ccb .rw{position:relative;flex:none;width:0;height:20px;margin-right:-4px;opacity:0;transform:scale(.5);pointer-events:none;
+ transition:opacity .35s ease,transform .45s cubic-bezier(.2,.9,.2,1),width .45s cubic-bezier(.2,.9,.2,1),margin .45s cubic-bezier(.2,.9,.2,1)}
+.ccb .rw img{position:absolute;left:50%;top:0;display:block;width:20px;height:20px;margin-left:-10px;animation:gira 1.4s linear infinite;animation-play-state:paused}
+.ccb .rw.on{width:20px;margin-right:6px;opacity:1;transform:none}
 .ccb .rw.on img,.ccb .rw.sale img{animation-play-state:running}
 @media(prefers-reduced-motion:reduce){.ccb .rw img{animation:none}}
 .ccb .mn{flex:none;width:32px;height:32px;border-radius:50%;color:var(--ink);display:grid;place-items:center}
@@ -340,7 +342,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 @media(max-width:760px){
  header .wrap{justify-content:space-between}
  header .wrap{gap:10px}
- .ccb{flex:none;height:38px;margin-right:-13px;padding:0 3px 0 10px;gap:2px}.ccb .rw{left:-16px;width:18px;height:18px;margin-top:-9px}
+ .ccb{flex:none;height:38px;margin-right:-13px;padding:0 3px 0 10px;gap:2px}.ccb .rw{height:18px;margin-right:-2px}.ccb .rw img{width:18px;height:18px;margin-left:-9px}.ccb .rw.on{width:18px;margin-right:6px}
  .ccb .hr{font-size:14px}
  #cc{left:10px;right:10px;width:auto;top:var(--cct,52px);max-height:calc(100svh - var(--cct,52px) - 12px);border-radius:22px;padding:10px;gap:8px;transform:translateY(-10px) scale(.97);transform-origin:top center}
  .hg{font-size:40px}
@@ -684,7 +686,7 @@ html[data-tema=noche]{background:#0E0F12;color-scheme:dark;--bg:#0E0F12;--alt:#1
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
-<p class="cv" id="ver">Versión 0.90 · 16 dic 2026</p>
+<p class="cv" id="ver">Versión 0.91 · 16 dic 2026</p>
 </aside>
 
 <main>
