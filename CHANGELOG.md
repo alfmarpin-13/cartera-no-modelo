@@ -2,6 +2,11 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.85**: los pesos de Alfonso son los de verdad, leídos de su hoja «Inversiones».
+  - Un script aparte (proyecto suelto, no el que ya tiene la hoja) lee solo las columnas «Ticker» y «Peso» de la pestaña «Cartera». Nunca euros ni número de acciones.
+  - La web lo pide a la vez que el mercado, al abrir, al volver a la app y con «Actualizar». Guarda la última lectura buena en el dispositivo y abre con ella.
+  - Si Alfonso añade una empresa a la hoja, entra sola en la web (nombre y datos de la hoja auxiliar; si no hay logo, su inicial). Si la quita, sale.
+  - Ernesto y Pablo siguen con pesos de prueba hasta que se conecten sus hojas (el mismo script, cambiando persona e id de la hoja).
 - **v0.84**: manual de identidad al día con la web (58 de la revisión). Versión 1.1 del manual.
   - Letra: la escala es la de la web (Unbounded 56 · 28 · 22 · 16 e Inter 16 · 15 · 13; solo 11–16, 22, 28, 40 y 56 px) y las esquinas (4 · 8 · 12 · 16 · 22 px, píldora y círculo). Fuera el «Título de sección 44 px», el «Título de ficha» y el «Actualizado hace 2 minutos».
   - Color: fuera el «Crudo (fondo alterno)»: el fondo alterno es el degradado. Entra el hueso `#F1F0EB` («Los tres», Día|Noche) y el oscuro pasa a `#111215`, el de la Pantalla.
