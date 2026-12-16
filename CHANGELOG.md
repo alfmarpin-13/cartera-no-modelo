@@ -2,7 +2,7 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
-- **v0.85**: los pesos de Alfonso son los de verdad, leídos de su hoja «Inversiones».
+- **v0.86**: los pesos de Alfonso son los de verdad, leídos de su hoja «Inversiones».
   - Un script aparte (proyecto suelto, no el que ya tiene la hoja) lee solo las columnas «Ticker» y «Peso» de la pestaña «Cartera». Nunca euros ni número de acciones.
   - La web lo pide a la vez que el mercado, al abrir, al volver a la app y con «Actualizar». Guarda la última lectura buena en el dispositivo y abre con ella.
   - Si Alfonso añade una empresa a la hoja, entra sola en la web (nombre y datos de la hoja auxiliar; si no hay logo, su inicial). Si la quita, sale.
