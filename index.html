@@ -684,7 +684,7 @@ html[data-tema=noche]{background:#0E0F12;color-scheme:dark;--bg:#0E0F12;--alt:#1
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
-<p class="cv" id="ver">Versión 0.86 · 16 dic 2026</p>
+<p class="cv" id="ver">Versión 0.87 · 16 dic 2026</p>
 </aside>
 
 <main>
@@ -758,9 +758,9 @@ const H={
 A:'BN BBVA VID VIS RMS OR MC 7974 ASML DGE LSEG NESN MELI GOOGL AMZN ASTS KO META SPGI TXN UBER',
 E:'BAM BN VID RMS OR MC 7974 ASML BATS DGE NESN ADBE GOOGL AMZN ASTS DHR JNJ MCD META MSFT MSCI SPGI TXN UBER UNP V ZTS',
 P:'BAM BN CNR CP 0144 0001 ANA IBE RMS OR MC BATS DGE MMM GOOGL AMZN ASTS BMY FICO IIPR JNJ META MSCI SPGI UBER UNH ZTS'};
-let s=20261211;const rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const by=Object.fromEntries(C.map(o=>[o.t,o]));
-for(const p of PEOPLE){const ts=H[p.k].split(' ');const raw=ts.map(()=>-Math.log(1-rnd())+.25);const sum=raw.reduce((a,b)=>a+b,0);ts.forEach((t,i)=>by[t].w[p.k]=raw[i]/sum*100)}
+// v0.87: pesos de prueba IGUALES en todas las empresas de cada uno (que se vea que no son los de verdad) hasta que llegue su hoja
+for(const p of PEOPLE){const ts=H[p.k].split(' ');ts.forEach(t=>by[t].w[p.k]=100/ts.length)}
 // Sin datos de mercado hasta que lleguen de la hoja: nunca cifras inventadas («—» = sin dato)
 // v0.85: CT = todas las empresas conocidas; C = solo las que tiene alguien (se rehace al llegar los pesos de una hoja)
 const CT=C.slice();
@@ -799,7 +799,7 @@ function mercado(j){
 let genT=null;
 // v0.85: PESOS REALES. Cada hoja personal tiene su propio Apps Script (solo lee las columnas «Ticker» y «Peso»; nunca euros ni acciones)
 // y devuelve {posiciones:[{ticker:'BME:BBVA',peso:1.97},…]} con los pesos en % (suman 100). De momento solo la de Alfonso:
-// Ernesto y Pablo siguen con pesos de prueba hasta que se conecten sus hojas. Como el mercado, se guarda la última lectura buena
+// Ernesto y Pablo siguen con pesos de prueba (iguales en todas sus empresas) hasta que se conecten sus hojas. Como el mercado, se guarda la última lectura buena
 // en el navegador (se pinta con ella al abrir) y se refresca. Si en este dispositivo nunca ha llegado, se quedan los de prueba.
 const PES={A:'https://script.google.com/macros/s/AKfycbyHbU3w0ri3-KNUXFIW99Egt6b-WrQxcpFNgAwvGFIogQ34KemEhCZnVZQfiYkqhknCOQ/exec'},PK=Object.keys(PES),PES_K='nm-pesos-',PS={};
 const INV=Object.fromEntries(Object.entries(ALIAS).map(([a,b])=>[b,a]));// VIE:NTO (la hoja) → TYO:7974 (la web)
