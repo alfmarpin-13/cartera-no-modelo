@@ -2,6 +2,7 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.88**: en el mosaico ya no queda ninguna casilla estrecha (Viscofan, con 0,35 %, salía como una raya de 19 px al final). Si una casilla tendría un lado de menos de 64 px en PC (44 en el iPhone) o sería muy alargada, las empresas más pequeñas se agrandan lo justo y las demás se encogen un poco. El peso real se sigue viendo al pasar el ratón.
 - **v0.87**: Ernesto y Pablo, mientras no lleguen sus hojas, con el mismo peso en todas sus empresas (27 empresas = 3,7 % cada una), en vez de pesos al azar: así se ve que no son los de verdad. Alfonso, si en un dispositivo aún no ha llegado su hoja, igual (21 = 4,8 %).
 - **v0.86**: los pesos de Alfonso son los de verdad, leídos de su hoja «Inversiones».
   - Un script aparte (proyecto suelto, no el que ya tiene la hoja) lee solo las columnas «Ticker» y «Peso» de la pestaña «Cartera». Nunca euros ni número de acciones.
