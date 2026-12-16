@@ -2,6 +2,13 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.84**: modo noche.
+  - Menú → Aspecto → Noche pone toda la web en oscuro (se recuerda en cada dispositivo; Día sigue siendo lo normal). Mismos colores de marca y misma disposición: fondos casi negros, texto claro, y las tres manchas de color de Hoy, Cruce y el menú sobre negro.
+  - Mosaico: casillas en verde y rojo oscuros, con el logo y la cifra en un tono claro de su casilla (igual que de día, pero al revés). Empresas, la ficha y las semanas usan los mismos tonos oscuros.
+  - Logos: los que tienen partes negras o muy oscuras (LVMH, Uber, Apple, Nike, Hermès, ASML, Visa, BBVA…) salen en su versión clara (`logos/noche/`, 161 archivos, generados a partir de los de siempre: el negro pasa a casi blanco y los azules o verdes muy oscuros se aclaran sin cambiar de tono). Los colores vivos de marca no se tocan.
+  - Barra: el logo de la web en su versión negativa del manual (`logo-noche.svg`); la barra del iPhone y la del navegador también en oscuro.
+  - En oscuro, el verde y el rojo de las cifras son algo más claros (#2DBE78 y #F2544A) para que se lean sobre negro.
+  - De día no cambia nada (comprobado con capturas píxel a píxel en PC e iPhone).
 - **v0.83**: escala de letra corta e Industrias sin logos contra el borde.
   - **53** (revisión) Una sola escala: la letra pasa de 25 tamaños a 10 (11, 12, 13, 14, 15, 16, 22, 28, 40 y 56 px) y las esquinas de 17 radios a 7 (4, 8, 12, 16, 22, píldora y círculo). Lo que más se nota: la cifra del selector de Hoy en PC sube de 46 a 56 px, igual que la de Cruce y la del país en Reparto; en la ficha de Empresas, 28 px la cifra de semanas (antes 34) y 22 px el peso de cada uno (antes 26); la hora del menú en iPhone, 40 px como en PC (antes 36). En iPhone la cifra grande es 40 px en todas partes.
   - Industrias: ningún logo toca el borde de su casilla (Visa en «Servicios de pago» se salía por abajo). Primero bajan de tamaño; si en una casilla baja no caben debajo del nombre, van pequeños a la derecha de la cifra. Comprobado a 800, 1024, 1280, 1440 y 1920 px y en iPhone de 375, 402 y 440 px, con «Los tres» y cada persona. El nombre tampoco se sale por abajo.
