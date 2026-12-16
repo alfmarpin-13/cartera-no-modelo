@@ -2,6 +2,10 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.83**: escala de letra corta, Industrias sin logos contra el borde y datos de mercado más ligeros.
+  - **53** (revisión) Una sola escala: la letra pasa de 25 tamaños a 10 (11, 12, 13, 14, 15, 16, 22, 28, 40 y 56 px) y las esquinas de 17 radios a 7 (4, 8, 12, 16, 22, píldora y círculo). Lo que más se nota: la cifra del selector de Hoy en PC sube de 46 a 56 px, igual que la de Cruce y la del país en Reparto; en la ficha de Empresas, 28 px la cifra de semanas (antes 34) y 22 px el peso de cada uno (antes 26); la hora del menú en iPhone, 40 px como en PC (antes 36). En iPhone la cifra grande es 40 px en todas partes.
+  - Industrias: ningún logo toca el borde de su casilla (Visa en «Servicios de pago» se salía por abajo). Primero bajan de tamaño; si en una casilla baja no caben debajo del nombre, van pequeños a la derecha de la cifra. Comprobado a 800, 1024, 1280, 1440 y 1920 px y en iPhone de 375, 402 y 440 px, con «Los tres» y cada persona. El nombre tampoco se sale por abajo.
+  - **63** (revisión) La web pide al script solo las 43 empresas de las carteras (`?t=…`) en vez de las 137 de «Preselección». Hasta que se vuelva a publicar el script, este no hace caso y sigue mandando todas: la web funciona igual.
 - **v0.82**: otra tanda de la revisión completa (números de la revisión).
   - **24** Mosaico de Hoy: el hueco entre el logo y la cifra es siempre de 8 px y el conjunto queda centrado en la casilla (antes iba de 4 a 20 px y quedaba hasta 7 px bajo el centro). La caja del logo mide ahora lo que la imagen.
   - **35** Al pegar el enlace en WhatsApp o Mensajes sale la tarjeta de la marca del manual (1200×630, `tarjeta-compartir.jpg`) con «Cartera No Modelo» y «Las carteras de Alfonso, Ernesto y Pablo, al día.».
