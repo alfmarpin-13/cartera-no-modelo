@@ -2,6 +2,11 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.90**: «Hojas» del menú dice si la hoja de cada uno está al día.
+  - Al día (leída como mucho 10 min antes que lo más reciente, sea el mercado u otra hoja): sin hora, foto en color con su aro.
+  - Con desfase: la hora de su última lectura en rojo («10:18», «ayer 11:18») y la foto en blanco y negro. «Sin datos» en rojo si en ese dispositivo nunca se ha leído.
+  - Sin hoja conectada (Ernesto y Pablo, de momento): «Sin hoja». Fuera los guiones.
+  - La hora sale de la lectura que hace el script de cada hoja; no hace falta ningún permiso nuevo.
 - **v0.89**: al cambiar de persona, la tabla de Empresas ya no pierde la ordenación elegida (Precio, Día, 1M, YTD, 1A, Desde máx. o Empresa, en el mismo sentido). Si estaba ordenada por peso, pasa a ordenarse por el peso de la persona nueva.
 - **v0.88**: en el mosaico ya no queda ninguna casilla estrecha (Viscofan, con 0,35 %, salía como una raya de 19 px al final). Si una casilla tendría un lado de menos de 64 px en PC (44 en el iPhone) o sería muy alargada, las empresas más pequeñas se agrandan lo justo y las demás se encogen un poco. El peso real se sigue viendo al pasar el ratón.
 - **v0.87**: Ernesto y Pablo, mientras no lleguen sus hojas, con el mismo peso en todas sus empresas (27 empresas = 3,7 % cada una), en vez de pesos al azar: así se ve que no son los de verdad. Alfonso, si en un dispositivo aún no ha llegado su hoja, igual (21 = 4,8 %).
