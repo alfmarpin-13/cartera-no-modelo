@@ -931,8 +931,6 @@ function tmLay(list,W,H,G,m){const ws=list.map(x=>x.w),tot=ws.reduce((a,b)=>a+b,
   F=F?F*1.03:(m+G)*(m+G);if(F*ws.length>A)break}
  return best}
 const tiles={};
-// ancho del % a 13 px (para encoger la letra en las casillas pequeñas del iPhone)
-const anTx=(()=>{const c=document.createElement('canvas').getContext('2d');return t=>{c.font='500 13px Inter,system-ui,sans-serif';return c.measureText(t).width||40}})();
 // gris: sin dato o entre −0,05 y +0,05 %; hasta 1 % claro, 1–2,5 medio, 2,5–5 fuerte; desde 5 % casilla oscura (logo y cifra en blanco)
 const kind=o=>o.no||o.d==null||Math.abs(o.d)<.05?'z':o.d>0?'u':'d';
 // v0.85: los tonos salen de variables (--hz, --hu…), así el modo noche los cambia sin volver a pintar el mosaico
@@ -1007,9 +1005,9 @@ function pinta(anim){
   el.hidden=false;
   const gw=Math.max(0,r.w-G),gh=Math.max(0,r.h-G),v=o.d,big=gw>92&&gh>90;
   let lh=Math.max(9,Math.min(44,gh*(big?.3:.36))),fs=13,gp=8;const lw=gw*.72;
-  // v0.93: en el iPhone TODAS las casillas llevan su %; en las pequeñas el logo sube y encoge y el % baja de tamaño lo justo para caber
+  // v0.93: en el iPhone TODAS las casillas llevan su %. Las pequeñas (menos de 60×64), todas con el % a 10 px y pegado al logo, que sube y encoge
   const pc=gw>=48&&gh>=lh+26||MOVIL.matches&&gw>18&&gh>24;
-  if(pc&&!(gw>=48&&gh>=lh+26)){fs=Math.max(9,Math.min(13,13*(gw-6)/anTx(sg(v))));gp=3;lh=Math.max(8,Math.min(lh,(gh-fs-gp-8)/1.25))}
+  if(pc&&MOVIL.matches&&!(gw>=60&&gh>=64)){fs=10;gp=1;lh=Math.max(8,Math.min(lh,(gh-fs-gp-8)/1.25))}
   const A=Math.min(lw*lh*.55,gw*gh*.15);
   // logo ancho; si en casilla pequeña quedaría como una raya, el pequeño, más cuadrado
   // (Brookfield y Brookfield AM comparten el pequeño: siempre el ancho, para distinguirlas)
