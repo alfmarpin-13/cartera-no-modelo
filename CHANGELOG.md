@@ -7,6 +7,13 @@ La versión y su fecha salen al final del panel de la barra (`#ver` en `index.ht
   - La web lo pide a la vez que el mercado, al abrir, al volver a la app y con «Actualizar». Guarda la última lectura buena en el dispositivo y abre con ella.
   - Si Alfonso añade una empresa a la hoja, entra sola en la web (nombre y datos de la hoja auxiliar; si no hay logo, su inicial). Si la quita, sale.
   - Ernesto y Pablo siguen con pesos de prueba hasta que se conecten sus hojas (el mismo script, cambiando persona e id de la hoja).
+- **v0.85**: modo noche.
+  - Menú → Aspecto → Noche pone toda la web en oscuro (se recuerda en cada dispositivo; Día sigue siendo lo normal). Mismos colores de marca y misma disposición: fondos casi negros, texto claro, y las tres manchas de color de Hoy, Cruce y el menú sobre negro.
+  - Mosaico: casillas en verde y rojo oscuros, con el logo y la cifra en un tono claro de su casilla (igual que de día, pero al revés). Empresas, la ficha y las semanas usan los mismos tonos oscuros.
+  - Logos: los que tienen partes negras o muy oscuras (LVMH, Uber, Apple, Nike, Hermès, ASML, Visa, BBVA…) salen en su versión clara (`logos/noche/`, 161 archivos, generados a partir de los de siempre: el negro pasa a casi blanco y los azules o verdes muy oscuros se aclaran sin cambiar de tono). Los colores vivos de marca no se tocan.
+  - Barra: el logo de la web en su versión negativa del manual (`logo-noche.svg`); la barra del iPhone y la del navegador también en oscuro.
+  - En oscuro, el verde y el rojo de las cifras son algo más claros (#2DBE78 y #F2544A) para que se lean sobre negro.
+  - De día no cambia nada (comprobado con capturas píxel a píxel en PC e iPhone).
 - **v0.84**: manual de identidad al día con la web (58 de la revisión). Versión 1.1 del manual.
   - Letra: la escala es la de la web (Unbounded 56 · 28 · 22 · 16 e Inter 16 · 15 · 13; solo 11–16, 22, 28, 40 y 56 px) y las esquinas (4 · 8 · 12 · 16 · 22 px, píldora y círculo). Fuera el «Título de sección 44 px», el «Título de ficha» y el «Actualizado hace 2 minutos».
   - Color: fuera el «Crudo (fondo alterno)»: el fondo alterno es el degradado. Entra el hueso `#F1F0EB` («Los tres», Día|Noche) y el oscuro pasa a `#111215`, el de la Pantalla.
