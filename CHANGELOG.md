@@ -2,6 +2,12 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.84**: manual de identidad al día con la web (58 de la revisión). Versión 1.1 del manual.
+  - Letra: la escala es la de la web (Unbounded 56 · 28 · 22 · 16 e Inter 16 · 15 · 13; solo 11–16, 22, 28, 40 y 56 px) y las esquinas (4 · 8 · 12 · 16 · 22 px, píldora y círculo). Fuera el «Título de sección 44 px», el «Título de ficha» y el «Actualizado hace 2 minutos».
+  - Color: fuera el «Crudo (fondo alterno)»: el fondo alterno es el degradado. Entra el hueso `#F1F0EB` («Los tres», Día|Noche) y el oscuro pasa a `#111215`, el de la Pantalla.
+  - Página nueva «Piezas de la web» (dos hojas, con capturas de la v0.83): el selector grande y el de caras, la pastilla de la barra, la lista de Empresas sin cebra, la Pantalla, el mapa con lupa e Industrias en cristal.
+  - Fotos: en B/N, salvo en Cruce (en color, con su aro). Capturas de «Aplicaciones · la web» nuevas.
+  - El logo vertical de «Archivos» ya no sale cortado y el texto apunta a «Manual de identidad y logos» del menú. PDF rehecho.
 - **v0.83**: escala de letra corta e Industrias sin logos contra el borde.
   - **53** (revisión) Una sola escala: la letra pasa de 25 tamaños a 10 (11, 12, 13, 14, 15, 16, 22, 28, 40 y 56 px) y las esquinas de 17 radios a 7 (4, 8, 12, 16, 22, píldora y círculo). Lo que más se nota: la cifra del selector de Hoy en PC sube de 46 a 56 px, igual que la de Cruce y la del país en Reparto; en la ficha de Empresas, 28 px la cifra de semanas (antes 34) y 22 px el peso de cada uno (antes 26); la hora del menú en iPhone, 40 px como en PC (antes 36). En iPhone la cifra grande es 40 px en todas partes.
   - Industrias: ningún logo toca el borde de su casilla (Visa en «Servicios de pago» se salía por abajo). Primero bajan de tamaño; si en una casilla baja no caben debajo del nombre, van pequeños a la derecha de la cifra. Comprobado a 800, 1024, 1280, 1440 y 1920 px y en iPhone de 375, 402 y 440 px, con «Los tres» y cada persona. El nombre tampoco se sale por abajo.
