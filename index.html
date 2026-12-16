@@ -677,8 +677,6 @@ for(const o of C){o.w.G=((o.w.A||0)+(o.w.E||0)+(o.w.P||0))/3;o.k=PEOPLE.filter(p
 // Las empresas que no están en la hoja se quedan sin dato («—»).
 let GEN=null,ABRE=true;
 const MKT='https://script.google.com/macros/s/AKfycbyNthlSTDTZOY26-VfEIo-JjwL5kCpY4O_9XmS986WbMJdS0HLJrUmJHW6XI6fkE1ZF7w/exec',MKT_K='nm-mercado',ALIAS={'TYO:7974':'VIE:NTO'};
-// v0.83: al script solo se le piden las empresas de las carteras (antes mandaba las 137 de «Preselección»)
-const PIDE=MKT+'?t='+encodeURIComponent(C.map(o=>{const k=o.x+':'+o.t;return ALIAS[k]||k}).join(','));
 // v0.77: lo que llega de la hoja se limpia antes de usarlo. Textos (nombre, industria, país, moneda): sin < > " ` (así una celda
 // no puede meter HTML ni código en la web, ni salirse de un alt="…"). Cifras: solo números de verdad; cualquier otra cosa = sin dato («—»).
 const limT=v=>typeof v==='string'?v.replace(/[<>"`]/g,'').trim()||null:null;
@@ -1302,7 +1300,7 @@ segs();hero();tabla();reparto();
 // pide datos al abrir y otra vez al volver a la app (iOS la restaura sin recargar) si tienen más de 5 min
 // devuelve una promesa: 'nuevo' (llegaron datos distintos y ya están pintados), 'igual' o 'error'
 // v0.74: si el script no responde en 15 s se corta la petición (la rueda para y «Actualizar» dice «Sin conexión»)
-let tF=0,pide=0;const carga0=()=>{const t0=tF=Date.now(),ac=new AbortController(),corta=setTimeout(()=>ac.abort(),15000);return fetch(PIDE,{signal:ac.signal}).then(r=>r.json()).then(j=>{if(!j||!Array.isArray(j.empresas)||!j.empresas.length)return'error';const txt=JSON.stringify(j);
+let tF=0,pide=0;const carga0=()=>{const t0=tF=Date.now(),ac=new AbortController(),corta=setTimeout(()=>ac.abort(),15000);return fetch(MKT,{signal:ac.signal}).then(r=>r.json()).then(j=>{if(!j||!Array.isArray(j.empresas)||!j.empresas.length)return'error';const txt=JSON.stringify(j);
  try{localStorage.setItem(MKT_K,txt)}catch(e){}if(txt===mkt)return'igual';const nuevo=!mkt;mkt=txt;
  return new Promise(ok=>setTimeout(()=>{mercado(j);if(!FRIO)cifra();
   document.querySelectorAll('.ppl .pc').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
