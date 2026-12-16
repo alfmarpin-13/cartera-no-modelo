@@ -2,6 +2,11 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.86**: los pesos de Alfonso son los de verdad, leídos de su hoja «Inversiones».
+  - Un script aparte (proyecto suelto, no el que ya tiene la hoja) lee solo las columnas «Ticker» y «Peso» de la pestaña «Cartera». Nunca euros ni número de acciones.
+  - La web lo pide a la vez que el mercado, al abrir, al volver a la app y con «Actualizar». Guarda la última lectura buena en el dispositivo y abre con ella.
+  - Si Alfonso añade una empresa a la hoja, entra sola en la web (nombre y datos de la hoja auxiliar; si no hay logo, su inicial). Si la quita, sale.
+  - Ernesto y Pablo siguen con pesos de prueba hasta que se conecten sus hojas (el mismo script, cambiando persona e id de la hoja).
 - **v0.85**: modo noche.
   - Menú → Aspecto → Noche pone toda la web en oscuro (se recuerda en cada dispositivo; Día sigue siendo lo normal). Mismos colores de marca y misma disposición: fondos casi negros, texto claro, y las tres manchas de color de Hoy, Cruce y el menú sobre negro.
   - Mosaico: casillas en verde y rojo oscuros, con el logo y la cifra en un tono claro de su casilla (igual que de día, pero al revés). Empresas, la ficha y las semanas usan los mismos tonos oscuros.
