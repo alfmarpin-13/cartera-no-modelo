@@ -330,7 +330,7 @@ body.cco #cc{visibility:visible;opacity:1;transform:none;transition:transform .3
 .hj .hoy .ft{box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--c)}
 .hj b{font-size:14px;font-weight:600;line-height:18px}
 .hj small{font-size:13px;color:var(--mute);line-height:18px;white-space:nowrap}
-.hj .hoy small{color:var(--ink)}
+.hj .hoy small{color:var(--ink)}.hj .tarde small{color:var(--dn)}
 .cb.as{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px}.cb.as .cl{margin:0}.cb.as .sg2{flex:0 1 200px}
 .sg2{display:flex;background:#F1F0EB;border-radius:12px;padding:3px}
 .sg2 button{flex:1;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);transition:background-color .25s,color .25s,box-shadow .25s}
@@ -684,7 +684,7 @@ html[data-tema=noche]{background:#0E0F12;color-scheme:dark;--bg:#0E0F12;--alt:#1
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
-<p class="cv" id="ver">Versión 0.89 · 16 dic 2026</p>
+<p class="cv" id="ver">Versión 0.90 · 16 dic 2026</p>
 </aside>
 
 <main>
@@ -846,16 +846,22 @@ const pv=(o,v=o.p)=>{if(v==null)return'—';let c=CS[o.cur]??o.cur??'';if(o.cur=
 const DS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const ses=()=>{const d=new Date(GEN||Date.now());do d.setDate(d.getDate()-1);while(d.getDay()%6===0);return DS[d.getDay()]};
 const DIA=()=>ABRE?'hoy':'el '+ses(),DIAc=()=>ABRE?'hoy':ses().slice(0,3);
-// última edición de la hoja de cada uno: sin dato (null) hasta que se conecten las hojas personales; nunca una fecha inventada
-const HOJA={A:null,E:null,P:null};
+// v0.90: HOJAS del menú. Bajo cada nombre, según la última lectura buena de su hoja (la hora «generado» que devuelve su script):
+// al día (a 10 min o menos de la lectura más reciente, sea del mercado o de otra hoja) = sin hora, foto en color;
+// con desfase = la hora de esa lectura en rojo, foto en B/N; sin hoja conectada = «Sin hoja». Margen de 10 min: cada script guarda su lectura 5 min.
+const HOJA={A:null,E:null,P:null},HOJA_K='nm-pesos-hora-';
+const fLee=t=>{const d=typeof t==='string'?new Date(t):null;return d&&!isNaN(d)?d:null};
+for(const k of PK)try{HOJA[k]=fLee(localStorage.getItem(HOJA_K+k))}catch(e){}
 const mismoDia=(a,b)=>a.toDateString()===b.toDateString();
-const esHoy=d=>!!d&&mismoDia(d,new Date());
-const hace=d=>{if(!d)return'—';const n=new Date(),m=Math.round((n-d)/6e4);if(mismoDia(d,n))return m<1?'ahora':m<45?`hace ${m} min`:`hace ${Math.max(1,Math.round(m/60))} h`;
- const y=new Date(n);y.setDate(y.getDate()-1);return mismoDia(d,y)?'ayer':d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.','')};
+const hm=d=>d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+// hora de una lectura: «12:40» si es de hoy; si no, con su día («ayer 12:40», «12 dic 12:40»)
+const cuando=d=>{const n=new Date();if(mismoDia(d,n))return hm(d);const y=new Date(n);y.setDate(y.getDate()-1);
+ return(mismoDia(d,y)?'ayer':d.toLocaleDateString('es-ES',{day:'numeric',month:'short'}).replace('.',''))+' '+hm(d)};
+function hojaEst(k){if(!PES[k])return{e:'sin',t:'Sin hoja'};const d=HOJA[k];if(!d)return{e:'tarde',t:'Sin datos'};
+ const ref=Math.max(GEN?+GEN:0,...PK.map(q=>HOJA[q]?+HOJA[q]:0));return ref-d>6e5?{e:'tarde',t:cuando(d)}:{e:'ok',t:''}}
 function hojas(){
- // en la barra: punto lleno = hoja de hoy, hueco = antigua
- $('#hj').innerHTML=PEOPLE.map(p=>{const d=HOJA[p.k],h=esHoy(d);return`<div class="${h?'hoy':''}" style="--c:var(--${p.k})"><span class="ft"><img src="${h?p.foto:p.fn}" alt="" draggable="false"></span><b>${p.n}</b><small>${hace(d)}</small></div>`}).join('');
- const u=$('#upd').textContent;$('#ccb').setAttribute('aria-label',`Mercado: ${u}. Hojas: ${PEOPLE.map(p=>p.n+' '+hace(HOJA[p.k])).join(', ')}`)}
+ $('#hj').innerHTML=PEOPLE.map(p=>{const s=hojaEst(p.k),h=s.e==='ok';return`<div class="${h?'hoy':s.e}" style="--c:var(--${p.k})"><span class="ft"><img src="${h?p.foto:p.fn}" alt="" draggable="false"></span><b>${p.n}</b><small>${s.t}</small></div>`}).join('');
+ const u=$('#upd').textContent;$('#ccb').setAttribute('aria-label',`Mercado: ${u}. Hojas: ${PEOPLE.map(p=>{const s=hojaEst(p.k);return p.n+' '+(s.e==='ok'?'al día':s.e==='sin'?'sin hoja':HOJA[p.k]?'sin actualizar desde '+s.t:'sin datos')}).join(', ')}`)}
 // hora de los datos: en la barra (pequeña) y en el panel (grande)
 function estado(){const u=$('#upd'),h=GEN?GEN.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}):'';
  // v0.74: con el mercado cerrado se dice de qué día son las cifras («Cerrado · vie»)
@@ -1431,12 +1437,12 @@ segs();hero();tabla();reparto();
 // devuelve una promesa: 'nuevo' (llegaron datos distintos y ya están pintados), 'igual' o 'error'
 // v0.74: si el script no responde en 15 s se corta la petición (la rueda para y «Actualizar» dice «Sin conexión»)
 let tF=0,pide=0;const jsn=(u,a)=>fetch(u,{signal:a}).then(r=>r.json()).catch(()=>null);
-// v0.85: mercado y hojas personales se piden a la vez; se repinta si cambia cualquiera de los dos (de las hojas solo cuentan los pesos, no la hora de lectura)
+// v0.85: mercado y hojas personales se piden a la vez; se repinta si cambia cualquiera de los dos (de las hojas solo cuentan los pesos; su hora de lectura solo repinta el menú)
 const carga0=()=>{const t0=tF=Date.now(),ac=new AbortController(),corta=setTimeout(()=>ac.abort(),15000),nuevo=!mkt;
  return Promise.all([jsn(MKT,ac.signal),...PK.map(k=>jsn(PES[k],ac.signal))]).then(([j,...ps])=>{
- const cp=[];PK.forEach((k,i)=>{const L=limP(ps[i]);if(!L)return;const t=JSON.stringify(L);try{localStorage.setItem(PES_K+k,t)}catch(e){}if(t!==PS[k]){PS[k]=t;cp.push([k,L])}});
+ const cp=[];let hh=false;PK.forEach((k,i)=>{const L=limP(ps[i]);if(!L)return;const g=fLee(ps[i].generado);if(g&&+g!==+HOJA[k]){HOJA[k]=g;hh=true;try{localStorage.setItem(HOJA_K+k,ps[i].generado)}catch(e){}}const t=JSON.stringify(L);try{localStorage.setItem(PES_K+k,t)}catch(e){}if(t!==PS[k]){PS[k]=t;cp.push([k,L])}});
  let cm=false;if(j&&Array.isArray(j.empresas)&&j.empresas.length){const txt=JSON.stringify(j);try{localStorage.setItem(MKT_K,txt)}catch(e){}if(txt!==mkt){mkt=txt;cm=true}}else j=null;
- if(!cm&&!cp.length)return j?'igual':'error';
+ if(!cm&&!cp.length){if(hh)hojas();return j?'igual':'error'}
  return new Promise(ok=>setTimeout(()=>{for(const[k,L]of cp)pesos(k,L);if(mkt)mercado(cm?j:JSON.parse(mkt));if(!FRIO)cifra();
   document.querySelectorAll('.ppl .pc').forEach(b=>{const d=aggD(b.dataset.who),v=b.querySelector('.v');v.className='v '+cl(d);v.textContent=sg(d,2)});
   estado();mvs();mapa(FRIO?false:1);tabla();reparto();cruce();ok('nuevo')},nuevo?0:Math.max(0,1200-(Date.now()-t0))))}).catch(()=>'error').finally(()=>clearTimeout(corta))};
