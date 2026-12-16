@@ -2,6 +2,7 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.93**: en el iPhone, todas las casillas del mosaico llevan su % del día, también las pequeñas (MSCI, Visa, BBVA, 3M…). En las pequeñas (menos de 60×64 px) el % va a 10 px en todas por igual y pegado al logo, que sube y encoge un poco. Las grandes y el PC no cambian.
 - **v0.92**: los pesos de Ernesto son los de verdad, leídos de su hoja con su propio script (solo «Ticker» y «Peso»). En «Hojas» del menú, Ernesto deja de salir «Sin hoja». Pablo sigue con pesos iguales.
 - **v0.91**: la rueda de colores que gira mientras se actualiza va dentro del botón de la hora. Antes se salía por la izquierda de la píldora gris (se veía al pasar el ratón en PC). Ahora, mientras carga, el botón se alarga hacia la izquierda lo justo para meterla y al acabar vuelve a su ancho. La hora y las rayas no se mueven.
 - **v0.90**: «Hojas» del menú dice si la hoja de cada uno está al día.
