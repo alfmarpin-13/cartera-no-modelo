@@ -742,7 +742,10 @@ const CN={ca:'Canadá',es:'España',fr:'Francia',jp:'Japón',nl:'Países Bajos',
 const PH={'Canadá':'ca','España':'es','Francia':'fr','Japón':'jp','Países Bajos':'nl','Reino Unido':'gb','Suiza':'ch','Argentina':'ar','USA':'us','EE. UU.':'us','China':'cn'};
 const cnm=c=>c==null?'Sin dato':CN[c]||c;
 const PER=[['d','Día',3],['1S','1S',6],['1M','1M',10],['3M','3M',18],['6M','6M',25],['YTD','YTD',35],['1A','1A',40],['3A','3A',80]];
-const SH={BN:'Brookfield',BAM:'Brookfield AM',LSEG:'LSEG',BATS:'BAT',TXN:'Texas Instr.',JNJ:'J&J',CNR:'CN Railway',CP:'CPKC','0144':'CM Port',BMY:'Bristol-Myers',IIPR:'IIPR',MELI:'MercadoLibre'};
+// nombres abreviados en la lista de Empresas del iPhone: solo los que no caben enteros (v0.96)
+const SH={BN:'Brookfield',BAM:'Brookfield AM',BATS:'BAT',CNR:'CN Railway',CP:'CPKC',IIPR:'IIPR',MELI:'MercadoLibre'};
+// estos tres caben en un iPhone 17 Pro (402 px), pero se cortarían en pantallas más estrechas
+if(innerWidth<400)Object.assign(SH,{LSEG:'LSEG','0144':'CM Port',BMY:'Bristol-Myers'});
 // ticker, mercado y color de la inicial (si no hay logo)
 // nombre, país, industria y moneda NO van aquí: salen solo de la hoja auxiliar
 // (sin la empresa en la hoja: el ticker como nombre y «—» / «Sin dato» en lo demás)

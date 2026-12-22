@@ -2,7 +2,7 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
-- **v0.96**: en el iPhone, AST sale con su nombre entero («AST SpaceMobile») en Empresas. Estaba en la lista de nombres abreviados del móvil sin hacer falta: cabe de sobra.
+- **v0.96**: en Empresas del iPhone, seis empresas salen con su nombre entero en vez de abreviado, porque caben: AST SpaceMobile, Texas Instruments, Johnson & Johnson, China Merchants Port, Bristol-Myers Squibb y London Stock Exchange. En pantallas más estrechas que la del iPhone 17 Pro, las tres últimas siguen abreviadas. Las que no caben (Brookfield Asset Management, British American Tobacco, Canadian National Railway, Canadian Pacific Kansas City e Innovative Industrial Properties) no cambian.
 - **v0.95**: Alibaba sale con su logo. Ernesto la tiene ahora en Hong Kong (HKG:9988) y la web solo buscaba logos por los tickers que ya conocía; el archivo era el de Nueva York (BABA), que sirve igual para las dos.
 - **v0.94**: los pesos de Pablo son los de verdad, leídos de su hoja («Portfolio», columnas «Ticker» y «Weight %»). Ya están los tres conectados.
   - Su hoja escribe distinto algunos tickers: BATS (sin bolsa) se casa con British American Tobacco de Londres, y NYSE:CNI y NYSE:CP con Canadian National y CPKC de Toronto, que son las que tiene la hoja auxiliar.
