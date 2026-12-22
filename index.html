@@ -686,7 +686,7 @@ html[data-tema=noche]{background:#0E0F12;color-scheme:dark;--bg:#0E0F12;--alt:#1
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
-<p class="cv" id="ver">Versión 0.95 · 17 dic 2026</p>
+<p class="cv" id="ver">Versión 0.96 · 22 dic 2026</p>
 </aside>
 
 <main>
@@ -742,7 +742,10 @@ const CN={ca:'Canadá',es:'España',fr:'Francia',jp:'Japón',nl:'Países Bajos',
 const PH={'Canadá':'ca','España':'es','Francia':'fr','Japón':'jp','Países Bajos':'nl','Reino Unido':'gb','Suiza':'ch','Argentina':'ar','USA':'us','EE. UU.':'us','China':'cn'};
 const cnm=c=>c==null?'Sin dato':CN[c]||c;
 const PER=[['d','Día',3],['1S','1S',6],['1M','1M',10],['3M','3M',18],['6M','6M',25],['YTD','YTD',35],['1A','1A',40],['3A','3A',80]];
-const SH={BN:'Brookfield',BAM:'Brookfield AM',LSEG:'LSEG',BATS:'BAT',TXN:'Texas Instr.',JNJ:'J&J',CNR:'CN Railway',CP:'CPKC','0144':'CM Port',ASTS:'AST Space',BMY:'Bristol-Myers',IIPR:'IIPR',MELI:'MercadoLibre'};
+// nombres abreviados en la lista de Empresas del iPhone: solo los que no caben enteros (v0.96)
+const SH={BN:'Brookfield',BAM:'Brookfield AM',BATS:'BAT',CNR:'CN Railway',CP:'CPKC',IIPR:'IIPR',MELI:'MercadoLibre'};
+// estos tres caben en un iPhone 17 Pro (402 px), pero se cortarían en pantallas más estrechas
+if(innerWidth<400)Object.assign(SH,{LSEG:'LSEG','0144':'CM Port',BMY:'Bristol-Myers'});
 // ticker, mercado y color de la inicial (si no hay logo)
 // nombre, país, industria y moneda NO van aquí: salen solo de la hoja auxiliar
 // (sin la empresa en la hoja: el ticker como nombre y «—» / «Sin dato» en lo demás)
