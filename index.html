@@ -686,7 +686,7 @@ html[data-tema=noche]{background:#0E0F12;color-scheme:dark;--bg:#0E0F12;--alt:#1
   <div class="sg2" id="tema" role="group" aria-label="Aspecto"><button data-tema="dia" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Día</button><button data-tema="noche" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Noche</button></div>
  </div>
  <a class="idn" href="identidad/"><img src="favicon.svg?v=31" alt="" width="16" height="16">Manual de identidad y logos</a>
-<p class="cv" id="ver">Versión 0.96 · 22 dic 2026</p>
+<p class="cv" id="ver">Versión 0.97 · 23 dic 2026</p>
 </aside>
 
 <main>
@@ -923,6 +923,29 @@ function squarify(items,x,y,w,h){const out=[];let rest=items.slice();
   if(w>=h){const cw=S/h;let cy=y;for(const o of row){const ch=o.a/cw;out.push({...o,x,y:cy,w:cw,h:ch});cy+=ch}x+=cw;w-=cw}
   else{const rh=S/w;let cx=x;for(const o of row){const c2=o.a/rh;out.push({...o,x:cx,y,w:c2,h:rh});cx+=c2}y+=rh;h-=rh}
   rest=rest.slice(i)}return out}
+// v0.97: el mismo reparto, pero sin tiras al final. squarify coloca de mayor a menor y a la última industria le deja lo que sobra,
+// a veces una tira (Banca y brokerage de Alfonso, 2,0 %: 50×210 px). Solo si alguna casilla queda con un lado de menos de m o más de 2,4 veces
+// más larga que ancha, se conservan las casillas grandes tal cual y se recolocan las últimas (hasta 8), probando todas las formas
+// de partir ese hueco en filas o columnas. Gana la que no deja tiras, no pone a una industria con letra más pequeña que otra de menos peso,
+// mueve menos casillas y las deja más cuadradas. Las superficies no cambian: siguen siendo las del peso.
+// nivel(w,h): el tamaño de letra que le toca a una casilla (2 grande, 1 mediana, 0 pequeña)
+function sinTiras(items,x,y,w,h,m,nivel){
+ const lados=r=>[Math.min(r.w,r.h),Math.max(r.w,r.h)],mal=r=>{const[a,b]=lados(r);return Math.max(0,m-a)/m+Math.max(0,b/a-2.4)};
+ const base=squarify(items,x,y,w,h);if(!base.some(r=>mal(r)>0))return base;
+ // coste de una casilla; nv = la letra más pequeña de las que pesan más
+ const coste=(r,nv)=>{const[a,b]=lados(r);return mal(r)*20+(nivel(r.w,r.h)>nv?5:0)+(b/a-1)*.5};
+ const suma=(l,nv)=>{let c=0;for(const r of l){c+=coste(r,nv);nv=Math.min(nv,nivel(r.w,r.h))}return[c,nv]};
+ let best=base,bn=suma(base,2)[0];
+ for(let i=base.length-1;i>=Math.max(0,base.length-8);i--){
+  // solo se puede cortar donde lo que falta por colocar llena un rectángulo entero
+  const q=base.slice(i),X=Math.min(...q.map(r=>r.x)),Y=Math.min(...q.map(r=>r.y)),R=x+w-X,B=y+h-Y;if(Math.abs(q.reduce((s,r)=>s+r.a,0)-R*B)>1)continue;
+  const busca=(j,x,y,w,h,l,n,nv)=>{if(n>=bn-1e-9)return;if(j===items.length){best=base.slice(0,i).concat(l);bn=n;return}
+   let S=0;for(let e=j+1;e<=items.length;e++){S+=items[e-1].a;
+    for(const col of w>=h?[1,0]:[0,1]){const g=S/(col?h:w);let c=col?y:x;
+     const f=items.slice(j,e).map(o=>{const L=o.a/g,r=col?{...o,x,y:c,w:g,h:L}:{...o,x:c,y,w:L,h:g};c+=L;return r}),[k,v]=suma(f,nv);
+     busca(e,col?x+g:x,col?y:y+g,col?w-g:w,col?h:h-g,l.concat(f),n+k,v)}}};
+  const[c0,v0]=suma(base.slice(0,i),2);busca(i,X,Y,R,B,[],c0+(base.length-i)*.15,v0)}
+ return best}
 // v0.88: ninguna casilla estrecha. Con los pesos tal cual, las empresas muy pequeñas (Viscofan, 0,35 %) acababan en la última tira
 // del mosaico como una raya de 19 px. Si alguna casilla queda con un lado por debajo de m (64 px en PC, 44 en el iPhone) o muy alargada,
 // las más pequeñas suben hasta un área mínima F (las demás se encogen en proporción) y se vuelve a repartir; F crece de poco en poco
@@ -1263,9 +1286,10 @@ function ajustaN(t){
 }
 function cristal(){
  const el=$('#gl'),gs=rdG('ind');if(!gs.length)return;if(el.clientWidth<600)return cristalM(el,gs);el.classList.remove('m');el.style.height='';const P=10,W=el.clientWidth-2*P,H=el.clientHeight-2*P,tot=gs.reduce((a,r)=>a+r.w,0),G=3;
+ const nivel=(w,h)=>w>=120&&h>=96?2:w>=62&&h>=62?1:0;
  // v0.74: las de menos de 1,3 % ocupan como si tuvieran 1,3 % (igual que en el iPhone), para que todas lleven cifra y nombre
- const tf=gs.reduce((a,r)=>a+Math.max(r.w,1.3),0),rs=squarify(gs.map(q=>({q,a:Math.max(q.w,1.3)/tf*W*H})),P,P,W,H);
- el.innerHTML=rs.map(R=>{const r=R.q,w=R.w-2*G,h=R.h-2*G,big=w>=120&&h>=96,sm=!big&&w>=62&&h>=62,lh=Math.max(14,Math.min(40,Math.sqrt(w*h)/8));
+ const tf=gs.reduce((a,r)=>a+Math.max(r.w,1.3),0),rs=sinTiras(gs.map(q=>({q,a:Math.max(q.w,1.3)/tf*W*H})),P,P,W,H,68,(w,h)=>nivel(w-2*G,h-2*G));
+ el.innerHTML=rs.map(R=>{const r=R.q,w=R.w-2*G,h=R.h-2*G,nv=nivel(w,h),big=nv===2,sm=nv===1,lh=Math.max(14,Math.min(40,Math.sqrt(w*h)/8));
   return`<div class="gt ${big?'':sm?'sm':'xs'}" style="left:${R.x+G}px;top:${R.y+G}px;width:${w}px;height:${h}px" title="${rdN('ind',r.g)} · ${nf(r.w,1)}\u202F%" data-lh="${lh}"><b>${nf(r.w,1)}\u202F%</b><span class="n">${rdN('ind',r.g)}</span><span class="ls">${r.os.map(x=>`<button data-t="${x.o.t}" title="${x.o.n} · ${nf(x.w,1)}\u202F%">${logo(x.o,90,lh,lh*lh*2.4)}</button>`).join('')}</span></div>`}).join('');
  el.querySelectorAll('.gt').forEach(t=>{ajustaN(t);const lh=+t.dataset.lh,xs=t.classList.contains('xs'),ls=t.querySelector('.ls');
   encaja(t,xs?14:lh,xs?10:14,{ab:k=>xs?optico(ls,k*k*.9,k,k*2.4):optico(t,k*k*2.4,k,90),al:k=>optico(ls,k*k*.9,k,k*2.4)})});
