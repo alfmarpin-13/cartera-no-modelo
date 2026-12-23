@@ -2,6 +2,7 @@
 
 La versión y su fecha salen al final del panel de la barra (`#ver` en `index.html`). Suben con cada PR.
 
+- **v0.97**: en Industrias (Reparto, PC) ya no queda una casilla en tira al final. Con Alfonso, «Banca y brokerage» (BBVA, 2,0 %) salía de 50×210 px, casi toda vacía y con el nombre cortado; ahora mide 82×131 px. Cuando una casilla sale demasiado estrecha o alargada, se recolocan solo las últimas del mosaico, procurando que ninguna industria lleve la letra más pequeña que otra de menos peso. Las grandes no se mueven y el tamaño de cada una sigue siendo el de su peso. El iPhone no cambia.
 - **v0.96**: en Empresas del iPhone, seis empresas salen con su nombre entero en vez de abreviado, porque caben: AST SpaceMobile, Texas Instruments, Johnson & Johnson, China Merchants Port, Bristol-Myers Squibb y London Stock Exchange. En pantallas más estrechas que la del iPhone 17 Pro, las tres últimas siguen abreviadas. Las que no caben (Brookfield Asset Management, British American Tobacco, Canadian National Railway, Canadian Pacific Kansas City e Innovative Industrial Properties) no cambian.
 - **v0.95**: Alibaba sale con su logo. Ernesto la tiene ahora en Hong Kong (HKG:9988) y la web solo buscaba logos por los tickers que ya conocía; el archivo era el de Nueva York (BABA), que sirve igual para las dos.
 - **v0.94**: los pesos de Pablo son los de verdad, leídos de su hoja («Portfolio», columnas «Ticker» y «Weight %»). Ya están los tres conectados.
